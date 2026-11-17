@@ -33,6 +33,7 @@ public class InventoryUI : MonoBehaviour
     private void OnInventoryChanged()
     {
         _needsRefresh = true;
+        
         if (IsOpen) 
             Refresh();
     }
@@ -60,11 +61,9 @@ public class InventoryUI : MonoBehaviour
 
             _slots[i].gameObject.SetActive(true);
             _slots[i].Set(item, amount);
+
+            // TODO: update requirement status
             i++;
         }
-
-        // hide leftover slots (items that were removed)
-        for (; i < _slots.Count; i++)
-            _slots[i].gameObject.SetActive(false);
     }
 }
