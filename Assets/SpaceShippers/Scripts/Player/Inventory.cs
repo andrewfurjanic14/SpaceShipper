@@ -45,5 +45,8 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
-    public bool CanAfford(Item item, int amount) => _items[item] >= amount;
+    public bool CanAfford(Item item, int cost) {
+
+        return _items.TryGetValue(item, out var amount) && amount >= cost;
+    }
 }
