@@ -19,9 +19,13 @@ public class CraftingUI : MonoBehaviour
 
     private int _selectedTab;
     private Craftable _selectedCraftable;
-    private List<CraftableSlotUI> _allSlots = new();
+    private Inventory _inventory;
+
+    public List<CraftableSlotUI> CraftableSlots { get; private set; } = new(); // From every category
+    public List<RequirementSlotUI> RequirementSlots { get; private set; } = new(); // Only current craftable
     public bool IsOpen { get; private set; }
 
+    public void InitializeCraftingUI(Inventory inventory) => _inventory = inventory;
     private void Awake()
     {
         for (int i = 0; i < _categories.Length; i++)
@@ -40,7 +44,7 @@ public class CraftingUI : MonoBehaviour
                 var slot = Instantiate(_craftableSlotPrefab, _categories[i].Page.transform);
                 slot.Set(craftable);
                 slot.Selected += ShowDetails;
-                _allSlots.Add(slot);
+                CraftableSlots.Add(slot);
             }
         }
     }
@@ -51,11 +55,21 @@ public class CraftingUI : MonoBehaviour
         _status.alpha = open ? 1f : 0f;
         _status.interactable = open;
         _status.blocksRaycasts = open;
+    }
 
-        if (!open) return;
-
-        _categories[0].Tab.SetIsOnWithoutNotify(true);
-        SetTab(_selectedTab);
+    /// <summary>
+    /// Refreshes the affordability of craftable and requirement slots based on the inventory parameter
+    /// </summary>
+    public void Refresh()
+    {
+        foreach (var craftSlot in CraftableSlots)
+        {
+            craftSlot.SetAffordable(_inventory.CanAfford(craftSlot.Craftable.Recipe));
+        }
+        foreach (var reqSlot in RequirementSlots)
+        {
+            reqSlot.SetAffordable(_inventory.CanAfford(reqSlot.Item, reqSlot.Amount));
+        }
     }
 
     public void NextTab() => SelectTabToggle((_selectedTab + 1) % _categories.Length);
@@ -69,8 +83,8 @@ public class CraftingUI : MonoBehaviour
         if (tab == _selectedTab) return;
 
         _categories[_selectedTab].Page.SetActive(false);
-        _selectedTab = tab;
         _categories[tab].Page.SetActive(true);
+        _selectedTab = tab;
     }
 
     private void ShowDetails(Craftable craftable)
@@ -81,20 +95,20 @@ public class CraftingUI : MonoBehaviour
         _description.text = craftable.Description;
 
         // Replace requirements
+        RequirementSlots.Clear();
         foreach (Transform child in _requirementsContainer)
         {
-            Destroy(child);
+            Destroy(child.gameObject);
         }
         foreach (Cost cost in craftable.Recipe)
         {
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
             req.Set(cost.Item, cost.Amount);
+            RequirementSlots.Add(req);
         }
-    }
 
-    private void Refresh()
-    {
-        
+        _selectedCraftable = craftable;
+        Refresh();
     }
 }
 

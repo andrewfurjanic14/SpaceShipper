@@ -3,15 +3,19 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(UIController))]
+[RequireComponent(typeof(CraftingStationDetector))]
 [RequireComponent(typeof(Shooter))]
 [RequireComponent(typeof(Miner))]
 public class PlayerController : MonoBehaviour
 {
-    #region Scripts
+    #region Dependencies
     private PlayerMovement _playerMovement;
-    [SerializeField] private Shooter _shooter;
-    [SerializeField] private Miner _miner;
-    [SerializeField] private Canvas _inventoryCanvas;
+    private UIController _UIController;
+    private CraftingStationDetector _craftingStationDetector; 
+    private Shooter _shooter;
+    private Miner _miner;
+
     #endregion
 
     #region UI
@@ -36,13 +40,12 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         _inputSystem = new PlayerInputActions();
-        
-        _playerMovement = GetComponent<PlayerMovement>();
 
-        if (_shooter == null)
-            _shooter = GetComponent<Shooter>();
-        if (_miner == null)
-            _miner = GetComponent<Miner>();
+        _playerMovement = GetComponent<PlayerMovement>();
+        _UIController = GetComponent<UIController>();
+        _craftingStationDetector = GetComponent<CraftingStationDetector>();
+        _shooter = GetComponent<Shooter>();
+        _miner = GetComponent<Miner>();
     }
 
     private void OnEnable()
@@ -53,10 +56,8 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled += OnShootCanceled;
         _inputSystem.Player.Mine.started  += OnMineStarted;
         // _inputSystem.Player.Mine.canceled += OnMineCanceled;
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
-        {
-            _inputSystem.Player.ToggleUI.performed += inventoryUI.OnTogglePressed;
-        }
+        _inputSystem.Player.ToggleUI.performed += OnToggleUI;
+        
         _inputSystem.Player.Enable();
     }
     private void OnDisable()
@@ -66,10 +67,8 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled -= OnShootCanceled;
         _inputSystem.Player.Mine.started  -= OnMineStarted;
         // _inputSystem.Player.Mine.canceled -= OnMineCanceled;
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
-        {
-            _inputSystem.Player.ToggleUI.performed -= inventoryUI.OnTogglePressed;
-        }
+        _inputSystem.Player.ToggleUI.performed -= OnToggleUI;
+        
         _inputSystem.Player.Disable();
 
         if (_shooter != null)
@@ -124,4 +123,8 @@ public class PlayerController : MonoBehaviour
         else _miner.StartMining();
     } 
     private void OnMineCanceled(InputAction.CallbackContext ctx) => _miner.StopMining();
+    private void OnToggleUI(InputAction.CallbackContext ctx)
+    {
+       _UIController.ToggleOpen(canCraft: _craftingStationDetector.StationInRange);
+    }
 }

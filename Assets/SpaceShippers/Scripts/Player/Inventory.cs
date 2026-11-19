@@ -34,4 +34,16 @@ public class Inventory : MonoBehaviour
         Debug.Log($"-{amount} {item}");
         return true;
     }
+
+    public bool CanAfford(Cost[] recipe)
+    {
+        foreach (Cost cost in recipe)
+        {
+            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount)
+                return false;
+        }
+        return true;
+    }
+
+    public bool CanAfford(Item item, int amount) => _items[item] >= amount;
 }
