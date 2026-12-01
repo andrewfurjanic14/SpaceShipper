@@ -43,6 +43,21 @@ public class CargoShipMovement : MonoBehaviour
     /// <summary>True after arrival. A parked ship can continue following a moving planet.</summary>
     public bool IsParked { get; private set; }
 
+    /// <summary>Returns the additional fuel units needed to travel to a fixed destination.</summary>
+    public int GetFuelRequired(Vector3 destination)
+    {
+        if (unitsPerFuel <= 0f)
+        {
+            Debug.LogError("Units per fuel must be greater than zero.", this);
+            return 0;
+        }
+
+        float distanceBeyondCurrentFuel = Mathf.Max(
+            0f,
+            Vector3.Distance(_rigidbody.position, destination) - _fuelDistanceRemaining);
+        return Mathf.CeilToInt(distanceBeyondCurrentFuel / unitsPerFuel);
+    }
+
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
