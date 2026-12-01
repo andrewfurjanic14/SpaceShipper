@@ -167,6 +167,7 @@ GameObject:
   - component: {fileID: 27716553}
   - component: {fileID: 27716552}
   - component: {fileID: 27716551}
+  - component: {fileID: 27716559}
   m_Layer: 8
   m_Name: enemy2 (27)
   m_TagString: Untagged
@@ -379,6 +380,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 27716549}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &27716559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27716549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &29799192
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,6 +410,7 @@ GameObject:
   - component: {fileID: 29799196}
   - component: {fileID: 29799195}
   - component: {fileID: 29799194}
+  - component: {fileID: 29799202}
   m_Layer: 8
   m_Name: enemy2 (8)
   m_TagString: Untagged
@@ -608,6 +623,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 29799192}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &29799202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29799192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &44914482
 GameObject:
   m_ObjectHideFlags: 0
@@ -786,6 +814,148 @@ Transform:
   m_Children: []
   m_Father: {fileID: 645705298}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!224 &275070439 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3156318344456325130, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
+  m_PrefabInstance: {fileID: 474892225}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &324470857
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 324470858}
+  - component: {fileID: 324470860}
+  - component: {fileID: 324470861}
+  m_Layer: 5
+  m_Name: PlayerIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &324470858
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324470857}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2132401518}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 30, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &324470860
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324470857}
+  m_CullTransparentMesh: 1
+--- !u!114 &324470861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324470857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\u25B2"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &350329922
 GameObject:
   m_ObjectHideFlags: 0
@@ -803,6 +973,7 @@ GameObject:
   - component: {fileID: 350329926}
   - component: {fileID: 350329925}
   - component: {fileID: 350329924}
+  - component: {fileID: 350329932}
   m_Layer: 8
   m_Name: enemy2 (25)
   m_TagString: Untagged
@@ -1015,6 +1186,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 350329922}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &350329932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350329922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &354724871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1063,6 +1247,7 @@ GameObject:
   - component: {fileID: 366873438}
   - component: {fileID: 366873437}
   - component: {fileID: 366873436}
+  - component: {fileID: 366873444}
   m_Layer: 8
   m_Name: enemy2 (16)
   m_TagString: Untagged
@@ -1275,6 +1460,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 366873434}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &366873444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366873434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &418134074
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,7 +1685,10 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 6556766938734611538, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3156318344456325130, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2132401518}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5802900702020261505, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
       insertIndex: -1
@@ -1686,6 +1887,7 @@ GameObject:
   - component: {fileID: 530190050}
   - component: {fileID: 530190049}
   - component: {fileID: 530190048}
+  - component: {fileID: 530190056}
   m_Layer: 8
   m_Name: enemy2 (15)
   m_TagString: Untagged
@@ -1898,6 +2100,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 530190046}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &530190056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530190046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &549651118
 GameObject:
   m_ObjectHideFlags: 0
@@ -1946,6 +2161,7 @@ GameObject:
   - component: {fileID: 552898038}
   - component: {fileID: 552898037}
   - component: {fileID: 552898036}
+  - component: {fileID: 552898044}
   m_Layer: 8
   m_Name: enemy2 (29)
   m_TagString: Untagged
@@ -2158,6 +2374,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 552898034}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &552898044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552898034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &560419020
 GameObject:
   m_ObjectHideFlags: 0
@@ -2175,6 +2404,7 @@ GameObject:
   - component: {fileID: 560419024}
   - component: {fileID: 560419023}
   - component: {fileID: 560419022}
+  - component: {fileID: 560419030}
   m_Layer: 8
   m_Name: enemy2 (28)
   m_TagString: Untagged
@@ -2387,6 +2617,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 560419020}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &560419030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560419020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &582891028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2435,6 +2678,7 @@ GameObject:
   - component: {fileID: 594183593}
   - component: {fileID: 594183592}
   - component: {fileID: 594183591}
+  - component: {fileID: 594183599}
   m_Layer: 8
   m_Name: enemy2 (26)
   m_TagString: Untagged
@@ -2647,6 +2891,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 594183589}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &594183599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594183589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1001 &616620598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2811,6 +3068,7 @@ GameObject:
   - component: {fileID: 645705301}
   - component: {fileID: 645705300}
   - component: {fileID: 645705299}
+  - component: {fileID: 645705307}
   m_Layer: 8
   m_Name: enemy2 (19)
   m_TagString: Untagged
@@ -3023,6 +3281,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645705297}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &645705307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645705297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &682546096
 GameObject:
   m_ObjectHideFlags: 0
@@ -3040,6 +3311,7 @@ GameObject:
   - component: {fileID: 682546100}
   - component: {fileID: 682546099}
   - component: {fileID: 682546098}
+  - component: {fileID: 682546106}
   m_Layer: 8
   m_Name: enemy2 (5)
   m_TagString: Untagged
@@ -3252,6 +3524,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 682546096}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &682546106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682546096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &686941686
 GameObject:
   m_ObjectHideFlags: 0
@@ -3269,6 +3554,7 @@ GameObject:
   - component: {fileID: 686941690}
   - component: {fileID: 686941689}
   - component: {fileID: 686941688}
+  - component: {fileID: 686941696}
   m_Layer: 8
   m_Name: enemy2 (9)
   m_TagString: Untagged
@@ -3481,6 +3767,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 686941686}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &686941696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686941686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &689102470
 GameObject:
   m_ObjectHideFlags: 0
@@ -3498,6 +3797,7 @@ GameObject:
   - component: {fileID: 689102474}
   - component: {fileID: 689102473}
   - component: {fileID: 689102472}
+  - component: {fileID: 689102480}
   m_Layer: 8
   m_Name: enemy2 (1)
   m_TagString: Untagged
@@ -3710,6 +4010,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 689102470}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &689102480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689102470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &707522928
 GameObject:
   m_ObjectHideFlags: 0
@@ -3727,6 +4040,7 @@ GameObject:
   - component: {fileID: 707522932}
   - component: {fileID: 707522931}
   - component: {fileID: 707522930}
+  - component: {fileID: 707522938}
   m_Layer: 8
   m_Name: enemy2 (17)
   m_TagString: Untagged
@@ -3939,6 +4253,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 707522928}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &707522938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707522928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &715161342
 GameObject:
   m_ObjectHideFlags: 0
@@ -4085,6 +4412,7 @@ GameObject:
   - component: {fileID: 731692038}
   - component: {fileID: 731692037}
   - component: {fileID: 731692036}
+  - component: {fileID: 731692044}
   m_Layer: 8
   m_Name: enemy2 (2)
   m_TagString: Untagged
@@ -4297,6 +4625,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 731692034}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &731692044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 731692034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &815561504
 GameObject:
   m_ObjectHideFlags: 0
@@ -4345,6 +4686,7 @@ GameObject:
   - component: {fileID: 832144512}
   - component: {fileID: 832144511}
   - component: {fileID: 832144510}
+  - component: {fileID: 832144518}
   m_Layer: 8
   m_Name: enemy2 (21)
   m_TagString: Untagged
@@ -4557,6 +4899,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832144508}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &832144518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832144508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &858349006
 GameObject:
   m_ObjectHideFlags: 0
@@ -4605,6 +4960,7 @@ GameObject:
   - component: {fileID: 873425162}
   - component: {fileID: 873425161}
   - component: {fileID: 873425160}
+  - component: {fileID: 873425168}
   m_Layer: 8
   m_Name: enemy2 (18)
   m_TagString: Untagged
@@ -4817,6 +5173,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873425158}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &873425168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873425158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &959959935
 GameObject:
   m_ObjectHideFlags: 0
@@ -4834,6 +5203,7 @@ GameObject:
   - component: {fileID: 959959939}
   - component: {fileID: 959959938}
   - component: {fileID: 959959937}
+  - component: {fileID: 959959945}
   m_Layer: 8
   m_Name: enemy2 (35)
   m_TagString: Untagged
@@ -5046,6 +5416,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 959959935}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &959959945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959959935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &981526061
 GameObject:
   m_ObjectHideFlags: 0
@@ -5283,6 +5666,7 @@ GameObject:
   - component: {fileID: 1042808268}
   - component: {fileID: 1042808267}
   - component: {fileID: 1042808266}
+  - component: {fileID: 1042808274}
   m_Layer: 8
   m_Name: enemy2 (14)
   m_TagString: Untagged
@@ -5495,6 +5879,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1042808264}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1042808274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042808264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1043480165
 GameObject:
   m_ObjectHideFlags: 0
@@ -5512,6 +5909,7 @@ GameObject:
   - component: {fileID: 1043480169}
   - component: {fileID: 1043480168}
   - component: {fileID: 1043480167}
+  - component: {fileID: 1043480175}
   m_Layer: 8
   m_Name: enemy2 (24)
   m_TagString: Untagged
@@ -5724,6 +6122,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1043480165}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1043480175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043480165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1047631254
 GameObject:
   m_ObjectHideFlags: 0
@@ -5741,6 +6152,7 @@ GameObject:
   - component: {fileID: 1047631258}
   - component: {fileID: 1047631257}
   - component: {fileID: 1047631256}
+  - component: {fileID: 1047631264}
   m_Layer: 8
   m_Name: enemy2 (11)
   m_TagString: Untagged
@@ -5953,6 +6365,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1047631254}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1047631264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1047631254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1060759044
 GameObject:
   m_ObjectHideFlags: 0
@@ -6043,13 +6468,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3858081049838771276, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1072692930}
   m_SourcePrefab: {fileID: 100100000, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
 --- !u!1 &1072692920 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3858081049838771276, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
   m_PrefabInstance: {fileID: 1072692919}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1072692930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072692920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 1
 --- !u!1 &1123267416
 GameObject:
   m_ObjectHideFlags: 0
@@ -6239,6 +6680,7 @@ GameObject:
   - component: {fileID: 1137744506}
   - component: {fileID: 1137744505}
   - component: {fileID: 1137744504}
+  - component: {fileID: 1137744512}
   m_Layer: 8
   m_Name: enemy2 (32)
   m_TagString: Untagged
@@ -6451,6 +6893,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1137744502}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1137744512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137744502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1188312477
 GameObject:
   m_ObjectHideFlags: 0
@@ -6468,6 +6923,7 @@ GameObject:
   - component: {fileID: 1188312481}
   - component: {fileID: 1188312480}
   - component: {fileID: 1188312479}
+  - component: {fileID: 1188312487}
   m_Layer: 8
   m_Name: enemy2 (12)
   m_TagString: Untagged
@@ -6680,6 +7136,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1188312477}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1188312487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188312477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1258245408
 GameObject:
   m_ObjectHideFlags: 0
@@ -6759,6 +7228,7 @@ GameObject:
   - component: {fileID: 1307654197}
   - component: {fileID: 1307654196}
   - component: {fileID: 1307654195}
+  - component: {fileID: 1307654203}
   m_Layer: 8
   m_Name: enemy2 (3)
   m_TagString: Untagged
@@ -6971,6 +7441,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1307654193}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1307654203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307654193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1315213493
 GameObject:
   m_ObjectHideFlags: 0
@@ -6988,6 +7471,7 @@ GameObject:
   - component: {fileID: 1315213497}
   - component: {fileID: 1315213496}
   - component: {fileID: 1315213495}
+  - component: {fileID: 1315213503}
   m_Layer: 8
   m_Name: enemy2 (30)
   m_TagString: Untagged
@@ -7200,6 +7684,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1315213493}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1315213503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315213493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1321293436
 GameObject:
   m_ObjectHideFlags: 0
@@ -7217,6 +7714,7 @@ GameObject:
   - component: {fileID: 1321293440}
   - component: {fileID: 1321293439}
   - component: {fileID: 1321293438}
+  - component: {fileID: 1321293446}
   m_Layer: 8
   m_Name: enemy2 (4)
   m_TagString: Untagged
@@ -7429,6 +7927,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1321293436}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1321293446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321293436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1332631899
 GameObject:
   m_ObjectHideFlags: 0
@@ -7508,6 +8019,7 @@ GameObject:
   - component: {fileID: 1394979019}
   - component: {fileID: 1394979018}
   - component: {fileID: 1394979017}
+  - component: {fileID: 1394979025}
   m_Layer: 8
   m_Name: enemy2 (7)
   m_TagString: Untagged
@@ -7720,6 +8232,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1394979015}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1394979025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394979015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1001 &1415498841
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7779,7 +8304,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3858081049838771276, guid: f6eecf5d9e9d59e4a83f4a1f2fcaa742, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1904092310}
   m_SourcePrefab: {fileID: 100100000, guid: f6eecf5d9e9d59e4a83f4a1f2fcaa742, type: 3}
 --- !u!1 &1443470834
 GameObject:
@@ -7798,6 +8326,7 @@ GameObject:
   - component: {fileID: 1443470838}
   - component: {fileID: 1443470837}
   - component: {fileID: 1443470836}
+  - component: {fileID: 1443470844}
   m_Layer: 8
   m_Name: enemy2 (34)
   m_TagString: Untagged
@@ -8010,6 +8539,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1443470834}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1443470844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443470834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1467654520
 GameObject:
   m_ObjectHideFlags: 0
@@ -8426,7 +8968,9 @@ GameObject:
   - component: {fileID: 1553513387}
   - component: {fileID: 1553513386}
   - component: {fileID: 1553513385}
+  - component: {fileID: 1553513392}
   - component: {fileID: 1553513384}
+  - component: {fileID: 1553513393}
   m_Layer: 8
   m_Name: enemy2
   m_TagString: Untagged
@@ -8639,6 +9183,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1553513382}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1553513392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553513382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
+--- !u!114 &1553513393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553513382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1674672688
 GameObject:
   m_ObjectHideFlags: 0
@@ -8748,6 +9318,7 @@ GameObject:
   - component: {fileID: 1702497059}
   - component: {fileID: 1702497058}
   - component: {fileID: 1702497057}
+  - component: {fileID: 1702497065}
   m_Layer: 8
   m_Name: enemy2 (31)
   m_TagString: Untagged
@@ -8960,6 +9531,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702497055}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1702497065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702497055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1703551141
 GameObject:
   m_ObjectHideFlags: 0
@@ -8977,6 +9561,7 @@ GameObject:
   - component: {fileID: 1703551145}
   - component: {fileID: 1703551144}
   - component: {fileID: 1703551143}
+  - component: {fileID: 1703551151}
   m_Layer: 8
   m_Name: enemy2 (6)
   m_TagString: Untagged
@@ -9189,6 +9774,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703551141}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1703551151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703551141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1706866697
 GameObject:
   m_ObjectHideFlags: 0
@@ -9206,6 +9804,7 @@ GameObject:
   - component: {fileID: 1706866701}
   - component: {fileID: 1706866700}
   - component: {fileID: 1706866699}
+  - component: {fileID: 1706866707}
   m_Layer: 8
   m_Name: enemy2 (33)
   m_TagString: Untagged
@@ -9418,6 +10017,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1706866697}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1706866707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706866697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1721695252
 GameObject:
   m_ObjectHideFlags: 0
@@ -9427,6 +10039,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1721695253}
+  - component: {fileID: 1721695254}
   m_Layer: 0
   m_Name: EnemyFolder
   m_TagString: Untagged
@@ -9484,6 +10097,19 @@ Transform:
   - {fileID: 959959936}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1721695254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721695252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1728286241
 GameObject:
   m_ObjectHideFlags: 0
@@ -9612,6 +10238,7 @@ GameObject:
   - component: {fileID: 1838498599}
   - component: {fileID: 1838498598}
   - component: {fileID: 1838498597}
+  - component: {fileID: 1838498605}
   m_Layer: 8
   m_Name: enemy2 (23)
   m_TagString: Untagged
@@ -9824,6 +10451,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1838498595}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1838498605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838498595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &1839466488
 GameObject:
   m_ObjectHideFlags: 0
@@ -9872,6 +10512,7 @@ GameObject:
   - component: {fileID: 1858641817}
   - component: {fileID: 1858641816}
   - component: {fileID: 1858641815}
+  - component: {fileID: 1858641823}
   m_Layer: 8
   m_Name: enemy2 (10)
   m_TagString: Untagged
@@ -10084,6 +10725,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1858641813}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1858641823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858641813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
+--- !u!1 &1904092303 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3858081049838771276, guid: f6eecf5d9e9d59e4a83f4a1f2fcaa742, type: 3}
+  m_PrefabInstance: {fileID: 1415498841}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1904092310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904092303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 1
 --- !u!1 &1978782303
 GameObject:
   m_ObjectHideFlags: 0
@@ -10295,6 +10967,7 @@ GameObject:
   - component: {fileID: 2043902058}
   - component: {fileID: 2043902057}
   - component: {fileID: 2043902056}
+  - component: {fileID: 2043902064}
   m_Layer: 8
   m_Name: enemy2 (13)
   m_TagString: Untagged
@@ -10507,6 +11180,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2043902054}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2043902064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043902054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &2069724586
 GameObject:
   m_ObjectHideFlags: 0
@@ -10629,6 +11315,115 @@ Transform:
   m_Children: []
   m_Father: {fileID: 832144509}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2132401517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2132401518}
+  - component: {fileID: 2132401520}
+  - component: {fileID: 2132401519}
+  - component: {fileID: 2132401521}
+  - component: {fileID: 2132401522}
+  m_Layer: 5
+  m_Name: MiniMap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2132401518
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132401517}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 324470858}
+  m_Father: {fileID: 275070439}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -20, y: 20}
+  m_SizeDelta: {x: 250, y: 250}
+  m_Pivot: {x: 1, y: 0}
+--- !u!114 &2132401519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132401517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7058824}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2132401520
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132401517}
+  m_CullTransparentMesh: 1
+--- !u!114 &2132401521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132401517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e2a0e9807be0004882b69b228e04c5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMap
+  player: {fileID: 474892237}
+  enemyIconPrefab: {fileID: 4158110574426133557, guid: 6f01ba36fe83dcd44bff6ccae8fde54b, type: 3}
+  planetIconPrefab: {fileID: 1085804520757572311, guid: b34acaad36454544581b2cb2706a7f95, type: 3}
+  radarRange: 1500
+  radarRadius: 115
+  planetScaleMultiplier: 1
+--- !u!114 &2132401522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132401517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
+  m_ShowMaskGraphic: 1
 --- !u!1 &2134920222
 GameObject:
   m_ObjectHideFlags: 0
@@ -10677,6 +11472,7 @@ GameObject:
   - component: {fileID: 2146081155}
   - component: {fileID: 2146081154}
   - component: {fileID: 2146081153}
+  - component: {fileID: 2146081161}
   m_Layer: 8
   m_Name: enemy2 (20)
   m_TagString: Untagged
@@ -10889,6 +11685,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146081151}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2146081161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146081151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

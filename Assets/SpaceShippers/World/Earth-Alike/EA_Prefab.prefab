@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8650674960135295364}
   - component: {fileID: 4733912732935376053}
   - component: {fileID: 7996297677459233720}
+  - component: {fileID: -3077057415701531453}
   m_Layer: 6
   m_Name: EA_Prefab
   m_TagString: Terrestrial
@@ -148,6 +149,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.PCG.PlanetRotation
   rotationSpeed: -0.5
   rotationAxis: {x: 0, y: 1, z: 0}
+--- !u!114 &-3077057415701531453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3858081049838771276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 1
 --- !u!1 &6554262929052714933
 GameObject:
   m_ObjectHideFlags: 0
