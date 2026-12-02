@@ -87,9 +87,12 @@ public class PlayerController : MonoBehaviour
         _steerInput = _inputSystem.Player.Steer.ReadValue<Vector2>();
         _rollInput = _inputSystem.Player.Roll.ReadValue<float>();
 
+        // var shootInput = (_inputSystem.Player.Shoot.ReadValue<float>() > 0.2f) ? true : false;
+        // if (shootInput) OnShoot(new InputAction.CallbackContext());
+
         _isForwardThrusting = _inputSystem.Player.ForwardThrust.IsPressed();
         _isReverseThrusting = _inputSystem.Player.ReverseThrust.IsPressed();
-        _isBraking = _inputSystem.Player.Brake.IsPressed();
+        _isBraking = _inputSystem.Player.Brake.IsPressed() || _inputSystem.Player.Brake.ReadValue<float>() > 0.1f;
 
         _ticksSinceLastStart++;
     }
@@ -116,7 +119,7 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext ctx)
     {
         if (_playerMovement.IsDashing) return;
-        if (ctx.action.IsPressed())
+        if (ctx.action.IsPressed() || ctx.ReadValue<float>() > 0.1f)
         {
             if (_miner.IsMining)
                 _miner.StopMining();
