@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
     private float _rollInput;
     #endregion
 
+    private GameManager _gameManager;
+
     private void Awake()
     {
         _inputSystem = new PlayerInputActions();
@@ -39,6 +41,9 @@ public class PlayerController : MonoBehaviour
             _shooter = GetComponent<Shooter>();
         if (_miner == null)
             _miner = GetComponent<Miner>();
+        
+        _gameManager = FindAnyObjectByType<GameManager>();
+        _gameManager.player = gameObject; 
     }
 
     private void OnEnable()

@@ -131,7 +131,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
   _max: 100
-  _debrisTable: {fileID: 0}
 --- !u!54 &7723323146214186100
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -223,7 +222,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.StateMachine
   targetMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 128
   _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
   _initialState: 0

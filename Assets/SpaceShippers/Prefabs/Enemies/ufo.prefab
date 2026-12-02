@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2693031050006711170}
   - component: {fileID: 8313105812739689264}
   - component: {fileID: 9013966247502659057}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5264138193481776074}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,7 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
   _max: 100
-  _debrisTable: {fileID: 0}
 --- !u!114 &4883242352377166436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,7 +288,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.StateMachine
   targetMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 128
   _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
   _initialState: 0
@@ -308,7 +307,7 @@ GameObject:
   - component: {fileID: 7931056652750130706}
   - component: {fileID: 3448837180979412566}
   - component: {fileID: 6676311656918730892}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}

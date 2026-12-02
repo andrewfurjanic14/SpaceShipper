@@ -61,7 +61,7 @@ public class EnemyMovement : MonoBehaviour
 
         foreach (var c in results)
         {
-            if (!c) continue;
+            if (c == null) continue;
             var distance = Vector3.Distance(rb.position, c.transform.position);
             if (distance < minDistance)
             {
@@ -72,10 +72,10 @@ public class EnemyMovement : MonoBehaviour
 
         CurrentlyOrbiting = nearest;
 
-        if (CurrentlyOrbiting)
+        if (CurrentlyOrbiting != null)
         {
             var sph = CurrentlyOrbiting.GetComponent<SphereGen>();
-            if (sph)
+            if (sph != null)
             {
                 planetRadius = sph.radius;
             }
@@ -127,7 +127,7 @@ public class EnemyMovement : MonoBehaviour
             if (!CurrentlyOrbiting)
             {
                 FindNearestOrbitableObject();
-                if (!CurrentlyOrbiting) return;
+                if (CurrentlyOrbiting == null) return;
             }
             
             var planetCenter = CurrentlyOrbiting.transform.position;
@@ -156,7 +156,7 @@ public class EnemyMovement : MonoBehaviour
             desiredDirection = (tangentDirection + correctionVector).normalized;
         }
 
-        if (CurrentlyOrbiting)
+        if (CurrentlyOrbiting != null)
         {
             var surfaceNormal = (transform.position - CurrentlyOrbiting.transform.position).normalized;
             var targetRotation = Quaternion.LookRotation(desiredDirection, surfaceNormal);

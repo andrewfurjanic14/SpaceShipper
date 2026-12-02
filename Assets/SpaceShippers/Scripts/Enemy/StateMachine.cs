@@ -43,7 +43,7 @@ namespace SpaceShippers.Scripts.Enemy
 
         private void Update()
         {
-            if (health && health.IsDead)
+            if (health == null || health.IsDead)
             {
                 return;
             }
@@ -79,7 +79,7 @@ namespace SpaceShippers.Scripts.Enemy
         
         private void KillMe()
         {
-            if (health)
+            if (health != null)
             {
                 health.Died -= KillMe;
             }
@@ -87,7 +87,7 @@ namespace SpaceShippers.Scripts.Enemy
             isDebris = true;
             
             gameObject.layer = LayerMask.NameToLayer("Debris");
-            if (_debrisTable)
+            if (_debrisTable != null && health != null)
             {
                 var r = gameObject.AddComponent<ResourceNode>();
                 r._itemTable = _debrisTable;            
@@ -99,7 +99,7 @@ namespace SpaceShippers.Scripts.Enemy
 
         private void TryFireWeapon(Weapon weapon, Vector3 targetPosition, float responseLevel)
         {
-            if (!weapon) return; 
+            if (weapon == null) return; 
             
             shooter._weapon = weapon;
 

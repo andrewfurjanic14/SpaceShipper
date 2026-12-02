@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7306778323856039525}
   - component: {fileID: 7452804937551648415}
   - component: {fileID: 5810699852180638970}
+  - component: {fileID: 3948854078324370}
   m_Layer: 8
   m_Name: 2shot
   m_TagString: Untagged
@@ -103,7 +104,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
   _max: 100
-  _debrisTable: {fileID: 0}
 --- !u!114 &7306778323856039525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,13 +169,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.StateMachine
   targetMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 128
   _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
   _initialState: 0
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
   _acceptedAgressionLevel: 0.5
   _acceptedFireAngle: 10
+--- !u!65 &3948854078324370
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303287083051736063}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 0.2, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0.32}
 --- !u!1 &2060273976998858291
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,7 +208,7 @@ GameObject:
   - component: {fileID: 6939613677913775672}
   - component: {fileID: 8560130143737296895}
   - component: {fileID: 3702063070634903861}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278,7 +299,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7033226633712966447}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +333,7 @@ GameObject:
   - component: {fileID: 5535189312145533182}
   - component: {fileID: 5183452898279055338}
   - component: {fileID: 7815205977095429061}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425,8 +446,7 @@ GameObject:
   - component: {fileID: 3931702043396112747}
   - component: {fileID: 6509079654243627368}
   - component: {fileID: 5404180629136742219}
-  - component: {fileID: 3475702234936568090}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505,27 +525,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3475702234936568090
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4513153518100813266}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5912659084465926840
 GameObject:
   m_ObjectHideFlags: 0
@@ -538,7 +537,7 @@ GameObject:
   - component: {fileID: 201350739548009405}
   - component: {fileID: 6523120103040680616}
   - component: {fileID: 6943234507866787282}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -649,7 +648,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7016525961673117687}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

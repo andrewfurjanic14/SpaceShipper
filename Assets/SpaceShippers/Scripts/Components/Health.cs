@@ -6,7 +6,6 @@ using UnityEngine.Serialization;
 public class Health : MonoBehaviour
 {
     [SerializeField] private float _max = 100f;
-    [SerializeField] private ItemTable _debrisTable;
 
     public event Action<float, float> Changed; // Current, Max
     public event Action Died;
@@ -51,17 +50,5 @@ public class Health : MonoBehaviour
     {
         IsDead = false;
         Current = HP; 
-    }
-    
-    public void MakeDebris()
-    {
-        gameObject.layer = LayerMask.NameToLayer("Debris");
-        if (_debrisTable)
-        {
-            var r = gameObject.AddComponent<ResourceNode>();
-            r._itemTable = _debrisTable;
-            IsDead = false; 
-            Current = _max;
-        }
     }
 }
