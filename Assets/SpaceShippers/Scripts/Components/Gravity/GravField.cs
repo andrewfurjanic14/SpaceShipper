@@ -17,7 +17,7 @@ public class GravField : MonoBehaviour
 
     private float _nextScan;
     private GameManager _gameManager;
-    private List<PauseState> _pauseStates;
+    private List<GPauseState> _pauseStates;
 
     private void Awake()
     {
@@ -31,11 +31,11 @@ public class GravField : MonoBehaviour
 
     private void OnPause()
     {
-        _pauseStates = new List<PauseState>();
+        _pauseStates = new List<GPauseState>();
         foreach (var rb in _affectedBodies)
         {
             if (rb == null) continue;
-            PauseState state = new PauseState
+            GPauseState state = new GPauseState
             {
                 _speed = rb.linearVelocity,
                 _angularVelocity = rb.angularVelocity

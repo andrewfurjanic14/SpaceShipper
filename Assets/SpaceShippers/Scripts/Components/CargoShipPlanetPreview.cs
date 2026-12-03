@@ -30,15 +30,45 @@ public class CargoShipPlanetPreview : MonoBehaviour
     // Store the most recent valid planet hit to derive the surface-relative parking point on release.
     private RaycastHit _targetHit;
     private bool _isPreviewing;
+    private GameManager _gameManager;
 
     private void Start()
     {
         // Keep the hold-to-preview and release-to-launch controls discoverable in play mode.
         Debug.Log("Hold G to preview the cargo-ship route; release G while aiming at a planet to send it there.", this);
+
+        _gameManager.PlayerInputActions.Player.SendCargoShip.started += StartPreview;
+        _gameManager.PlayerInputActions.Player.SendCargoShip.canceled += SendCargoShip;
+    }
+    
+    private void StartPreview(InputAction.CallbackContext context)
+    {
+        _isPreviewing = true;
+        _line.enabled = true;
+    }
+    
+    private void SendCargoShip(InputAction.CallbackContext context)
+    {
+        _isPreviewing = false;
+        _line.enabled = false;
+
+        if (_targetPlanet != null)
+        {
+            // Offset the surface hit along its normal to keep the ship clear of the planet's collider.
+            _cargoShip.MoveToPlanet(
+                _targetPlanet,
+                _targetHit.point + _targetHit.normal * _parkingClearance);
+        }
+
+        // Clear the target so a stale hit cannot be reused on the next preview.
+        _targetPlanet = null;
+        _targetHit = default(RaycastHit);
     }
 
     private void Awake()
     {
+        _gameManager = FindAnyObjectByType<GameManager>();
+        
         // These references are needed before Update can display a line or issue a movement command.
         if (_cargoShip == null)
         {
@@ -87,42 +117,12 @@ public class CargoShipPlanetPreview : MonoBehaviour
 
     private void Update()
     {
-        // The preview is driven directly by the active keyboard; there is nothing to update without one.
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
-            return;
-
-        if (keyboard.gKey.isPressed)
-        {
-            // Enable the line only once per preview session, then refresh it every frame to track the aim.
-            if (!_isPreviewing)
-            {
-                _isPreviewing = true;
-                _line.enabled = true;
-            }
-
-            UpdatePreviewLine();
-            return;
-        }
 
         // Recast once on release so the selection and parking point use the final aim direction.
         if (!_isPreviewing)
             return;
 
         UpdatePreviewLine();
-
-        if (_targetPlanet != null)
-        {
-            // Offset the surface hit along its normal to keep the ship clear of the planet's collider.
-            _cargoShip.MoveToPlanet(
-                _targetPlanet,
-                _targetHit.point + _targetHit.normal * _parkingClearance);
-        }
-
-        // End the preview whether or not a planet was hit; an invalid aim does not launch the ship.
-        _isPreviewing = false;
-        _line.enabled = false;
-        _targetPlanet = null;
     }
 
     /// <summary>

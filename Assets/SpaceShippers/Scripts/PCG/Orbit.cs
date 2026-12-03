@@ -1,5 +1,7 @@
 ﻿using System;
+using UnityEditor;
 using UnityEngine;
+using SpaceShippers.Scripts;
 
 namespace SpaceShippers.Scripts.PCG
 {
@@ -28,7 +30,7 @@ namespace SpaceShippers.Scripts.PCG
         private float planetRadius = 5f;
         
         private GameManager _gameManager;
-        private PauseState _pauseState;
+        private GPauseState _pauseState;
         
         [SerializeField]
         private GameObject _currentlyOrbiting;

@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public bool GamePaused = false;
     public GameObject player = null;
     public PlayerController PlayerController; 
+    public PlayerInputActions PlayerInputActions;
 
     public bool CheatsEnabled { get; private set; } = false;
     

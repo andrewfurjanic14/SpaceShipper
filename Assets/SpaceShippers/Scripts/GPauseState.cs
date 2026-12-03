@@ -2,7 +2,7 @@
 
 namespace SpaceShippers.Scripts
 {
-    public struct PauseState
+    public struct GPauseState
     {
         public Vector3 _speed; 
         public Vector3 _angularVelocity;

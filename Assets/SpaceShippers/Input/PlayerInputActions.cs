@@ -211,6 +211,26 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SendCargoShip"",
+                    ""type"": ""Button"",
+                    ""id"": ""c758028f-71be-476a-979f-356354637f05"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""HyperspeedAccept"",
+                    ""type"": ""Button"",
+                    ""id"": ""89049b41-cbab-41a6-840a-d5ac500559d2"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -862,6 +882,50 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Navigate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fb2e520e-fbd2-468e-87e9-969adf7e85c0"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SendCargoShip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""568c49d4-e9aa-4f99-bf2c-0242b1868cff"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SendCargoShip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5d6a7122-164c-4a21-ade6-45a6a3f802fe"",
+                    ""path"": ""<Keyboard>/rightCtrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HyperspeedAccept"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d24dcd90-471c-463e-bc92-1199b6aec5b8"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HyperspeedAccept"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1195,6 +1259,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_ToggleUI = m_Player.FindAction("ToggleUI", throwIfNotFound: true);
         m_Player_Roll = m_Player.FindAction("Roll", throwIfNotFound: true);
         m_Player_Navigate = m_Player.FindAction("Navigate", throwIfNotFound: true);
+        m_Player_SendCargoShip = m_Player.FindAction("SendCargoShip", throwIfNotFound: true);
+        m_Player_HyperspeedAccept = m_Player.FindAction("HyperspeedAccept", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
@@ -1299,6 +1365,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleUI;
     private readonly InputAction m_Player_Roll;
     private readonly InputAction m_Player_Navigate;
+    private readonly InputAction m_Player_SendCargoShip;
+    private readonly InputAction m_Player_HyperspeedAccept;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1358,6 +1426,14 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Navigate".
         /// </summary>
         public InputAction @Navigate => m_Wrapper.m_Player_Navigate;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SendCargoShip".
+        /// </summary>
+        public InputAction @SendCargoShip => m_Wrapper.m_Player_SendCargoShip;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/HyperspeedAccept".
+        /// </summary>
+        public InputAction @HyperspeedAccept => m_Wrapper.m_Player_HyperspeedAccept;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1420,6 +1496,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Navigate.started += instance.OnNavigate;
             @Navigate.performed += instance.OnNavigate;
             @Navigate.canceled += instance.OnNavigate;
+            @SendCargoShip.started += instance.OnSendCargoShip;
+            @SendCargoShip.performed += instance.OnSendCargoShip;
+            @SendCargoShip.canceled += instance.OnSendCargoShip;
+            @HyperspeedAccept.started += instance.OnHyperspeedAccept;
+            @HyperspeedAccept.performed += instance.OnHyperspeedAccept;
+            @HyperspeedAccept.canceled += instance.OnHyperspeedAccept;
         }
 
         /// <summary>
@@ -1467,6 +1549,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Navigate.started -= instance.OnNavigate;
             @Navigate.performed -= instance.OnNavigate;
             @Navigate.canceled -= instance.OnNavigate;
+            @SendCargoShip.started -= instance.OnSendCargoShip;
+            @SendCargoShip.performed -= instance.OnSendCargoShip;
+            @SendCargoShip.canceled -= instance.OnSendCargoShip;
+            @HyperspeedAccept.started -= instance.OnHyperspeedAccept;
+            @HyperspeedAccept.performed -= instance.OnHyperspeedAccept;
+            @HyperspeedAccept.canceled -= instance.OnHyperspeedAccept;
         }
 
         /// <summary>
@@ -1840,6 +1928,20 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnNavigate(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SendCargoShip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSendCargoShip(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "HyperspeedAccept" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnHyperspeedAccept(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

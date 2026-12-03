@@ -52,6 +52,7 @@ public class PlayerController : MonoBehaviour
         _gameManager.player = gameObject; 
         _gameManager.PlayerController = this;
         _gameManager.PauseGameEvent += OnPause;
+        _gameManager.PlayerInputActions = _inputSystem;
     }
 
     private void OnEnable()

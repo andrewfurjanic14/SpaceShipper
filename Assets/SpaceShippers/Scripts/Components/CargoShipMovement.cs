@@ -47,6 +47,8 @@ public class CargoShipMovement : MonoBehaviour
     /// <summary>Raised once the ship reaches its destination and becomes parked.</summary>
     public event Action Parked;
 
+    private GameManager _gameManager;
+
     /// <summary>True while the ship is following a route to its destination.</summary>
     public bool IsTraveling { get; private set; }
 
@@ -55,6 +57,7 @@ public class CargoShipMovement : MonoBehaviour
 
     private void Awake()
     {
+        _gameManager = FindAnyObjectByType<GameManager>();
         _rigidbody = GetComponent<Rigidbody>();
 
         // Movement is controlled explicitly in FixedUpdate rather than by gravity
@@ -74,14 +77,18 @@ public class CargoShipMovement : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        _gameManager.PlayerInputActions.Player.HyperspeedAccept.performed += context =>
+        {
+            if (CanEnterHyperspace && !_isHyperspaceTraveling)
+                BeginHyperspaceTravel();
+        };
+    }
+
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (CanEnterHyperspace && !_isHyperspaceTraveling && keyboard != null &&
-            (keyboard.leftCtrlKey.wasPressedThisFrame || keyboard.rightCtrlKey.wasPressedThisFrame))
-        {
-            BeginHyperspaceTravel();
-        }
+        if (_gameManager == null || _gameManager.GamePaused) return;
 
         // Report once per unscaled second so diagnostics are not tied to game speed.
         if (!IsTraveling || Time.unscaledTime < _nextProgressLogTime)
@@ -125,7 +132,10 @@ public class CargoShipMovement : MonoBehaviour
     {
         // Collisions are diagnostic only; they do not cancel or alter the route.
         if (IsTraveling)
+        {
+            _gameManager.Log($"Cargo ship collided with '{collision.collider.name}' while traveling.", 7.5f);
             Debug.LogWarning($"Cargo ship collided with '{collision.collider.name}' while traveling.", this);
+        }
     }
 
     private void OnDisable()
@@ -363,6 +373,7 @@ public class CargoShipMovement : MonoBehaviour
         _nextProgressLogTime = Time.unscaledTime + 1f;
         _fixedUpdatesSinceProgressLog = 0;
         _commandedDistanceSinceProgressLog = 0f;
+        _gameManager.Log($"Cargo ship route started to '{targetName}', {distance:F1} units away at {_moveSpeed:F1} units/s.", 7.5f);
         Debug.Log($"Cargo ship route started to '{targetName}', {distance:F1} units away at {_moveSpeed:F1} units/s.", this);
     }
 

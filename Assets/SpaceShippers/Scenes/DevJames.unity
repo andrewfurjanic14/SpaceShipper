@@ -310,7 +310,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7314602444589515209, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1057863335}
   m_SourcePrefab: {fileID: 100100000, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
 --- !u!1001 &616620598
 PrefabInstance:
@@ -410,6 +413,8 @@ GameObject:
   - component: {fileID: 715161345}
   - component: {fileID: 715161344}
   - component: {fileID: 715161343}
+  - component: {fileID: 715161349}
+  - component: {fileID: 715161348}
   m_Layer: 0
   m_Name: cargoship
   m_TagString: Untagged
@@ -526,6 +531,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &715161348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715161342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7e0f1725fc4ab7960b1c9a02e4d7f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoShipMovement
+  _moveSpeed: 5000
+  _arrivalDistance: 1500
+  _followDistance: 500
+  _hyperspaceSpeed: 750
+  _hyperspacePromptDuration: 1
+--- !u!54 &715161349
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715161342}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &985724047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -593,6 +642,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2486064481735334200, guid: 6d41f2cbd6e961946a342612bd80ace7, type: 3}
   m_PrefabInstance: {fileID: 985724047}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1057863322 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7314602444589515209, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}
+  m_PrefabInstance: {fileID: 474892225}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1057863335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057863322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb9f40d29824d4f9275c047b7df620a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoShipPlanetPreview
+  _cargoShip: {fileID: 715161348}
+  _lineMaterial: {fileID: 2100000, guid: 46a379445d8414b43ab5cda8cbd53798, type: 2}
+  _length: 10000
+  _width: 0.1
+  _parkingClearance: 2.5
 --- !u!1001 &1072692919
 PrefabInstance:
   m_ObjectHideFlags: 0
