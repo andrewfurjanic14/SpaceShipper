@@ -229,6 +229,11 @@ namespace SpaceShippers.Scripts.PCG
             }
         }
 
+        /// <summary>
+        /// Handles the event when the currently orbiting target dies.
+        /// It unsubscribes from the Died event and sets CurrentlyOrbiting
+        /// to null to stop orbiting the destroyed object.
+        /// </summary>
         private void HandleTargetDeath()
         {
             if (CurrentlyOrbiting != null)
@@ -242,6 +247,10 @@ namespace SpaceShippers.Scripts.PCG
             CurrentlyOrbiting = null;
         }
 
+        /// <summary>
+        /// Finds the nearest object that can be orbited within a certain range and
+        /// sets it as the CurrentlyOrbiting target.
+        /// </summary>
         private void FindNearestOrbitableObject()
         {
             var results = new Collider[100];
@@ -269,6 +278,12 @@ namespace SpaceShippers.Scripts.PCG
             CurrentlyOrbiting = nearest;
         }
 
+        /// <summary>
+        /// Calculates the initial angle of the orbit based on the current position relative to the orbiting object.
+        /// This ensures that the orbit starts at the correct position and orientation.
+        /// The angle is calculated in radians and stored in the currentAngle variable. (this is a little buggy, though it
+        /// works for most cases and doesn't warrant too much further complexity for now. It can be improved later if needed.)
+        /// </summary>
         private void InitializeAngle()
         {
             if (CurrentlyOrbiting == null) return;
