@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: mass
       value: 200
       objectReference: {fileID: 0}
+    - target: {fileID: -4470659313785737372, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
+      propertyPath: orbitAxis.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4470659313785737372, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
+      propertyPath: orbitAxis.y
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1312295194486247921, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
+      propertyPath: shrinkWithHealth
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2486064481735334200, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.1
@@ -26,15 +38,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2486064481735334200, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1991
+      value: 1818
       objectReference: {fileID: 0}
     - target: {fileID: 2486064481735334200, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 219.9
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 2486064481735334200, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3979.2
+      value: -3897
       objectReference: {fileID: 0}
     - target: {fileID: 2486064481735334200, guid: 3c248ba6db20d1f40a70e30b4fe984e8, type: 3}
       propertyPath: m_LocalRotation.w

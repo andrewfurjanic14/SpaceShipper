@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6761756562166264935}
   - component: {fileID: 337236949223666282}
   - component: {fileID: 5049601246081084574}
+  - component: {fileID: 5239512274652417292}
   m_Layer: 8
   m_Name: enemy2
   m_TagString: Untagged
@@ -38,7 +39,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5405129606669736415}
-  - {fileID: 8503825330963801835}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3787621512052894759
@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
   _max: 100
-  _debrisTable: {fileID: 0}
+  ScoreGivenOnDeath: 5
 --- !u!54 &7723323146214186100
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -178,13 +178,15 @@ MonoBehaviour:
   _linearDampening: 1
   turnSpeed: 180
   stopDistance: 3
+  _healthGivenOnDeath: 5
+  _energyGivenOnDeath: 5
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 12352
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 550
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -201,14 +203,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63354adc4edc4994eb35d5bf19063a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _weapon: {fileID: 11400000, guid: 5fe780e76635299489a95f32b81f3498, type: 2}
+  _spreadDegrees: 5
   _muzzles:
   - {fileID: 5405129606669736415}
   _ship: {fileID: 6764400138438618691}
   _useShipForward: 1
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
+  _energy: {fileID: 0}
   FireRateMultiplier: 1
 --- !u!114 &5049601246081084574
 MonoBehaviour:
@@ -224,150 +227,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.StateMachine
   targetMask:
     serializedVersion: 2
-    m_Bits: 192
-  _debrisTable: {fileID: 0}
+    m_Bits: 128
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
-  _initialState: 0
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
   _acceptedAgressionLevel: 0.5
   _acceptedFireAngle: 10
---- !u!1 &1675709011247805163
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8503825330963801835}
-  - component: {fileID: 5318688445456968398}
-  - component: {fileID: 5604638571793427963}
-  - component: {fileID: 3025469785184667350}
-  m_Layer: 0
-  m_Name: Camera
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8503825330963801835
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1675709011247805163}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6764400138438618691}
-  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
---- !u!20 &5318688445456968398
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1675709011247805163}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 3
-  far clip plane: 10000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 1
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!81 &5604638571793427963
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1675709011247805163}
-  m_Enabled: 0
---- !u!114 &3025469785184667350
+--- !u!114 &5239512274652417292
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1675709011247805163}
+  m_GameObject: {fileID: 1644126652910774295}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &2413227733938455600
 GameObject:
   m_ObjectHideFlags: 0

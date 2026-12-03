@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SpaceShippers.Scripts.PCG;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 [RequireComponent(typeof(Rigidbody))]
 public class EnemyMovement : MonoBehaviour
@@ -13,6 +14,10 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float _linearDampening = 1f;
     [SerializeField] private float turnSpeed = 5f; // Slerp speed multiplier
     [SerializeField] private float stopDistance = 3f;
+
+    [Header("Gameplay Settings")] 
+    [SerializeField] private float _healthGivenOnDeath = 10f;
+    [SerializeField] private float _energyGivenOnDeath = 5f;
 
     [Header("Pathfinding & Obstacle Avoidance")]
     [SerializeField] private LayerMask obstacleMask;
@@ -42,12 +47,51 @@ public class EnemyMovement : MonoBehaviour
 
 
     private Rigidbody rb;
-
+    private GameManager _gameManager;
+    private Health _health;
+    private Vector3 _savedSpeed = Vector3.zero;
+    private Vector3 _savedAngularVelocity = Vector3.zero;
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        _health = GetComponent<Health>();
+        if (_health != null)
+        {
+            _health.Died += OnDeath;
+        }
         rb.useGravity = false;
         rb.linearDamping = _linearDampening;
+        _gameManager = FindAnyObjectByType<GameManager>();
+        if (_gameManager != null)
+        {
+            _gameManager.PauseGameEvent += OnPause;
+            _gameManager.ResumeGameEvent += OnResume;
+        }
+    }
+
+    private void OnPause()
+    {
+        _savedSpeed = rb.linearVelocity;
+        _savedAngularVelocity = rb.angularVelocity;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
+
+    private void OnResume()
+    {
+        rb.linearVelocity = _savedSpeed;
+        rb.angularVelocity = _savedAngularVelocity;
+    }
+
+    private void OnDeath()
+    {
+        _health.Died -= OnDeath;
+        if (_gameManager != null)
+        {
+            _gameManager.PlayerController.GiveHealth(_healthGivenOnDeath);
+            _gameManager.PlayerController.GiveEnergy(_energyGivenOnDeath);
+        }
     }
 
     private void FindNearestOrbitableObject()
@@ -61,7 +105,7 @@ public class EnemyMovement : MonoBehaviour
 
         foreach (var c in results)
         {
-            if (!c) continue;
+            if (c == null) continue;
             var distance = Vector3.Distance(rb.position, c.transform.position);
             if (distance < minDistance)
             {
@@ -72,10 +116,10 @@ public class EnemyMovement : MonoBehaviour
 
         CurrentlyOrbiting = nearest;
 
-        if (CurrentlyOrbiting)
+        if (CurrentlyOrbiting != null)
         {
             var sph = CurrentlyOrbiting.GetComponent<SphereGen>();
-            if (sph)
+            if (sph != null)
             {
                 planetRadius = sph.radius;
             }
@@ -91,6 +135,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_gameManager != null && _gameManager.GamePaused) return;
         rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
@@ -107,10 +152,10 @@ public class EnemyMovement : MonoBehaviour
         if (refreshCount-- <= 0)
         {
             refreshCount = refreshInterval;
-            if (!CurrentlyOrbiting)
+            if (CurrentlyOrbiting == null)
             {
                 FindNearestOrbitableObject();
-                if (!CurrentlyOrbiting) return;
+                if (CurrentlyOrbiting == null) return;
             }
         }
 
@@ -124,10 +169,10 @@ public class EnemyMovement : MonoBehaviour
         }
         else
         {
-            if (!CurrentlyOrbiting)
+            if (CurrentlyOrbiting == null)
             {
                 FindNearestOrbitableObject();
-                if (!CurrentlyOrbiting) return;
+                if (CurrentlyOrbiting == null) return;
             }
             
             var planetCenter = CurrentlyOrbiting.transform.position;
@@ -156,7 +201,7 @@ public class EnemyMovement : MonoBehaviour
             desiredDirection = (tangentDirection + correctionVector).normalized;
         }
 
-        if (CurrentlyOrbiting)
+        if (CurrentlyOrbiting != null)
         {
             var surfaceNormal = (transform.position - CurrentlyOrbiting.transform.position).normalized;
             var targetRotation = Quaternion.LookRotation(desiredDirection, surfaceNormal);

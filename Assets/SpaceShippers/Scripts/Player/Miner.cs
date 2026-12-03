@@ -29,6 +29,8 @@ public class Miner : MonoBehaviour, IAimSource
     public Transform Ship => _ship;
     public Transform[] Muzzles => _muzzles;
     public Quaternion GetAimRotation(Transform muzzle) => muzzle.rotation;
+    
+    private GameManager _gameManager;
 
 
     private void Awake()
@@ -50,11 +52,13 @@ public class Miner : MonoBehaviour, IAimSource
             _trajectoryStyle.Length = _range; 
             _trajectoryPreview.Register(this, _trajectoryStyle);
         }
+        
+        _gameManager = FindAnyObjectByType<GameManager>();
     } 
 
     private void Update()
     {
-        if (!IsMining || Time.time < _nextTick) return;
+        if (!IsMining || Time.time < _nextTick || _gameManager.GamePaused) return;
 
         _nextTick = Time.time + _interval;
         Mine();

@@ -8,6 +8,8 @@ public class MiniMap : MonoBehaviour
 
     [Header("Icon Prefabs")]
     [SerializeField] private RectTransform enemyIconPrefab;
+    [SerializeField] private RectTransform debrisIconPrefab;
+    [SerializeField] private RectTransform asteroidIconPrefab;
     [SerializeField] private RectTransform planetIconPrefab;
 
     [Header("Radar Settings")]
@@ -43,11 +45,26 @@ public class MiniMap : MonoBehaviour
 
     private void CreateIcon(MiniMapTarget target)
     {
-        RectTransform prefab =
-            target.targetType == MiniMapTarget.TargetType.Enemy
-            ? enemyIconPrefab
-            : planetIconPrefab;
-
+        RectTransform prefab;
+        switch (target.targetType)
+        {
+            case (MiniMapTarget.TargetType.Planet):
+                prefab = planetIconPrefab;
+                break;
+            case (MiniMapTarget.TargetType.Enemy):
+                prefab = enemyIconPrefab;
+                break;
+            case (MiniMapTarget.TargetType.Debris):
+                prefab = debrisIconPrefab;
+                break;
+            case (MiniMapTarget.TargetType.Asteroid):
+                prefab = asteroidIconPrefab;
+                break;
+            default:
+                Debug.LogWarning($"Unknown target type {target.targetType} for {target.name}. Using enemy icon as default.");
+                prefab = enemyIconPrefab;
+                break;
+        }
         RectTransform icon = Instantiate(prefab, transform);
 
         icons.Add(target, icon);

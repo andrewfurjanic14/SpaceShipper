@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: PeaShooter
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   ProjectilePrefab: {fileID: 2698668791010809369, guid: f7a497e6eea2da54ba75d5d80579ac52, type: 3}
-  FireRate: 3
+  FireRate: 5
   Damage: 10
+  SpreadDegrees: 0
   ProjectileSpeed: 150
   ProjectileLifetime: 4
+  UseEngery: 1
+  EnergyCost: 0.5

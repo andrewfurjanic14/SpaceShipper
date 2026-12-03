@@ -7,6 +7,14 @@ public class Inventory : MonoBehaviour
     private readonly Dictionary<Item, int> _items = new();
     public Dictionary<Item, int> Items => _items;
     public event Action Changed;
+    
+    private GameManager _gameManager;
+    
+    private void Awake()
+    {
+        _items.Clear();
+        _gameManager = FindAnyObjectByType<GameManager>();
+    }
 
     public void Add(Item item, int amount)
     {
@@ -17,6 +25,7 @@ public class Inventory : MonoBehaviour
         Changed?.Invoke();
 
         Debug.Log($"+{amount} {item}");
+        _gameManager.Log($"+{amount} {item}");
     }
 
     public bool Remove(Item item, int amount)
@@ -31,6 +40,7 @@ public class Inventory : MonoBehaviour
         Changed?.Invoke();
         
         Debug.Log($"-{amount} {item}");
+        _gameManager.Log($"-{amount} {item}");
         return true;
     }
 }
