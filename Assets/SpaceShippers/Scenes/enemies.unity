@@ -1681,7 +1681,6 @@ GameObject:
   - component: {fileID: 934871396}
   - component: {fileID: 1200000003}
   - component: {fileID: 1200000004}
-  - component: {fileID: 1200000005}
   m_Layer: 4
   m_Name: cargoship
   m_TagString: Untagged
@@ -2012,20 +2011,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CargoShipMovement
   _moveSpeed: 500
   _arrivalDistance: 0.25
-  unitsPerFuel: 40
---- !u!114 &1200000005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 934871395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2970fec9d13846ffaa6ba214add1d4da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CargoShipFuelTestSetup
-  _startingFuel: 250
+  _followDistance: 10
+  _hyperspaceSpeed: 500
+  _hyperspacePromptDuration: 3
 --- !u!223 &1220247316 stripped
 Canvas:
   m_CorrespondingSourceObject: {fileID: 7000470367705571860, guid: ee6454bc3cf1c44f4916055dcc6a8c5d, type: 3}

@@ -125,17 +125,6 @@ public class CargoShipPlanetPreview : MonoBehaviour
         _targetPlanet = null;
     }
 
-    private void OnGUI()
-    {
-        if (!_isPreviewing || _targetPlanet == null)
-            return;
-
-        string fuelText = _targetPlanet.GetComponentInParent<Orbit>() != null
-            ? "Fuel needed: ???"
-            : $"Fuel needed: {_cargoShip.GetFuelRequired(_targetHit.point + _targetHit.normal * _parkingClearance)}";
-        GUI.Box(new Rect(Screen.width * 0.5f - 100f, Screen.height - 100f, 200f, 40f), fuelText);
-    }
-
     /// <summary>
     /// Casts forward from this object's position, updates the line endpoint, and records
     /// a target only when the hit belongs to a supported planet component.

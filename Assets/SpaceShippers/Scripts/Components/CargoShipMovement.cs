@@ -1,22 +1,34 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
-/// Moves a cargo ship with a kinematic Rigidbody, charges fuel by travel distance,
-/// and optionally keeps the parked ship at a position relative to a moving planet.
+/// Moves a cargo ship with a kinematic Rigidbody and optionally keeps the parked
+/// ship at a position relative to a moving planet.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class CargoShipMovement : MonoBehaviour
 {
     [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private float _arrivalDistance = 0.25f;
-    [SerializeField, Min(0.01f), Tooltip("World-space distance the cargo ship can travel per fuel unit.")]
-    private float unitsPerFuel = 10f;
+    [Header("Player Following")]
+    [SerializeField, Min(0f), Tooltip("Distance to maintain behind the player while not parked at a planet.")]
+    private float _followDistance = 5f;
+    [Header("Hyperspace")]
+    [SerializeField, Min(0.01f), Tooltip("Player ship travel speed in units per second during hyperspace.")]
+    private float _hyperspaceSpeed = 100f;
+    [SerializeField, Min(0f), Tooltip("How long the hyperspace prompt remains available after parking, in seconds.")]
+    private float _hyperspacePromptDuration = 30f;
 
-    // Cached dependencies used while consuming fuel.
     private Rigidbody _rigidbody;
-    private Inventory _playerInventory;
-    private Item _fuelItem;
+    private Transform _player;
+    private Rigidbody _playerRigidbody;
+    private PlayerMovement _playerMovement;
+    private PlayerController _playerController;
+    private bool _isHyperspaceTraveling;
+    private bool _playerWasKinematic;
+    private bool _playerMovementWasEnabled;
+    private bool _playerControllerWasEnabled;
 
     // A followed destination is stored in the planet's local space so it can be
     // converted back to world space after the planet moves.
@@ -25,14 +37,12 @@ public class CargoShipMovement : MonoBehaviour
     private Vector3 _destinationPosition;
     private bool _followsParkingPoint;
 
-    // Remaining distance available from the most recently consumed fuel unit.
-    private float _fuelDistanceRemaining;
-
     // State used only to produce periodic diagnostics while a route is active.
     private float _nextProgressLogTime;
     private Vector3 _lastProgressLogPosition;
     private int _fixedUpdatesSinceProgressLog;
     private float _commandedDistanceSinceProgressLog;
+    private float _hyperspacePromptExpiresAt;
 
     /// <summary>Raised once the ship reaches its destination and becomes parked.</summary>
     public event Action Parked;
@@ -43,21 +53,6 @@ public class CargoShipMovement : MonoBehaviour
     /// <summary>True after arrival. A parked ship can continue following a moving planet.</summary>
     public bool IsParked { get; private set; }
 
-    /// <summary>Returns the additional fuel units needed to travel to a fixed destination.</summary>
-    public int GetFuelRequired(Vector3 destination)
-    {
-        if (unitsPerFuel <= 0f)
-        {
-            Debug.LogError("Units per fuel must be greater than zero.", this);
-            return 0;
-        }
-
-        float distanceBeyondCurrentFuel = Mathf.Max(
-            0f,
-            Vector3.Distance(_rigidbody.position, destination) - _fuelDistanceRemaining);
-        return Mathf.CeilToInt(distanceBeyondCurrentFuel / unitsPerFuel);
-    }
-
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
@@ -67,11 +62,27 @@ public class CargoShipMovement : MonoBehaviour
         _rigidbody.useGravity = false;
         _rigidbody.isKinematic = true;
 
-        _fuelItem = Resources.Load<Item>("Fuel");
+        PlayerController playerController = FindFirstObjectByType<PlayerController>();
+        if (playerController == null)
+            Debug.LogError("The cargo ship requires a PlayerController to follow when not parked at a planet.", this);
+        else
+        {
+            _playerController = playerController;
+            _player = playerController.transform;
+            _playerMovement = playerController.GetComponent<PlayerMovement>();
+            _playerRigidbody = playerController.GetComponent<Rigidbody>();
+        }
     }
 
     private void Update()
     {
+        Keyboard keyboard = Keyboard.current;
+        if (CanEnterHyperspace && !_isHyperspaceTraveling && keyboard != null &&
+            (keyboard.leftCtrlKey.wasPressedThisFrame || keyboard.rightCtrlKey.wasPressedThisFrame))
+        {
+            BeginHyperspaceTravel();
+        }
+
         // Report once per unscaled second so diagnostics are not tied to game speed.
         if (!IsTraveling || Time.unscaledTime < _nextProgressLogTime)
             return;
@@ -100,18 +111,11 @@ public class CargoShipMovement : MonoBehaviour
             remainingDistance = $"{Vector3.Distance(position, destination):F1}";
         }
 
-        int fuelCount = _playerInventory != null && _fuelItem != null &&
-                        _playerInventory.Items.TryGetValue(_fuelItem, out int count)
-            ? count
-            : -1;
-
         Debug.Log(
             $"Cargo ship progress to '{targetName}': moved {distanceMoved:F1} units, " +
             $"commanded {_commandedDistanceSinceProgressLog:F1} units, " +
             $"{remainingDistance} units remaining, {_fixedUpdatesSinceProgressLog} fixed updates, " +
-            $"traveling {IsTraveling}, parked {IsParked}, time scale {Time.timeScale:F2}, " +
-            $"fuel distance {_fuelDistanceRemaining:F1}, " +
-            $"fuel count {fuelCount}.",
+            $"traveling {IsTraveling}, parked {IsParked}, time scale {Time.timeScale:F2}.",
             this);
         _fixedUpdatesSinceProgressLog = 0;
         _commandedDistanceSinceProgressLog = 0f;
@@ -129,6 +133,9 @@ public class CargoShipMovement : MonoBehaviour
         // Warn if the component is disabled before its active route can finish.
         if (Application.isPlaying && IsTraveling)
             Debug.LogWarning("Cargo ship movement was disabled while its route was active.", this);
+
+        if (_isHyperspaceTraveling)
+            EndHyperspaceTravel();
     }
 
     /// <summary>
@@ -184,6 +191,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_isHyperspaceTraveling)
+            MovePlayerThroughHyperspace();
+
         _fixedUpdatesSinceProgressLog++;
 
         // A followed target must still exist. Stop explicitly rather than
@@ -195,12 +205,14 @@ public class CargoShipMovement : MonoBehaviour
             return;
         }
 
-        // Travel takes priority over parked following. When travel is inactive,
-        // update the ship's world position from the saved planet-local offset.
+        // Travel takes priority over following. When idle, keep the ship parked
+        // at its planet or trail behind the player.
         if (!IsTraveling)
         {
             if (IsParked && _followsParkingPoint)
                 _rigidbody.MovePosition(_parkingPoint.TransformPoint(_parkingLocalPosition));
+            else
+                FollowPlayer();
             return;
         }
 
@@ -217,76 +229,102 @@ public class CargoShipMovement : MonoBehaviour
             return;
         }
 
-        // Each fuel unit buys a fixed distance budget. Validate it before trying
-        // to travel, then request another unit only after the current budget ends.
-        if (unitsPerFuel <= 0f)
-        {
-            Debug.LogError("Units per fuel must be greater than zero.", this);
-            StopTravel();
-            return;
-        }
-
-        if (_fuelDistanceRemaining <= 0f && !TryConsumeFuel())
-        {
-            StopTravel();
-            return;
-        }
-
         // Use the exact remaining distance for the final approach; otherwise
         // convert speed to a per-physics-tick step.
         float requestedDistance = distanceToDestination <= _arrivalDistance
             ? distanceToDestination
             : _moveSpeed * Time.fixedDeltaTime;
-        float stepDistance = Mathf.Min(requestedDistance, _fuelDistanceRemaining);
-        Vector3 nextPosition = Vector3.MoveTowards(position, destination, stepDistance);
+        Vector3 nextPosition = Vector3.MoveTowards(position, destination, requestedDistance);
         float distanceMoved = Vector3.Distance(position, nextPosition);
         _commandedDistanceSinceProgressLog += distanceMoved;
         _rigidbody.MovePosition(nextPosition);
-
-        // Debit the requested step rather than the rounded Vector3 displacement.
-        // At large coordinates, float rounding can leave a tiny positive remainder
-        // that is too small to change the Rigidbody position or trigger a refill.
-        _fuelDistanceRemaining = Mathf.Max(0f, _fuelDistanceRemaining - stepDistance);
 
         if (nextPosition == destination)
             CompleteTravel(destination);
     }
 
-    private bool TryConsumeFuel()
+    private void FollowPlayer()
     {
-        // Resolve and cache the player's inventory the first time fuel is needed.
-        if (_playerInventory == null)
+        if (_player == null)
+            return;
+
+        Vector3 followPosition = _player.position - _player.forward * _followDistance;
+        Vector3 nextPosition = Vector3.MoveTowards(
+            _rigidbody.position,
+            followPosition,
+            _moveSpeed * Time.fixedDeltaTime);
+        _rigidbody.MovePosition(nextPosition);
+    }
+
+    private void BeginHyperspaceTravel()
+    {
+        if (_playerRigidbody == null || _playerMovement == null || _playerController == null)
         {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null)
-                _playerInventory = player.GetComponent<Inventory>();
+            Debug.LogError("Hyperspace requires a player Rigidbody, PlayerMovement, and PlayerController.", this);
+            return;
         }
 
-        // Resolve the ScriptableObject fuel item if Awake could not load it.
-        if (_fuelItem == null)
-            _fuelItem = Resources.Load<Item>("Fuel");
-
-        if (_playerInventory == null)
+        if (_hyperspaceSpeed <= 0f)
         {
-            Debug.LogError("The player or its Inventory component could not be found.", this);
-            return false;
+            Debug.LogError("Hyperspace speed must be greater than zero.", this);
+            return;
         }
 
-        if (_fuelItem == null)
+        _playerWasKinematic = _playerRigidbody.isKinematic;
+        _playerMovementWasEnabled = _playerMovement.enabled;
+        _playerControllerWasEnabled = _playerController.enabled;
+        _playerController.enabled = false;
+        _playerMovement.enabled = false;
+        _playerRigidbody.isKinematic = true;
+        _isHyperspaceTraveling = true;
+    }
+
+    private void MovePlayerThroughHyperspace()
+    {
+        if (_parkingPoint == null || _playerRigidbody == null)
         {
-            Debug.LogError("The Fuel item could not be loaded from a Resources folder.", this);
-            return false;
+            Debug.LogError("The hyperspace destination or player Rigidbody was destroyed during travel.", this);
+            EndHyperspaceTravel();
+            return;
         }
 
-        // A successful removal replenishes the distance budget for this route.
-        if (!_playerInventory.Remove(_fuelItem, 1))
-        {
-            Debug.LogWarning("The cargo ship has stopped because the player is out of fuel.", this);
-            return false;
-        }
+        Vector3 destination = _parkingPoint.TransformPoint(_parkingLocalPosition);
+        Vector3 nextPosition = Vector3.MoveTowards(
+            _playerRigidbody.position,
+            destination,
+            _hyperspaceSpeed * Time.fixedDeltaTime);
 
-        _fuelDistanceRemaining = unitsPerFuel;
-        return true;
+        if (nextPosition == destination)
+        {
+            _playerRigidbody.position = destination;
+            EndHyperspaceTravel();
+        }
+        else
+        {
+            _playerRigidbody.MovePosition(nextPosition);
+        }
+    }
+
+    private void EndHyperspaceTravel()
+    {
+        _isHyperspaceTraveling = false;
+
+        if (_playerRigidbody != null)
+            _playerRigidbody.isKinematic = _playerWasKinematic;
+        if (_playerMovement != null)
+            _playerMovement.enabled = _playerMovementWasEnabled;
+        if (_playerController != null)
+            _playerController.enabled = _playerControllerWasEnabled;
+    }
+
+    private void OnGUI()
+    {
+        if (!CanEnterHyperspace || _isHyperspaceTraveling)
+            return;
+
+        GUI.Box(
+            new Rect(Screen.width * 0.5f - 120f, Screen.height - 100f, 240f, 40f),
+            "Press Ctrl to enter hyperspace");
     }
 
     private void CompleteTravel(Vector3 destination)
@@ -301,8 +339,14 @@ public class CargoShipMovement : MonoBehaviour
             ? _parkingPoint.name
             : "fixed destination";
         Debug.Log($"Cargo ship parked at '{targetName}' at {destination}.", this);
+        if (_followsParkingPoint && _parkingPoint != null)
+            _hyperspacePromptExpiresAt = Time.time + _hyperspacePromptDuration;
         Parked?.Invoke();
     }
+
+    private bool CanEnterHyperspace =>
+        IsParked && _followsParkingPoint && _parkingPoint != null &&
+        Time.time < _hyperspacePromptExpiresAt;
 
     private void BeginTravel()
     {
@@ -325,7 +369,7 @@ public class CargoShipMovement : MonoBehaviour
     private void StopTravel()
     {
         // Clear all target state so the ship neither continues nor follows a
-        // previously selected planet after an error or failed fuel check.
+        // previously selected planet after an error.
         _parkingPoint = null;
         _parkingLocalPosition = Vector3.zero;
         _followsParkingPoint = false;
