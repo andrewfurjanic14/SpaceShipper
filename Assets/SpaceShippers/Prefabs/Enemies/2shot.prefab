@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 7306778323856039525}
   - component: {fileID: 7452804937551648415}
   - component: {fileID: 5810699852180638970}
+  - component: {fileID: 3948854078324370}
+  - component: {fileID: 5595133989542793907}
   m_Layer: 8
   m_Name: 2shot
   m_TagString: Untagged
@@ -36,7 +38,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6939613677913775672}
-  - {fileID: 8593312130191498301}
   - {fileID: 7016525961673117687}
   - {fileID: 7033226633712966447}
   m_Father: {fileID: 0}
@@ -103,8 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _max: 100
-  _debrisTable: {fileID: 0}
+  _max: 75
+  ScoreGivenOnDeath: 50
 --- !u!114 &7306778323856039525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,7 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _spreadDegrees: 5.5
   _muzzles:
   - {fileID: 7016525961673117687}
   - {fileID: 7033226633712966447}
@@ -126,6 +127,7 @@ MonoBehaviour:
   _useShipForward: 1
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
+  _energy: {fileID: 0}
   FireRateMultiplier: 1
 --- !u!114 &7452804937551648415
 MonoBehaviour:
@@ -145,13 +147,15 @@ MonoBehaviour:
   _linearDampening: 1
   turnSpeed: 5
   stopDistance: 3
+  _healthGivenOnDeath: 5
+  _energyGivenOnDeath: 10
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 1500
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -170,13 +174,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.StateMachine
   targetMask:
     serializedVersion: 2
-    m_Bits: 192
-  _debrisTable: {fileID: 0}
+    m_Bits: 128
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
-  _initialState: 0
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
-  _acceptedAgressionLevel: 0.5
-  _acceptedFireAngle: 10
+  _acceptedAgressionLevel: 0.2
+  _acceptedFireAngle: 25
+--- !u!65 &3948854078324370
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303287083051736063}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 0.2, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0.32}
+--- !u!114 &5595133989542793907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303287083051736063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &2060273976998858291
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,7 +225,7 @@ GameObject:
   - component: {fileID: 6939613677913775672}
   - component: {fileID: 8560130143737296895}
   - component: {fileID: 3702063070634903861}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +316,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7033226633712966447}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -313,7 +350,7 @@ GameObject:
   - component: {fileID: 5535189312145533182}
   - component: {fileID: 5183452898279055338}
   - component: {fileID: 7815205977095429061}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -426,8 +463,7 @@ GameObject:
   - component: {fileID: 3931702043396112747}
   - component: {fileID: 6509079654243627368}
   - component: {fileID: 5404180629136742219}
-  - component: {fileID: 3475702234936568090}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506,27 +542,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3475702234936568090
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4513153518100813266}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5912659084465926840
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,7 +554,7 @@ GameObject:
   - component: {fileID: 201350739548009405}
   - component: {fileID: 6523120103040680616}
   - component: {fileID: 6943234507866787282}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -650,7 +665,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7016525961673117687}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -672,140 +687,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2740504981682884107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7922189557426547769
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8593312130191498301}
-  - component: {fileID: 226138750970201479}
-  - component: {fileID: 766464258330103091}
-  - component: {fileID: 164404492504007536}
-  m_Layer: 8
-  m_Name: Camera
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8593312130191498301
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7922189557426547769}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.8, z: -4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2740504981682884107}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!20 &226138750970201479
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7922189557426547769}
-  m_Enabled: 0
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.5
-  far clip plane: 10000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!81 &766464258330103091
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7922189557426547769}
-  m_Enabled: 0
---- !u!114 &164404492504007536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7922189557426547769}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2

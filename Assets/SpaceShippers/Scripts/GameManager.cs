@@ -1,28 +1,55 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private WaveSpawner spawner;
-    [SerializeField] private int firstWaveSize = 3;
-    [SerializeField] private int extraEnemiesPerWave = 2;
-    [SerializeField] private float timeBetweenWaves = 5f;
-    [SerializeField] private float difficultyPerWave = 0.15f; // +15% stats each wave
+    public System.DateTime lastWaveTime;
+    public bool GameActive = true;
+    public bool GamePaused = false;
+    public GameObject player = null;
+    public PlayerController PlayerController; 
 
-    public int Wave { get; private set; }
+    public bool CheatsEnabled { get; private set; } = false;
+    
+    public event Action<bool> ToggleCheatsEvent;
+    public event Action PauseGameEvent;
+    public event Action ResumeGameEvent;
+    public event Action<LogEntry> LogEvent;
 
-    private IEnumerator Start()
+    public void ToggleCheats()
     {
-        while (true)
+        CheatsEnabled = !CheatsEnabled;
+        ToggleCheatsEvent?.Invoke(CheatsEnabled);
+    }
+
+    public void TogglePause()
+    {
+        GamePaused = !GamePaused;
+        if (GamePaused)
         {
-            yield return new WaitForSeconds(timeBetweenWaves);
-
-            Wave++;
-            float difficulty = 1f + (Wave - 1) * difficultyPerWave;
-            spawner.SpawnWave(firstWaveSize + (Wave - 1) * extraEnemiesPerWave, difficulty);
-
-            // Next wave starts once every enemy is dead
-            yield return new WaitUntil(() => spawner.AliveCount <= 0);
+            PauseGame();
         }
+        else
+        {
+            ResumeGame();
+        }
+    }
+
+    private void PauseGame()
+    {
+        PauseGameEvent?.Invoke();
+    }
+    
+    private void ResumeGame()
+    {
+        ResumeGameEvent?.Invoke();
+    }
+    
+    public void Log(string message, float duration = 5f)
+    {
+        var logEntry = new LogEntry(message, duration);
+        LogEvent?.Invoke(logEntry);
     }
 }

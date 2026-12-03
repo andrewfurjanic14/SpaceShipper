@@ -61,7 +61,7 @@ namespace SpaceShippers.Scripts.Enemy
             // Check all transition packages for potential state changes (if they can find a better target)
             foreach (var sensor in _transitionPackages)
             {
-                if (sensor.sense && sensor.nextState)
+                if (sensor.sense != null && sensor.nextState != null)
                 {
                     var senseResult = sensor.sense.CheckTrigger(origin);
                     if (senseResult.sensorTriggered && senseResult.confidenceLevel > ap.responseLevel)

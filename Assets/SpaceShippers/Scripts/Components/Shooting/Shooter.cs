@@ -1,3 +1,4 @@
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,7 @@ public class Shooter : MonoBehaviour, IAimSource
     [Header("Optional: Trajectory Visualization")]
     [SerializeField] private TrajectoryPreview _trajectoryPreview;
     [SerializeField] private TrajectoryStyle _trajectoryStyle;
+    [SerializeField] private Energy _energy;
 
     // Runtime
     public bool IsFiring { get; private set; }
@@ -43,6 +45,7 @@ public class Shooter : MonoBehaviour, IAimSource
             _trajectoryPreview.Register(this, _trajectoryStyle);
 
         _projectileLayer = GetProjectileLayer();
+        _energy = GetComponent<Energy>();
     }
 
     private void OnDestroy()
@@ -79,14 +82,15 @@ public class Shooter : MonoBehaviour, IAimSource
 
     public void TryFire()
     {
-        if (!_weapon || !_weapon.ProjectilePrefab) return;
-        if (Time.time < _nextFireTime) return;
+        if (_weapon == null || _weapon.ProjectilePrefab == null) return;
+        if (_energy == null && _weapon.UseEngery) return;
+        if (Time.time < _nextFireTime || (_weapon.UseEngery && !_energy.TrySpend(_weapon.EnergyCost))) return;
             
         _nextFireTime = Time.time + 1f / (_weapon.FireRate* FireRateMultiplier);
 
         foreach (var muzzle in _muzzles)
         {
-            if (!muzzle) continue;
+            if (muzzle == null) continue;
 
             Quaternion rotation = GetAimRotation(muzzle) * GetAimOffset();
 

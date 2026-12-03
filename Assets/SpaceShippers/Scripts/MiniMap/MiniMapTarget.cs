@@ -5,7 +5,9 @@ public class MiniMapTarget : MonoBehaviour
     public enum TargetType
     {
         Enemy,
-        Planet
+        Planet, 
+        Debris, 
+        Asteroid,
     }
 
     public TargetType targetType;

@@ -1,3 +1,4 @@
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
@@ -12,6 +13,8 @@ public class PlayerController : MonoBehaviour
     private PlayerMovement _playerMovement;
     private Shooter _shooter;
     private Miner _miner;
+    private Health _health;
+    private Energy _energy;
     #endregion
 
     #region States
@@ -29,16 +32,26 @@ public class PlayerController : MonoBehaviour
     private float _rollInput;
     #endregion
 
+    private GameManager _gameManager;
+    public float CurrentScore { get; set; } = 0f;
+
     private void Awake()
     {
         _inputSystem = new PlayerInputActions();
         
         _playerMovement = GetComponent<PlayerMovement>();
+        _health = GetComponent<Health>();
+        _energy = GetComponent<Energy>();
 
         if (_shooter == null)
             _shooter = GetComponent<Shooter>();
         if (_miner == null)
             _miner = GetComponent<Miner>();
+        
+        _gameManager = FindAnyObjectByType<GameManager>();
+        _gameManager.player = gameObject; 
+        _gameManager.PlayerController = this;
+        _gameManager.PauseGameEvent += OnPause;
     }
 
     private void OnEnable()
@@ -51,14 +64,28 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled += OnShoot;
 
         _inputSystem.Player.Mine.started   += OnMine;
+        
+        _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
+        _inputSystem.Player.Pause.performed += TogglePause;
 
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
+        if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
             _inputSystem.Player.ToggleUI.performed += inventoryUI.OnTogglePressed;
         }
 
         _inputSystem.Player.Enable();
     }
+    
+    private void ToggleCheats(InputAction.CallbackContext ctx)
+    {
+        _gameManager.ToggleCheats();
+    }
+    
+    private void TogglePause(InputAction.CallbackContext ctx)
+    {
+        _gameManager.TogglePause();
+    }
+    
     private void OnDisable()
     {
         _inputSystem.Player.Dash.performed -= OnDash;
@@ -67,8 +94,11 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled -= OnShoot;
 
         _inputSystem.Player.Mine.started   -= OnMine;
+        
+        _inputSystem.Player.ToggleCheats.performed -= ToggleCheats;
+        _inputSystem.Player.Pause.performed -= TogglePause;
 
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
+        if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
             _inputSystem.Player.ToggleUI.performed -= inventoryUI.OnTogglePressed;
         }
@@ -83,19 +113,24 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
         // Read inputs
         _steerInput = _inputSystem.Player.Steer.ReadValue<Vector2>();
         _rollInput = _inputSystem.Player.Roll.ReadValue<float>();
 
+        // var shootInput = (_inputSystem.Player.Shoot.ReadValue<float>() > 0.2f) ? true : false;
+        // if (shootInput) OnShoot(new InputAction.CallbackContext());
+
         _isForwardThrusting = _inputSystem.Player.ForwardThrust.IsPressed();
         _isReverseThrusting = _inputSystem.Player.ReverseThrust.IsPressed();
-        _isBraking = _inputSystem.Player.Brake.IsPressed();
+        _isBraking = _inputSystem.Player.Brake.IsPressed() || _inputSystem.Player.Brake.ReadValue<float>() > 0.1f;
 
         _ticksSinceLastStart++;
     }
 
     private void FixedUpdate()
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
         // Movement
         _playerMovement.Steer(_steerInput);
         _playerMovement.Roll(_rollInput);
@@ -116,7 +151,7 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext ctx)
     {
         if (_playerMovement.IsDashing) return;
-        if (ctx.action.IsPressed())
+        if (ctx.action.IsPressed() || ctx.ReadValue<float>() > 0.1f)
         {
             if (_miner.IsMining)
                 _miner.StopMining();
@@ -129,7 +164,7 @@ public class PlayerController : MonoBehaviour
     } 
     private void OnMine(InputAction.CallbackContext ctx)
     {
-        if (_playerMovement.IsDashing || _ticksSinceLastStart < 5) return;
+        if (_playerMovement.IsDashing || _ticksSinceLastStart < 5 || _gameManager == null || _gameManager.GamePaused) return;
 
         if (!_miner.IsMining)
         {
@@ -146,6 +181,8 @@ public class PlayerController : MonoBehaviour
     } 
     private void OnDash(InputAction.CallbackContext ctx)
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
+        
         if (_miner.IsMining)
             _miner.StopMining();
         else if (_shooter.IsFiring)
@@ -153,13 +190,36 @@ public class PlayerController : MonoBehaviour
         
         _playerMovement.Dash();
     }
-    private void OnDashStateChanged()
+    private void OnDashStateChanged(bool isDashing)
     {
         if (_playerMovement.IsDashing) return;
+
+        if (_gameManager == null || _gameManager.GamePaused) return;
 
         if (_isShooting)
             _shooter.StartFiring();
         else if (_isMining)
             _miner.StartMining();
+    }
+    
+    public void GiveHealth(float amount)
+    {
+        if (_health != null)
+        {
+            _health.Heal(amount);
+        }
+    }
+    
+    public void GiveEnergy(float amount)
+    {
+        if (_energy != null)
+        {
+            _energy.Recharge(amount);
+        }
+    }
+
+    private void OnPause()
+    {
+        _gameManager.Log("Game Paused", 3f);
     }
 }

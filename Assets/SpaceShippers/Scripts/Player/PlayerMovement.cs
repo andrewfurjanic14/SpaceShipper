@@ -13,9 +13,9 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
 
     [Header("Steering & Movement Forces")]
-    [SerializeField] private float _maxMoveSpeed;
+    [SerializeField] public float _maxMoveSpeed;
     [SerializeField] private float _acceleration = 1.0f;
-    private float _currentSpeed = 0; 
+    public float _currentSpeed { get; private set; } = 0; 
     [SerializeField] private float _steerSpeed;
     [SerializeField] private float _brakeForce;
     [SerializeField] private float _linearDampening;
@@ -31,17 +31,31 @@ public class PlayerMovement : MonoBehaviour
     [Space]
     [SerializeField] private Color _dashColor = Color.cyan;
     [SerializeField] private Color _dashFailColor = Color.red;
+    
+    [Header("Steering & Movement Forces (Cheats)")]
+    [SerializeField] private float _maxMoveSpeedCheat;
+    [SerializeField] private float _accelerationCheat = 1.0f;
+    [SerializeField] private float _steerSpeedCheat;
+    [SerializeField] private float _brakeForceCheat;
+    [SerializeField] private float _linearDampeningCheat;
+    [SerializeField] private float _rollSpeedCheat = 1.0f; 
+    [SerializeField] private float _rollDampeningCheat;
+
+    private Vector3 _savedSpeed = Vector3.zero; 
+    private Vector3 _savedAngularVelocity = Vector3.zero;
 
     // Defaults
     private Color _defaultColor;
+    
+    private GameManager _gameManager;
 
     // Runtime Status
     public bool IsDashing { get; private set; }
 
     // Events
-    public event Action DashStateChanged;
+    public event Action<bool> DashStateChanged;
 
-    public void Awake()
+    private void Awake()
     {
         // Get components
         _rb = GetComponent<Rigidbody>();
@@ -52,10 +66,58 @@ public class PlayerMovement : MonoBehaviour
 
         // Set defaults
         _defaultColor = _shipRenderer.material.color;
+        
+        _gameManager = FindAnyObjectByType<GameManager>();
+        if (_gameManager != null)
+        {
+            _gameManager.ToggleCheatsEvent += ToggleCheats;
+        }
+    }
+
+    private void ToggleCheats(bool enables)
+    { 
+        var maxMoveSpeedStore = _maxMoveSpeed;
+        var accelerationStore = _acceleration;
+        var steerSpeedStore = _steerSpeed;
+        var brakeForceStore = _brakeForce;
+        var linearDampeningStore = _linearDampening;
+        var rollSpeedStore = _rollSpeed;
+        var rollDampeningStore = _rollDampening;
+        _maxMoveSpeed = _maxMoveSpeedCheat;
+        _acceleration = _accelerationCheat;
+        _steerSpeed = _steerSpeedCheat;
+        _brakeForce = _brakeForceCheat;
+        _linearDampening = _linearDampeningCheat;
+        _rollSpeed = _rollSpeedCheat;
+        _rollDampening = _rollDampeningCheat;
+        _maxMoveSpeedCheat = maxMoveSpeedStore;
+        _accelerationCheat = accelerationStore;
+        _steerSpeedCheat = steerSpeedStore;
+        _brakeForceCheat = brakeForceStore;
+        _linearDampeningCheat = linearDampeningStore;
+        _rollSpeedCheat = rollSpeedStore;
+        _rollDampeningCheat = rollDampeningStore;
+        
+        _gameManager.Log($"Cheats {(enables ? "Enabled" : "Disabled")}");
+    }
+
+    private void Pause()
+    {
+        _savedAngularVelocity = _rb.angularVelocity;
+        _savedSpeed = _rb.linearVelocity;
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+    }
+
+    private void Resume()
+    {
+        _rb.linearVelocity = _savedSpeed;
+        _rb.angularVelocity = _savedAngularVelocity;
     }
 
     public void Update()
     {
+        if (_gameManager.GamePaused) return;
         _rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
@@ -97,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
         _rb.AddForce(transform.forward * _dashForce, ForceMode.Impulse);
         _shipRenderer.material.color = _dashColor;
         IsDashing = true;
-        DashStateChanged?.Invoke();
+        DashStateChanged?.Invoke(IsDashing);
 
         Invoke(nameof(EndDash), _dashDuration);
     }
@@ -106,7 +168,7 @@ public class PlayerMovement : MonoBehaviour
     {
         SetDefaultColor();
         IsDashing = false;
-        DashStateChanged?.Invoke();
+        DashStateChanged?.Invoke(IsDashing);
     }
     
     public void Brake()

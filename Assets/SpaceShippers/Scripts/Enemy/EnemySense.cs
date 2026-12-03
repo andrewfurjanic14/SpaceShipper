@@ -99,7 +99,7 @@ namespace SpaceShippers.Scripts.Enemy
             
             foreach (var hit in hits)
             {
-                if (!hit) continue;
+                if (hit == null) continue;
                 
                 if (hit.transform == origin) continue; // Ignore self
                 

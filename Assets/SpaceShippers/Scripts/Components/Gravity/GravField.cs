@@ -1,5 +1,8 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using SpaceShippers.Scripts;
 
 public class GravField : MonoBehaviour
 {
@@ -13,9 +16,52 @@ public class GravField : MonoBehaviour
     public List<Rigidbody> _removalBuffer = new ();         // Removal
 
     private float _nextScan;
+    private GameManager _gameManager;
+    private List<PauseState> _pauseStates;
+
+    private void Awake()
+    {
+        _gameManager = FindAnyObjectByType<GameManager>();
+        if (_gameManager != null)
+        {
+            _gameManager.PauseGameEvent += OnPause;
+            _gameManager.ResumeGameEvent += OnResume;
+        }
+    }
+
+    private void OnPause()
+    {
+        _pauseStates = new List<PauseState>();
+        foreach (var rb in _affectedBodies)
+        {
+            if (rb == null) continue;
+            PauseState state = new PauseState
+            {
+                _speed = rb.linearVelocity,
+                _angularVelocity = rb.angularVelocity
+            };
+            _pauseStates.Add(state);
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    }
+
+    private void OnResume()
+    {
+        for (int i = 0; i < _pauseStates.Count; i++)
+        {
+            var state = _pauseStates[i];
+            var rb = _affectedBodies.ElementAt(i);
+            if (rb == null) continue;
+            rb.linearVelocity = state._speed;
+            rb.angularVelocity = state._angularVelocity;
+        }
+        _pauseStates.Clear();
+    }
 
     private void FixedUpdate()
     {
+        if (_gameManager != null && _gameManager.GamePaused) return;
         TryScan();
         ApplyGravityToAll();
         RemoveStaleBodies();
@@ -34,7 +80,7 @@ public class GravField : MonoBehaviour
         foreach (var rb in _affectedBodies)
         {
             // Skip and buffer for removal: objects that were destroyed or exited field
-            if (!rb || (rb.position - transform.position).sqrMagnitude > _radius * _radius)
+            if (rb == null || (rb.position - transform.position).sqrMagnitude > _radius * _radius)
             {
                 _removalBuffer.Add(rb);
                 continue;
@@ -67,7 +113,7 @@ public class GravField : MonoBehaviour
         {
             // identify new rb
             Rigidbody rb = _collidersInRange[i].GetComponent<Rigidbody>();
-            if (!rb) continue;
+            if (rb == null) continue;
 
             _affectedBodies.Add(rb); // HashSet avoids adding duplicates
         }
