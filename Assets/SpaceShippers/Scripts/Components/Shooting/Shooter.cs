@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Shooter : MonoBehaviour, IAimSource
 {
-    [SerializeField] private Weapon _weapon;
+    [SerializeField] public Weapon _weapon;
     [SerializeField] private float _spreadDegrees = 0f;
 
     [Header("Ship Configs")]
@@ -16,9 +16,11 @@ public class Shooter : MonoBehaviour, IAimSource
     [SerializeField] private TrajectoryStyle _trajectoryStyle;
 
     // Runtime
+    public bool IsFiring { get; private set; }
     private int _projectileLayer;
     private float _nextFireTime;
-    private bool _isFiring;
+    public float FireRateMultiplier = 1f;
+
 
     // IAimSource Accessors
     public Transform Ship => _ship;
@@ -45,27 +47,27 @@ public class Shooter : MonoBehaviour, IAimSource
 
     private void OnDestroy()
     {
-        if (_trajectoryPreview != null)
+        if (_trajectoryPreview)
             _trajectoryPreview.Unregister(this);
     }
 
     public void StartFiring()
     {
-        _isFiring = true;
-        if (_trajectoryPreview != null)
+        IsFiring = true;
+        if (_trajectoryPreview)
             _trajectoryPreview.SetVisible(this, true);
     }
 
     public void StopFiring()
     {
-        _isFiring = false;
-        if (_trajectoryPreview != null)
+        IsFiring = false;
+        if (_trajectoryPreview)
             _trajectoryPreview.SetVisible(this, false);
     }
 
     private void Update()
     {
-        if (_isFiring) TryFire();
+        if (IsFiring) TryFire();
     }
 
     // Random tilt for one bullet: a random point in a circle, used as yaw (x) and pitch (y)
@@ -75,16 +77,16 @@ public class Shooter : MonoBehaviour, IAimSource
         return Quaternion.Euler(r.y, r.x, 0f);
     }
 
-    private void TryFire()
+    public void TryFire()
     {
-        if (_weapon == null || _weapon.ProjectilePrefab == null) return;
+        if (!_weapon || !_weapon.ProjectilePrefab) return;
         if (Time.time < _nextFireTime) return;
             
-        _nextFireTime = Time.time + 1f / _weapon.FireRate; 
+        _nextFireTime = Time.time + 1f / (_weapon.FireRate* FireRateMultiplier);
 
         foreach (var muzzle in _muzzles)
         {
-            if (muzzle == null) continue;
+            if (!muzzle) continue;
 
             Quaternion rotation = GetAimRotation(muzzle) * GetAimOffset();
 
