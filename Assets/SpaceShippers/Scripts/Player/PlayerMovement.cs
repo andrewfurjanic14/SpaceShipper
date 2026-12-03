@@ -97,6 +97,7 @@ public class PlayerMovement : MonoBehaviour
         _rb.AddForce(transform.forward * _dashForce, ForceMode.Impulse);
         _shipRenderer.material.color = _dashColor;
         IsDashing = true;
+        SoundManager.Instance?.PlayBoostSound();
         DashStateChanged?.Invoke();
 
         Invoke(nameof(EndDash), _dashDuration);

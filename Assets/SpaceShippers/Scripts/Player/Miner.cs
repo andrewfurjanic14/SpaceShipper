@@ -63,6 +63,8 @@ public class Miner : MonoBehaviour, IAimSource
     public void StartMining()
     {
         IsMining = true;
+        SoundManager.Instance?.PlayMiningSound();
+
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, true);
     }
@@ -70,6 +72,7 @@ public class Miner : MonoBehaviour, IAimSource
     public void StopMining()
     {
         IsMining = false;
+        SoundManager.Instance?.StopMiningSound();
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, false);
     }

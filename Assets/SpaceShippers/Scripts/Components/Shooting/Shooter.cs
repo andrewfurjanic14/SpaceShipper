@@ -93,6 +93,16 @@ public class Shooter : MonoBehaviour, IAimSource
             Projectile p = Instantiate(_weapon.ProjectilePrefab, muzzle.position, rotation);
             p.Initialize(_projectileLayer, _weapon);
         }
+
+        // Added for player shooting sound
+        if (_ship.gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            SoundManager.Instance?.PlayLaserSound();
+        }
+        else
+        {
+            SoundManager.Instance?.PlayEnemyLaserSound(_ship.position);
+        }
     }
 
     private int GetProjectileLayer()

@@ -1,0 +1,23 @@
+AUDIO CREDITS:
+
+Laser sound:
+
+	laser3 by nsstudios -- https://freesound.org/s/344276/ -- License: Attribution 4.0
+
+Boost sound:
+
+	EXPLDsgn_Engine Ignition Burst.Engine Start.Nitro.Flare.Blast.Explosion 1-3_EM by newlocknew -- https://freesound.org/s/716972/ -- License: Attribution NonCommercial 4.0
+
+Background music:
+
+	"LIGHT YEARS_V001" 
+	by Eric Matyas
+	www.soundimage.org
+
+Engine sound:
+
+	ShipEngine.mp3 by Beussa -- https://freesound.org/s/659974/ -- License: Creative Commons 0
+
+Mining Sound:
+
+	Jackhammer by SoundsExciting -- https://freesound.org/s/428399/ -- License: Attribution 3.0
