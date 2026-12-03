@@ -8,15 +8,16 @@ public class UIController : MonoBehaviour
     [SerializeField] private Inventory _inventory;
     [SerializeField] private InventoryUI _inventoryUI;
     [SerializeField] private CraftingUI _craftingUI;
+    public CraftingUI CraftingUI => _craftingUI;
 
     private bool _needsRefresh = true;
     public bool InventoryIsOpen => _inventoryUI.IsOpen;
     public bool CraftingIsOpen => _craftingUI.IsOpen;
 
-    private void Awake()
-    {
-        _inventoryUI.InitializeInventoryUI(_inventory);
-        _craftingUI.InitializeCraftingUI(_inventory);
+    private void Start()
+    {   
+        _inventoryUI.Initialize(_inventory);
+        _craftingUI.Initialize(_inventory);
         
         _inventoryUI.SetOpen(false);
         _craftingUI.SetOpen(false);

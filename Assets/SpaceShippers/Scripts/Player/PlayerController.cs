@@ -7,14 +7,18 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CraftingStationDetector))]
 [RequireComponent(typeof(Shooter))]
 [RequireComponent(typeof(Miner))]
+[DefaultExecutionOrder(-100)]
 public class PlayerController : MonoBehaviour
 {
     #region Dependencies
     private PlayerMovement _playerMovement;
+    private Health _health;
     private UIController _UIController;
     private CraftingStationDetector _craftingStationDetector; 
     private Shooter _shooter;
     private Miner _miner;
+    private PlayerStats _playerStats;
+    private StatHandler _statHandler;
 
     #endregion
 
@@ -46,6 +50,11 @@ public class PlayerController : MonoBehaviour
         _craftingStationDetector = GetComponent<CraftingStationDetector>();
         _shooter = GetComponent<Shooter>();
         _miner = GetComponent<Miner>();
+        _health = GetComponent<Health>();
+        _statHandler = GetComponent<StatHandler>();
+
+        _playerStats = new();
+        _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
     }
 
     private void OnEnable()
@@ -59,6 +68,9 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.ToggleUI.performed += OnToggleUI;
         
         _inputSystem.Player.Enable();
+
+        _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
+        _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
     }
     private void OnDisable()
     {

@@ -13,7 +13,7 @@ public class InventoryUI : MonoBehaviour
 
     public bool IsOpen { get; private set; }
 
-    public void InitializeInventoryUI(Inventory inventory) => _inventory = inventory;
+    public void Initialize(Inventory inventory) => _inventory = inventory;
 
     public void SetOpen(bool open)
     {

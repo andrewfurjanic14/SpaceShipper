@@ -26,12 +26,24 @@ public class Health : MonoBehaviour
         _current = Mathf.Max(0f, _current - amount);
 
         // Changed
-        if (Changed != null)
-            Changed.Invoke(_current, _maxHealth);
+        Changed?.Invoke(_current, _maxHealth);
 
         // Died
         if (_current <= 0f)
             Die();
+    }
+
+    public void AdjustMaxHealth(float amount)
+    {
+        float newMax = _maxHealth + amount;
+        _maxHealth = Mathf.Max(newMax, 0.1f);
+
+        if (amount < 0)
+            _current = Mathf.Min(_current, _maxHealth);
+        else if (amount > 0)
+            _current += amount;
+
+        Changed?.Invoke(_current, _maxHealth);
     }
 
     private void Die()

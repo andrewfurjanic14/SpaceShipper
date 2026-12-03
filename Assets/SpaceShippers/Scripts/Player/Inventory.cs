@@ -20,13 +20,10 @@ public class Inventory : MonoBehaviour
         Debug.Log($"+{amount} {item}");
     }
 
-    public bool Remove(Item item, int amount)
+    public bool TryRemove(Item item, int amount)
     {
-        if (item == null) return false;
-
-        _items.TryGetValue(item, out int current);
-
-        if (amount > current) return false;
+        if (item == null || !_items.TryGetValue(item, out int current) || amount > current) 
+            return false;
 
         _items[item] = current - amount;
         Changed?.Invoke();
