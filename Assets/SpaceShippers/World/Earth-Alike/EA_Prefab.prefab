@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -3077057415701531453}
   - component: {fileID: 6446571689861828141}
   - component: {fileID: 6546788918823267675}
+  - component: {fileID: 660784853130242349}
   m_Layer: 6
   m_Name: EA_Prefab
   m_TagString: Terrestrial
@@ -130,11 +131,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e958588ddcb1a439ad50f04ad61dda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravField
-  _radius: 5
+  _radius: 7500
   _targetLayer:
     serializedVersion: 2
     m_Bits: 4096
-  _gravityStrength: 39860
+  _gravityStrength: 3986000
   _scanInterval: 1
   _removalBuffer: []
 --- !u!114 &7996297677459233720
@@ -176,10 +177,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25637d6404c740eb8af64fbeddc4b1e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Components.LevelManager
-  LevelDifficulty: 1
+  LevelDifficulty: 1.15
   MinMaxEnemyCount: {x: 50, y: 100}
   ActivationRange: 1750
-  WaveTime: 150
+  WaveTime: 200
   NumberOfWaves: 3
   LevelEnemyData: {fileID: 11400000, guid: ca48e4b7e4ab2204cabd4e4b1ad58aa3, type: 2}
   activationLayers:
@@ -207,6 +208,23 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1000
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &660784853130242349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3858081049838771276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaf73b6bac784ed0a465fa8baba7eb06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.PCG.PlanetMiningProfile
+  highValueItemTable: {fileID: 11400000, guid: b2df4e307ea3e404bb3e46035e18817e, type: 2}
+  overrideBeltSettings: 1
+  minOrbitOffsetFromSurface: 50
+  beltThickness: 25
+  asteroidCount: 200
 --- !u!1 &6554262929052714933
 GameObject:
   m_ObjectHideFlags: 0

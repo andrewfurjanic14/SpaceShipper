@@ -434,6 +434,7 @@ GameObject:
   - component: {fileID: -4982575402044910006}
   - component: {fileID: 5864501696811085578}
   - component: {fileID: 7539205773844596537}
+  - component: {fileID: 4558003500526567797}
   m_Layer: 8
   m_Name: rammer 1
   m_TagString: Untagged
@@ -621,6 +622,19 @@ MonoBehaviour:
   orbitalMask:
     serializedVersion: 2
     m_Bits: 0
+--- !u!114 &4558003500526567797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6379354001802013255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &6807734683308107642
 GameObject:
   m_ObjectHideFlags: 0

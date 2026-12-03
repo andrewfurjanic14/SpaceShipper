@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 4883242352377166436}
   - component: {fileID: -8923700338636630657}
   - component: {fileID: -7930048754181910716}
+  - component: {fileID: 7569602106897654185}
   m_Layer: 8
   m_Name: ufo
   m_TagString: Untagged
@@ -295,6 +296,19 @@ MonoBehaviour:
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
   _acceptedAgressionLevel: 0.5
   _acceptedFireAngle: 10
+--- !u!114 &7569602106897654185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043694507321688628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &9038297764660070417
 GameObject:
   m_ObjectHideFlags: 0

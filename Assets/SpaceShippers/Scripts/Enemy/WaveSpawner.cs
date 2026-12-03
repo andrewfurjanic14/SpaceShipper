@@ -18,8 +18,8 @@ public class WaveSpawner : MonoBehaviour
     
     private int AliveCount { get; set; }
     private GameManager _gameManager = null; 
-
-    private void Start()
+    
+    private void Awake()
     {
         var levelManagers = FindObjectsByType<LevelManager>(FindObjectsSortMode.InstanceID);
         foreach (var levelManager in levelManagers)
@@ -105,6 +105,8 @@ public class WaveSpawner : MonoBehaviour
                 StartCoroutine(WaveTimer(WaveTime, MinMaxEnemyCount, LevelDifficulty, 
                     _gameManager.player.transform.position, ActivationRange, 
                     NumberOfWaves, PhantomLevelEnemies.enemyPrefabs));
+                LevelDifficulty *= 1.1f; // Increase difficulty for next wave
+                MinMaxEnemyCount += new Vector2Int(1, 1); // Increase enemy count for next wave
             }
             else
             {

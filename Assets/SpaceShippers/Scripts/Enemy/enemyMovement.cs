@@ -42,12 +42,35 @@ public class EnemyMovement : MonoBehaviour
 
 
     private Rigidbody rb;
-
+    private GameManager _gameManager;
+    private Vector3 _savedSpeed = Vector3.zero;
+    private Vector3 _savedAngularVelocity = Vector3.zero;
+    
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.linearDamping = _linearDampening;
+        _gameManager = FindAnyObjectByType<GameManager>();
+        if (_gameManager != null)
+        {
+            _gameManager.PauseGameEvent += OnPause;
+            _gameManager.ResumeGameEvent += OnResume;
+        }
+    }
+
+    private void OnPause()
+    {
+        _savedSpeed = rb.linearVelocity;
+        _savedAngularVelocity = rb.angularVelocity;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
+
+    private void OnResume()
+    {
+        rb.linearVelocity = _savedSpeed;
+        rb.angularVelocity = _savedAngularVelocity;
     }
 
     private void FindNearestOrbitableObject()
@@ -91,6 +114,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_gameManager != null && _gameManager.GamePaused) return;
         rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
@@ -107,10 +131,10 @@ public class EnemyMovement : MonoBehaviour
         if (refreshCount-- <= 0)
         {
             refreshCount = refreshInterval;
-            if (!CurrentlyOrbiting)
+            if (CurrentlyOrbiting == null)
             {
                 FindNearestOrbitableObject();
-                if (!CurrentlyOrbiting) return;
+                if (CurrentlyOrbiting == null) return;
             }
         }
 
@@ -124,7 +148,7 @@ public class EnemyMovement : MonoBehaviour
         }
         else
         {
-            if (!CurrentlyOrbiting)
+            if (CurrentlyOrbiting == null)
             {
                 FindNearestOrbitableObject();
                 if (CurrentlyOrbiting == null) return;

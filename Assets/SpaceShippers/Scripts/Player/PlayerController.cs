@@ -56,8 +56,11 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled += OnShoot;
 
         _inputSystem.Player.Mine.started   += OnMine;
+        
+        _inputSystem.Player.ToggleCheats.performed += (InputAction.CallbackContext c) => _gameManager.ToggleCheats();
+        _inputSystem.Player.Pause.performed += (InputAction.CallbackContext c) => _gameManager.TogglePause();
 
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
+        if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
             _inputSystem.Player.ToggleUI.performed += inventoryUI.OnTogglePressed;
         }
@@ -73,7 +76,7 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Mine.started   -= OnMine;
 
-        if (_inventoryCanvas && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
+        if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
             _inputSystem.Player.ToggleUI.performed -= inventoryUI.OnTogglePressed;
         }
@@ -88,6 +91,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
         // Read inputs
         _steerInput = _inputSystem.Player.Steer.ReadValue<Vector2>();
         _rollInput = _inputSystem.Player.Roll.ReadValue<float>();
@@ -104,6 +108,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
         // Movement
         _playerMovement.Steer(_steerInput);
         _playerMovement.Roll(_rollInput);
@@ -137,7 +142,7 @@ public class PlayerController : MonoBehaviour
     } 
     private void OnMine(InputAction.CallbackContext ctx)
     {
-        if (_playerMovement.IsDashing || _ticksSinceLastStart < 5) return;
+        if (_playerMovement.IsDashing || _ticksSinceLastStart < 5 || _gameManager == null || _gameManager.GamePaused) return;
 
         if (!_miner.IsMining)
         {
@@ -154,6 +159,8 @@ public class PlayerController : MonoBehaviour
     } 
     private void OnDash(InputAction.CallbackContext ctx)
     {
+        if (_gameManager == null || _gameManager.GamePaused) return;
+        
         if (_miner.IsMining)
             _miner.StopMining();
         else if (_shooter.IsFiring)
@@ -164,6 +171,8 @@ public class PlayerController : MonoBehaviour
     private void OnDashStateChanged()
     {
         if (_playerMovement.IsDashing) return;
+
+        if (_gameManager == null || _gameManager.GamePaused) return;
 
         if (_isShooting)
             _shooter.StartFiring();

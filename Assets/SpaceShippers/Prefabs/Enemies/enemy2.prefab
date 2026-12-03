@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6761756562166264935}
   - component: {fileID: 337236949223666282}
   - component: {fileID: 5049601246081084574}
+  - component: {fileID: 5239512274652417292}
   m_Layer: 8
   m_Name: enemy2
   m_TagString: Untagged
@@ -229,6 +230,19 @@ MonoBehaviour:
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
   _acceptedAgressionLevel: 0.5
   _acceptedFireAngle: 10
+--- !u!114 &5239512274652417292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644126652910774295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 0
 --- !u!1 &2413227733938455600
 GameObject:
   m_ObjectHideFlags: 0

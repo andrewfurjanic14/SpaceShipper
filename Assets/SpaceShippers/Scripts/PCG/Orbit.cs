@@ -6,16 +6,16 @@ namespace SpaceShippers.Scripts.PCG
     public class Orbit : MonoBehaviour
     {
         [Header("Orbital Mechanics")]
-        [SerializeField] private float moveSpeed = 8f;
-        [SerializeField] private Vector3 orbitAxis = Vector3.up;
-        [SerializeField] private LayerMask orbitalMask;
+        public float moveSpeed = 8f;
+        public Vector3 orbitAxis = Vector3.up;
+        public LayerMask orbitalMask;
 
         [Header("Look Update Settings")]
         [SerializeField] private float turnSpeed = 5f;
 
         [Header("Moon Self-Rotation")]
         [Tooltip("If true, the same side of the moon will always face the planet (like Earth's Moon).")]
-        [SerializeField] private bool tidallyLocked = true;
+        public bool tidallyLocked = true;
         
         [Tooltip("Only works if Tidally Locked is false. Lets the moon spin on its own axis.")]
         [SerializeField] private bool customMoonSpin = false;
@@ -27,6 +27,9 @@ namespace SpaceShippers.Scripts.PCG
 
         private float planetRadius = 5f;
         
+        private GameManager _gameManager;
+        private PauseState _pauseState;
+        
         [SerializeField]
         private GameObject _currentlyOrbiting;
 
@@ -36,7 +39,7 @@ namespace SpaceShippers.Scripts.PCG
             set
             {
                 _currentlyOrbiting = value; 
-                if (value)
+                if (value != null)
                 {
                     InitOrbit();
                     InitializeAngle();
@@ -55,14 +58,40 @@ namespace SpaceShippers.Scripts.PCG
         private void Awake()
         {
             InitializeRigidbody();
+            _gameManager = FindAnyObjectByType<GameManager>();
+            if (_gameManager != null)
+            {
+                _gameManager.PauseGameEvent += OnPause;
+                _gameManager.ResumeGameEvent += OnResume;
+            }
+        }
+
+        private void OnPause()
+        {
+            _pauseState._speed = rb != null ? rb.linearVelocity : Vector3.zero;
+            _pauseState._angularVelocity = rb != null ? rb.angularVelocity : Vector3.zero;
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+        }
+        
+        private void OnResume()
+        {
+            if (rb != null)
+            {
+                rb.linearVelocity = _pauseState._speed;
+                rb.angularVelocity = _pauseState._angularVelocity;
+            }
         }
 
         private void InitializeRigidbody()
         {
-            if (!rb)
+            if (rb == null)
             {
                 rb = GetComponent<Rigidbody>();
-                if (!rb) rb = gameObject.AddComponent<Rigidbody>();
+                if (rb == null) rb = gameObject.AddComponent<Rigidbody>();
                 rb.useGravity = false;
             }
         }
@@ -75,7 +104,7 @@ namespace SpaceShippers.Scripts.PCG
         private void Start()
         {
             InitializeRigidbody();
-            if (!CurrentlyOrbiting) FindNearestOrbitableObject();
+            if (CurrentlyOrbiting == null) FindNearestOrbitableObject();
             else 
             {
                 InitOrbit();
@@ -85,15 +114,17 @@ namespace SpaceShippers.Scripts.PCG
 
         private void FixedUpdate()
         {
+            if (_gameManager.GamePaused) return;
+            
             InitializeRigidbody();
 
             if (refreshCount == 0)
             {
                 refreshCount = refreshInterval;
-                if (!CurrentlyOrbiting)
+                if (CurrentlyOrbiting == null)
                 {
                     FindNearestOrbitableObject();
-                    if (!CurrentlyOrbiting) return;
+                    if (CurrentlyOrbiting == null) return;
                 }
             }
             else
@@ -101,7 +132,7 @@ namespace SpaceShippers.Scripts.PCG
                 refreshCount--;
             }
 
-            if (!CurrentlyOrbiting) return;
+            if (CurrentlyOrbiting == null) return;
 
             // Advance the orbit loop path angle
             float angularVelocity = (targetDistance > 0.001f) ? (moveSpeed / targetDistance) : 0f;
@@ -121,7 +152,7 @@ namespace SpaceShippers.Scripts.PCG
             Vector3 orbitalOffset = (planeRight * Mathf.Cos(currentAngle) + planeForward * Mathf.Sin(currentAngle)) * targetDistance;
             Vector3 desiredPosition = planetCenter + orbitalOffset;
 
-            if (rb)
+            if (rb != null)
             {
                 rb.MovePosition(desiredPosition);
 
@@ -154,21 +185,21 @@ namespace SpaceShippers.Scripts.PCG
 
         private void Update()
         {
-            if (!CurrentlyOrbiting || !rb) return;
+            if (_gameManager.GamePaused || CurrentlyOrbiting == null || rb == null) return;
 
             rb.MoveRotation(Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime));
         }
 
         private void InitOrbit()
         {
-            if (CurrentlyOrbiting)
+            if (CurrentlyOrbiting != null)
             {
                 InitializeRigidbody();
 
                 // Capture current distance seamlessly as our target orbit radius from the new parent
                 targetDistance = Vector3.Distance(transform.position, CurrentlyOrbiting.transform.position);
 
-                if (rb)
+                if (rb != null)
                 {
                     float currentSpeed = rb.linearVelocity.magnitude;
                     if (currentSpeed > 0.1f)
@@ -178,7 +209,7 @@ namespace SpaceShippers.Scripts.PCG
                 }
 
                 var sph = CurrentlyOrbiting.GetComponent<SphereGen>();
-                if (sph)
+                if (sph != null)
                 {
                     planetRadius = sph.radius;
                 }
@@ -191,7 +222,7 @@ namespace SpaceShippers.Scripts.PCG
                 }
                 
                 var health = CurrentlyOrbiting.GetComponent<Health>();
-                if (health)
+                if (health != null)
                 {
                     health.Died += HandleTargetDeath;
                 }
@@ -200,10 +231,10 @@ namespace SpaceShippers.Scripts.PCG
 
         private void HandleTargetDeath()
         {
-            if (CurrentlyOrbiting)
+            if (CurrentlyOrbiting != null)
             {
                 var health = CurrentlyOrbiting.GetComponent<Health>();
-                if (health)
+                if (health != null)
                 {
                     health.Died -= HandleTargetDeath;
                 }
@@ -222,10 +253,10 @@ namespace SpaceShippers.Scripts.PCG
 
             foreach (var c in results)
             {
-                if (!c) continue;
+                if (c == null) continue;
                 if (c.gameObject == gameObject) continue; 
                 var orbitComponent = c.GetComponent<Orbit>();
-                if (orbitComponent && orbitComponent.mass <= 2f * mass) continue; 
+                if (orbitComponent != null && orbitComponent.mass <= 2f * mass) continue; 
                 
                 var distance = Vector3.Distance(transform.position, c.transform.position);
                 if (distance < minDistance)
@@ -240,7 +271,7 @@ namespace SpaceShippers.Scripts.PCG
 
         private void InitializeAngle()
         {
-            if (!CurrentlyOrbiting) return;
+            if (CurrentlyOrbiting == null) return;
 
             Vector3 radialVector = transform.position - CurrentlyOrbiting.transform.position;
             Vector3 perpendicularPlaneVector = Vector3.ProjectOnPlane(radialVector, orbitAxis.normalized).normalized;

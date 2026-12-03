@@ -3,30 +3,27 @@ using UnityEngine;
 
 namespace SpaceShippers.Scripts.Enemy
 {
-    enum enemyDefaultState
-    {
-        Idle,
-        Patrol,
-    }
-    
     [RequireComponent(typeof(EnemyMovement))]
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(Shooter))]
+    [RequireComponent(typeof(MiniMapTarget))]
     public class StateMachine : MonoBehaviour
     {
         [SerializeField] private LayerMask targetMask;
         [SerializeField] private ItemTable _debrisTable;
         [SerializeField] private float _debrisHealth = 50f;
-        [SerializeField] private enemyDefaultState _initialState;
         [SerializeField] private EnemyState _behavior;
         [SerializeField] private float _acceptedAgressionLevel = 0.5f; // The minimum aggression level required to fire the weapon
         [SerializeField] private float _acceptedFireAngle = 10f; // The maximum angle difference between the enemy's forward direction and the target position to fire the weapon
         
+        private MiniMapTarget _miniMapTarget;
         private EnemyMovement controller = null;
         
         private Health health = null; 
         private bool isDebris = false;
         private Shooter shooter = null;
+        
+        private GameManager _gameManager;
         
         private void Awake()
         {
@@ -34,6 +31,9 @@ namespace SpaceShippers.Scripts.Enemy
             health = GetComponent<Health>();
             shooter = GetComponent<Shooter>();
             health.Died += KillMe;
+            _miniMapTarget = GetComponent<MiniMapTarget>();
+            _miniMapTarget.targetType = MiniMapTarget.TargetType.Enemy;
+            _gameManager = FindAnyObjectByType<GameManager>();
         }
 
         private void Start()
@@ -43,7 +43,7 @@ namespace SpaceShippers.Scripts.Enemy
 
         private void Update()
         {
-            if (health == null || health.IsDead)
+            if (health == null || health.IsDead || _gameManager == null || _gameManager.GamePaused)
             {
                 return;
             }
@@ -90,8 +90,9 @@ namespace SpaceShippers.Scripts.Enemy
             if (_debrisTable != null && health != null)
             {
                 var r = gameObject.AddComponent<ResourceNode>();
-                r._itemTable = _debrisTable;            
+                r._itemTable = _debrisTable;
                 health.Revive(_debrisHealth);
+                _miniMapTarget.targetType = MiniMapTarget.TargetType.Debris;
             }
 
             enabled = false; 

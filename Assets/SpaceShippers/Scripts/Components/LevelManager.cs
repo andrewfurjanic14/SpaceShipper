@@ -16,6 +16,7 @@ namespace SpaceShippers.Scripts.Components
         public LevelEnemies LevelEnemyData;
         [SerializeField] private LayerMask activationLayers;
         [SerializeField] private SphereCollider levelTrigger;
+        private bool hasActivated = false;
 
         public event Action<GameObject, LevelManager> OnLevelActivated;
 
@@ -44,7 +45,9 @@ namespace SpaceShippers.Scripts.Components
 
         private void OnTriggerEnter(Collider other)
         {
-            if ((other.gameObject.layer & activationLayers.value) == 0) return;
+            if ((activationLayers.value & (1 << other.gameObject.layer)) != 0) return;
+            if (hasActivated) return;
+            hasActivated = true;
             OnLevelActivated?.Invoke(other.gameObject, this);
         }
         

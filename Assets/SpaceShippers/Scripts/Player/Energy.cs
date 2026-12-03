@@ -10,17 +10,20 @@ namespace SpaceShippers.Scripts.Player
         [SerializeField] private float _rechargeRate;
         public float Current { get; private set; }
         public float Max => _max;
+        
+        private GameManager _gameManager;
 
         public event Action<float, float> Changed; // Current, Max
 
         private void Awake()
         {
             Current = _max;
+            _gameManager = FindAnyObjectByType<GameManager>();
         }
 
         private void Update()
         {
-            if (Current >= _max) return;
+            if (Current >= _max || _gameManager.GamePaused) return;
             SetCurrent(Current + _rechargeRate * Time.deltaTime);
         }
 
