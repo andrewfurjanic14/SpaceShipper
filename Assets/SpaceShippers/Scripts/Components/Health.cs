@@ -9,21 +9,28 @@ public class Health : MonoBehaviour
     [SerializeField] private float _current;
     [SerializeField] private ItemTable _debrisTable;
 
-    public event Action<float, float> Changed; // current, max
+    public event Action<float, float> Changed; // Current, Max
     public event Action Died;
 
     public bool IsDead { get; private set; }
-    
+    public float Current { get; private set; }
+    public float Max => _maxHealth;
+    public void ScaleMaxHealth(float mult) { _maxHealth *= mult; Current = _max; }
+    public float ScoreGivenOnDeath = 100f;
+    private GameManager _gameManager;
+
+
     private void Awake()
     {
-        _current = _maxHealth;
+        Current = _maxHealth;
+        _gameManager = FindAnyObjectByType<GameManager>();
     }
 
     public void TakeDamage(float amount)
     {
         if (IsDead || amount <= 0f) return;
 
-        _current = Mathf.Max(0f, _current - amount);
+        Current = Mathf.Max(0f, Current - amount);
 
         // Changed
         Changed?.Invoke(_current, _maxHealth);
@@ -49,22 +56,32 @@ public class Health : MonoBehaviour
     private void Die()
     {
         IsDead = true;
+        if (_gameManager != null)
+        {
+            _gameManager.PlayerController.CurrentScore += ScoreGivenOnDeath;
+        }
+
             
         if (Died != null) 
             Died.Invoke();
         else 
             Destroy(gameObject); // nobody handled it, so default to removal
     }
-    
-    public void MakeDebris()
+
+    public void Revive(float HP)
     {
-        gameObject.layer = LayerMask.NameToLayer("Debris");
-        if (_debrisTable)
-        {
-            var r = gameObject.AddComponent<ResourceNode>();
-            r._itemTable = _debrisTable;
-            IsDead = false; 
-            _current = _maxHealth;
-        }
+        IsDead = false;
+        Current = HP; 
+    }
+    
+    public void Heal(float amount)
+    {
+        if (IsDead || amount <= 0f) return;
+
+        Current = Mathf.Min(_maxHealth, Current + amount);
+
+        // Changed
+        if (Changed != null)
+            Changed.Invoke(Current, _maxHealth);
     }
 }

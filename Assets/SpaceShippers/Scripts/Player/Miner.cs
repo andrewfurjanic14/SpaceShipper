@@ -22,13 +22,15 @@ public class Miner : MonoBehaviour, IAimSource
     [SerializeField] private LayerMask _mask = ~0;
 
     // Runtime
-    public bool _isMining { get; private set; }
+    public bool IsMining { get; private set; }
     private float _nextTick;
 
     // IAimSource Accessors
     public Transform Ship => _ship;
     public Transform[] Muzzles => _muzzles;
     public Quaternion GetAimRotation(Transform muzzle) => muzzle.rotation;
+    
+    private GameManager _gameManager;
 
 
     private void Awake()
@@ -50,11 +52,13 @@ public class Miner : MonoBehaviour, IAimSource
             _trajectoryStyle.Length = _range; 
             _trajectoryPreview.Register(this, _trajectoryStyle);
         }
+        
+        _gameManager = FindAnyObjectByType<GameManager>();
     } 
 
     private void Update()
     {
-        if (!_isMining || Time.time < _nextTick) return;
+        if (!IsMining || Time.time < _nextTick || _gameManager.GamePaused) return;
 
         _nextTick = Time.time + _interval;
         Mine();
@@ -62,14 +66,14 @@ public class Miner : MonoBehaviour, IAimSource
 
     public void StartMining()
     {
-        _isMining = true;
+        IsMining = true;
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, true);
     }
 
     public void StopMining()
     {
-        _isMining = false;
+        IsMining = false;
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, false);
     }
