@@ -13,9 +13,9 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
 
     [Header("Steering & Movement Forces")]
-    [SerializeField] private float _maxMoveSpeed;
+    [SerializeField] public float _maxMoveSpeed;
     [SerializeField] private float _acceleration = 1.0f;
-    private float _currentSpeed = 0; 
+    public float _currentSpeed { get; private set; } = 0; 
     [SerializeField] private float _steerSpeed;
     [SerializeField] private float _brakeForce;
     [SerializeField] private float _linearDampening;
@@ -53,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
     public bool IsDashing { get; private set; }
 
     // Events
-    public event Action DashStateChanged;
+    public event Action<bool> DashStateChanged;
 
     private void Awake()
     {
@@ -97,6 +97,8 @@ public class PlayerMovement : MonoBehaviour
         _linearDampeningCheat = linearDampeningStore;
         _rollSpeedCheat = rollSpeedStore;
         _rollDampeningCheat = rollDampeningStore;
+        
+        _gameManager.Log($"Cheats {(enables ? "Enabled" : "Disabled")}");
     }
 
     private void Pause()
@@ -157,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
         _rb.AddForce(transform.forward * _dashForce, ForceMode.Impulse);
         _shipRenderer.material.color = _dashColor;
         IsDashing = true;
-        DashStateChanged?.Invoke();
+        DashStateChanged?.Invoke(IsDashing);
 
         Invoke(nameof(EndDash), _dashDuration);
     }
@@ -166,7 +168,7 @@ public class PlayerMovement : MonoBehaviour
     {
         SetDefaultColor();
         IsDashing = false;
-        DashStateChanged?.Invoke();
+        DashStateChanged?.Invoke(IsDashing);
     }
     
     public void Brake()

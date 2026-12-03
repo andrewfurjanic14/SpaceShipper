@@ -9,12 +9,14 @@ public class GameManager : MonoBehaviour
     public bool GameActive = true;
     public bool GamePaused = false;
     public GameObject player = null;
+    public PlayerController PlayerController; 
 
     public bool CheatsEnabled { get; private set; } = false;
     
     public event Action<bool> ToggleCheatsEvent;
     public event Action PauseGameEvent;
     public event Action ResumeGameEvent;
+    public event Action<LogEntry> LogEvent;
 
     public void ToggleCheats()
     {
@@ -43,5 +45,11 @@ public class GameManager : MonoBehaviour
     private void ResumeGame()
     {
         ResumeGameEvent?.Invoke();
+    }
+    
+    public void Log(string message, float duration = 5f)
+    {
+        var logEntry = new LogEntry(message, duration);
+        LogEvent?.Invoke(logEntry);
     }
 }

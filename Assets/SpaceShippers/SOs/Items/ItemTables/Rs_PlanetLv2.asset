@@ -15,10 +15,10 @@ MonoBehaviour:
   _entries:
   - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
     Weight: 5
-    Amount: 5
+    Amount: 15
   - Item: {fileID: 11400000, guid: df7ae081462f11e49b7526661b72316a, type: 2}
     Weight: 3
-    Amount: 20
+    Amount: 5
   - Item: {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
     Weight: 1
-    Amount: 20
+    Amount: 13

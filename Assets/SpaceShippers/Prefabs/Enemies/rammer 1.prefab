@@ -521,7 +521,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _max: 100
+  _max: 150
+  ScoreGivenOnDeath: 75
 --- !u!114 &7077380674382459347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -535,13 +536,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _spreadDegrees: 5
   _muzzles:
   - {fileID: 3206279051957806333}
   _ship: {fileID: 8255469600416005112}
   _useShipForward: 1
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
+  _energy: {fileID: 0}
   FireRateMultiplier: 1
 --- !u!114 &-4982575402044910006
 MonoBehaviour:
@@ -561,13 +563,15 @@ MonoBehaviour:
   _linearDampening: 1
   turnSpeed: 5
   stopDistance: 3
+  _healthGivenOnDeath: 15
+  _energyGivenOnDeath: 5
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 1575
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -587,9 +591,8 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 128
-  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
-  _debrisHealth: 50
-  _initialState: 0
+  _debrisTable: {fileID: 11400000, guid: 3b29963bdd18ba444a0cd2643e0432a9, type: 2}
+  _debrisHealth: 75
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
   _acceptedAgressionLevel: 0.5
   _acceptedFireAngle: 10
@@ -611,6 +614,8 @@ MonoBehaviour:
   _linearDampening: 1
   turnSpeed: 5
   stopDistance: 3
+  _healthGivenOnDeath: 10
+  _energyGivenOnDeath: 5
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0

@@ -14,11 +14,14 @@ public class Health : MonoBehaviour
     public float Current { get; private set; }
     public float Max => _max;
     public void ScaleMaxHealth(float mult) { _max *= mult; Current = _max; }
+    public float ScoreGivenOnDeath = 100f;
+    private GameManager _gameManager;
 
 
     private void Awake()
     {
         Current = _max;
+        _gameManager = FindAnyObjectByType<GameManager>();
     }
 
     public void TakeDamage(float amount)
@@ -39,6 +42,11 @@ public class Health : MonoBehaviour
     private void Die()
     {
         IsDead = true;
+        if (_gameManager != null)
+        {
+            _gameManager.PlayerController.CurrentScore += ScoreGivenOnDeath;
+        }
+
             
         if (Died != null) 
             Died.Invoke();
@@ -50,5 +58,16 @@ public class Health : MonoBehaviour
     {
         IsDead = false;
         Current = HP; 
+    }
+    
+    public void Heal(float amount)
+    {
+        if (IsDead || amount <= 0f) return;
+
+        Current = Mathf.Min(_max, Current + amount);
+
+        // Changed
+        if (Changed != null)
+            Changed.Invoke(Current, _max);
     }
 }

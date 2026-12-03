@@ -47,5 +47,10 @@ namespace SpaceShippers.Scripts.Player
             _max = Mathf.Max(max, 0.1f);
             Changed?.Invoke(Current, _max);
         }
+        
+        public void Recharge(float amount)
+        {
+            SetCurrent(Current + amount);
+        }
     }
 }

@@ -82,6 +82,7 @@ namespace SpaceShippers.Scripts.Enemy
             if (health != null)
             {
                 health.Died -= KillMe;
+                health.ScoreGivenOnDeath = 10f; // Set the score given on debris death to 10
             }
 
             isDebris = true;

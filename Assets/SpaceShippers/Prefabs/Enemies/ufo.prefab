@@ -224,7 +224,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _max: 100
+  _max: 50
+  ScoreGivenOnDeath: 200
 --- !u!114 &4883242352377166436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,15 +238,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63354adc4edc4994eb35d5bf19063a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _weapon: {fileID: 11400000, guid: 5fe780e76635299489a95f32b81f3498, type: 2}
+  _spreadDegrees: 1
   _muzzles:
   - {fileID: 5264138193481776074}
   _ship: {fileID: 930232949314781848}
   _useShipForward: 1
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
-  FireRateMultiplier: 1
+  _energy: {fileID: 0}
+  FireRateMultiplier: 2
 --- !u!114 &-8923700338636630657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,19 +260,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3febb19614de137478c765e9ae8a502e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  _maxMoveSpeed: 8
+  _maxMoveSpeed: 10
   _acceleration: 5
-  _brakeForce: 7
+  _brakeForce: 20
   _linearDampening: 1
   turnSpeed: 5
   stopDistance: 3
+  _healthGivenOnDeath: 25
+  _energyGivenOnDeath: 25
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 1450
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -290,12 +294,11 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 128
-  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
+  _debrisTable: {fileID: 11400000, guid: 3b29963bdd18ba444a0cd2643e0432a9, type: 2}
   _debrisHealth: 50
-  _initialState: 0
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
-  _acceptedAgressionLevel: 0.5
-  _acceptedFireAngle: 10
+  _acceptedAgressionLevel: 0.25
+  _acceptedFireAngle: 15
 --- !u!114 &7569602106897654185
 MonoBehaviour:
   m_ObjectHideFlags: 0

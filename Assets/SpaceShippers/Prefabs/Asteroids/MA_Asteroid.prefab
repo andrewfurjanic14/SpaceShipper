@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: _max
       value: 175
       objectReference: {fileID: 0}
+    - target: {fileID: 2156779618147985634, guid: 00ca6245d7b765049b4f2ec324509b0c, type: 3}
+      propertyPath: ScoreGivenOnDeath
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3764332026102545684, guid: 00ca6245d7b765049b4f2ec324509b0c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

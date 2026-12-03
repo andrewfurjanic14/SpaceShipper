@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -4470659313785737372}
   - component: {fileID: 4008976201919760275}
   - component: {fileID: 1312295194486247921}
+  - component: {fileID: 8397168522070943676}
   m_Layer: 6
   m_Name: MnA_Prefab
   m_TagString: Terrestrial
@@ -199,9 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 2500
-  _current: 0
-  _debrisTable: {fileID: 0}
+  _max: 100
 --- !u!114 &1312295194486247921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,3 +214,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
   _itemTable: {fileID: 11400000, guid: d448120ec29974a9fad97b68ac8efe70, type: 2}
+  shrinkWithHealth: 0
+  minDamageScaleMultiplier: 0.45
+--- !u!114 &8397168522070943676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3858081049838771276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c272cf8881e2d4d83142b500176867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
+  targetType: 1

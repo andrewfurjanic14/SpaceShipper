@@ -9,4 +9,6 @@ public class Weapon : ScriptableObject
     public float SpreadDegrees = 0f;
     public float ProjectileSpeed = 60f;
     public float ProjectileLifetime = 4f;
+    public bool UseEngery = false; 
+    public float EnergyCost = 0.1f;
 }

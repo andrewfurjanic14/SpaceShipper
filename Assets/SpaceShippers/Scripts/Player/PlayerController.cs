@@ -1,3 +1,4 @@
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
@@ -12,6 +13,8 @@ public class PlayerController : MonoBehaviour
     private PlayerMovement _playerMovement;
     private Shooter _shooter;
     private Miner _miner;
+    private Health _health;
+    private Energy _energy;
     #endregion
 
     #region States
@@ -30,12 +33,15 @@ public class PlayerController : MonoBehaviour
     #endregion
 
     private GameManager _gameManager;
+    public float CurrentScore { get; set; } = 0f;
 
     private void Awake()
     {
         _inputSystem = new PlayerInputActions();
         
         _playerMovement = GetComponent<PlayerMovement>();
+        _health = GetComponent<Health>();
+        _energy = GetComponent<Energy>();
 
         if (_shooter == null)
             _shooter = GetComponent<Shooter>();
@@ -44,6 +50,8 @@ public class PlayerController : MonoBehaviour
         
         _gameManager = FindAnyObjectByType<GameManager>();
         _gameManager.player = gameObject; 
+        _gameManager.PlayerController = this;
+        _gameManager.PauseGameEvent += OnPause;
     }
 
     private void OnEnable()
@@ -57,8 +65,8 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Mine.started   += OnMine;
         
-        _inputSystem.Player.ToggleCheats.performed += (InputAction.CallbackContext c) => _gameManager.ToggleCheats();
-        _inputSystem.Player.Pause.performed += (InputAction.CallbackContext c) => _gameManager.TogglePause();
+        _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
+        _inputSystem.Player.Pause.performed += TogglePause;
 
         if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
@@ -67,6 +75,17 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Enable();
     }
+    
+    private void ToggleCheats(InputAction.CallbackContext ctx)
+    {
+        _gameManager.ToggleCheats();
+    }
+    
+    private void TogglePause(InputAction.CallbackContext ctx)
+    {
+        _gameManager.TogglePause();
+    }
+    
     private void OnDisable()
     {
         _inputSystem.Player.Dash.performed -= OnDash;
@@ -75,6 +94,9 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Shoot.canceled -= OnShoot;
 
         _inputSystem.Player.Mine.started   -= OnMine;
+        
+        _inputSystem.Player.ToggleCheats.performed -= ToggleCheats;
+        _inputSystem.Player.Pause.performed -= TogglePause;
 
         if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
@@ -168,7 +190,7 @@ public class PlayerController : MonoBehaviour
         
         _playerMovement.Dash();
     }
-    private void OnDashStateChanged()
+    private void OnDashStateChanged(bool isDashing)
     {
         if (_playerMovement.IsDashing) return;
 
@@ -178,5 +200,26 @@ public class PlayerController : MonoBehaviour
             _shooter.StartFiring();
         else if (_isMining)
             _miner.StartMining();
+    }
+    
+    public void GiveHealth(float amount)
+    {
+        if (_health != null)
+        {
+            _health.Heal(amount);
+        }
+    }
+    
+    public void GiveEnergy(float amount)
+    {
+        if (_energy != null)
+        {
+            _energy.Recharge(amount);
+        }
+    }
+
+    private void OnPause()
+    {
+        _gameManager.Log("Game Paused", 3f);
     }
 }
