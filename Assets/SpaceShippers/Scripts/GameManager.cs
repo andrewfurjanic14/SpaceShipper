@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
     public GameObject player = null;
     public PlayerController PlayerController; 
     public PlayerInputActions PlayerInputActions;
+    public GameObject CargoShip; 
+    public CargoShipMovement CargoShipMovement;
 
     public bool CheatsEnabled { get; private set; } = false;
     
@@ -19,6 +21,7 @@ public class GameManager : MonoBehaviour
     public event Action PauseGameEvent;
     public event Action ResumeGameEvent;
     public event Action<LogEntry> LogEvent;
+    public event Action CargoShipDeathEvent;
 
     public void ToggleCheats()
     {
@@ -53,5 +56,10 @@ public class GameManager : MonoBehaviour
     {
         var logEntry = new LogEntry(message, duration);
         LogEvent?.Invoke(logEntry);
+    }
+
+    public void OnCargoShipDeath()
+    {
+        CargoShipDeathEvent?.Invoke();
     }
 }

@@ -19,7 +19,7 @@ public class Shooter : MonoBehaviour, IAimSource
 
     // Runtime
     public bool IsFiring { get; private set; }
-    private int _projectileLayer;
+    [SerializeField] private int _projectileLayer;
     private float _nextFireTime;
     public float FireRateMultiplier = 1f;
 

@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 /// trails the player when idle, and decelerates the player into hyperspace.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Health))]
 public class CargoShipMovement : MonoBehaviour
 {
     [Header("Movement & Arrival")]
@@ -65,6 +66,8 @@ public class CargoShipMovement : MonoBehaviour
     private PlayerMovement _playerMovement;
     private PlayerController _playerController;
     private GameManager _gameManager;
+    private Health _health;
+    [SerializeField] private float _healthPerSecond = 1f;
 
     private bool _isHyperspaceTraveling;
     private bool _playerWasKinematic;
@@ -106,6 +109,11 @@ public class CargoShipMovement : MonoBehaviour
     private void Awake()
     {
         _gameManager = FindAnyObjectByType<GameManager>();
+        _gameManager.CargoShip = gameObject;
+        _gameManager.CargoShipMovement = this;
+        _gameManager.CargoShipDeathEvent += OnDeathLog;
+        _health = GetComponent<Health>();
+        _health.Died += OnDeath;
         _rigidbody = GetComponent<Rigidbody>();
 
         _rigidbody.useGravity = false;
@@ -131,6 +139,17 @@ public class CargoShipMovement : MonoBehaviour
                 _terrestrialLayer = 1 << terrestrialIndex;
         }
     }
+    
+    private void OnDeathLog()
+    {
+        _gameManager.Log("The cargo ship has been destroyed.", 10f);
+    }
+
+    private void OnDeath()
+    {
+        _gameManager.OnCargoShipDeath();
+        gameObject.SetActive(false);
+    }
 
     private void Start()
     {
@@ -151,6 +170,11 @@ public class CargoShipMovement : MonoBehaviour
         if (_gameManager == null || _gameManager.GamePaused)
             return;
 
+        if (!IsTraveling || _isClosingToFollowRange)
+        {
+            _health.Heal(_healthPerSecond * Time.deltaTime);
+        }
+        
         if (!IsTraveling || Time.unscaledTime < _nextProgressLogTime)
             return;
 

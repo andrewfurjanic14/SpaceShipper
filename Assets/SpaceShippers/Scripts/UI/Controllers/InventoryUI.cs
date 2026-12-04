@@ -124,6 +124,7 @@ namespace SpaceShippers.Scripts.UI.Controllers
             _status.alpha = open ? 1f : 0f;
             _status.interactable = open;
             _status.blocksRaycasts = open;
+            _scoreText.alpha = open ? 1f : 0f;
         }
 
         public void Refresh()
