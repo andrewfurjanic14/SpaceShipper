@@ -2,10 +2,14 @@ using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using SpaceShippers.Scripts.UI.Controllers;
 
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(UIController))]
+[RequireComponent(typeof(CraftingStationDetector))]
 [RequireComponent(typeof(Shooter))]
 [RequireComponent(typeof(Miner))]
+[DefaultExecutionOrder(-100)]
 public class PlayerController : MonoBehaviour
 {
     #region Dependencies
@@ -15,6 +19,10 @@ public class PlayerController : MonoBehaviour
     private Miner _miner;
     private Health _health;
     private Energy _energy;
+    private PlayerStats _playerStats;
+    private StatHandler _statHandler;
+    private UIController _UIController;
+    private CraftingStationDetector _craftingStationDetector; 
     #endregion
 
     #region States
@@ -34,6 +42,10 @@ public class PlayerController : MonoBehaviour
 
     private GameManager _gameManager;
     public float CurrentScore { get; set; } = 0f;
+    
+    #region UI
+    [SerializeField] private Slider _dashMeter;
+    #endregion
 
     private void Awake()
     {
@@ -42,17 +54,21 @@ public class PlayerController : MonoBehaviour
         _playerMovement = GetComponent<PlayerMovement>();
         _health = GetComponent<Health>();
         _energy = GetComponent<Energy>();
-
-        if (_shooter == null)
-            _shooter = GetComponent<Shooter>();
-        if (_miner == null)
-            _miner = GetComponent<Miner>();
         
         _gameManager = FindAnyObjectByType<GameManager>();
         _gameManager.player = gameObject; 
         _gameManager.PlayerController = this;
         _gameManager.PauseGameEvent += OnPause;
+        _gameManager.ResumeGameEvent += OnResume;
         _gameManager.PlayerInputActions = _inputSystem;
+        _UIController = GetComponent<UIController>();
+        _craftingStationDetector = GetComponent<CraftingStationDetector>();
+        _shooter = GetComponent<Shooter>();
+        _miner = GetComponent<Miner>();
+        _health = GetComponent<Health>();
+        _statHandler = GetComponent<StatHandler>();
+        _playerStats = new();
+        _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
     }
 
     private void OnEnable()
@@ -69,12 +85,21 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
         _inputSystem.Player.Pause.performed += TogglePause;
 
-        if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
-        {
-            _inputSystem.Player.ToggleUI.performed += inventoryUI.OnTogglePressed;
-        }
+        // if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
+        // {
+        //     _inputSystem.Player.ToggleUI.performed += inventoryUI.OnToggle;
+        // }
 
         _inputSystem.Player.Enable();
+        _inputSystem.Player.ToggleUI.performed += OnToggleUI;
+
+        _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
+        _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
+    }
+    
+    private void OnToggleUI(InputAction.CallbackContext ctx)
+    {
+        _UIController.ToggleOpen(_craftingStationDetector.StationInRange);
     }
     
     private void ToggleCheats(InputAction.CallbackContext ctx)
@@ -89,7 +114,10 @@ public class PlayerController : MonoBehaviour
     
     private void OnDisable()
     {
+        if (_inputSystem == null) return;
+        
         _inputSystem.Player.Dash.performed -= OnDash;
+        _playerMovement.DashStateChanged -= OnDashStateChanged;
 
         _inputSystem.Player.Shoot.started  -= OnShoot;
         _inputSystem.Player.Shoot.canceled -= OnShoot;
@@ -101,12 +129,16 @@ public class PlayerController : MonoBehaviour
 
         if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {
-            _inputSystem.Player.ToggleUI.performed -= inventoryUI.OnTogglePressed;
+            _inputSystem.Player.ToggleUI.performed -= inventoryUI.OnToggle;
         }
 
+        _inputSystem.Player.Enable();
+
+        _playerStats.OnMaxHealthChanged -= _health.AdjustMaxHealth;
+        
         _inputSystem.Player.Disable();
 
-        if (_shooter.IsFiring)
+        if (_isShooting)
             _shooter.StopFiring();
         if (_miner.IsMining)
             _miner.StopMining();
@@ -169,7 +201,7 @@ public class PlayerController : MonoBehaviour
 
         if (!_miner.IsMining)
         {
-            if (_shooter.IsFiring)
+            if (_isShooting)
                 _shooter.StopFiring();
             _miner.StartMining();
             _isMining = true;
@@ -186,7 +218,7 @@ public class PlayerController : MonoBehaviour
         
         if (_miner.IsMining)
             _miner.StopMining();
-        else if (_shooter.IsFiring)
+        else if (_isShooting)
             _shooter.StopFiring();
         
         _playerMovement.Dash();
@@ -223,4 +255,10 @@ public class PlayerController : MonoBehaviour
     {
         _gameManager.Log("Game Paused", 3f);
     }
+
+    private void OnResume()
+    {
+        _gameManager.Log("Game Resumed", 3f);
+    }
+        
 }

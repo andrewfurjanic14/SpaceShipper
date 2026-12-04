@@ -5,22 +5,23 @@ using UnityEngine.Serialization;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float _max = 100f;
+    [SerializeField] private float _maxHealth = 100f;
+    [SerializeField] private ItemTable _debrisTable;
 
     public event Action<float, float> Changed; // Current, Max
     public event Action Died;
 
     public bool IsDead { get; private set; }
     public float Current { get; private set; }
-    public float Max => _max;
-    public void ScaleMaxHealth(float mult) { _max *= mult; Current = _max; }
+    public float Max => _maxHealth;
+    public void ScaleMaxHealth(float mult) { _maxHealth *= mult; Current = _maxHealth; }
     public float ScoreGivenOnDeath = 100f;
     private GameManager _gameManager;
 
 
     private void Awake()
     {
-        Current = _max;
+        Current = _maxHealth;
         _gameManager = FindAnyObjectByType<GameManager>();
     }
 
@@ -31,12 +32,24 @@ public class Health : MonoBehaviour
         Current = Mathf.Max(0f, Current - amount);
 
         // Changed
-        if (Changed != null)
-            Changed.Invoke(Current, _max);
+        Changed?.Invoke(Current, _maxHealth);
 
         // Died
         if (Current <= 0f)
             Die();
+    }
+
+    public void AdjustMaxHealth(float amount)
+    {
+        float newMax = _maxHealth + amount;
+        _maxHealth = Mathf.Max(newMax, 0.1f);
+
+        if (amount < 0)
+            Current = Mathf.Min(Current, _maxHealth);
+        else if (amount > 0)
+            Current += amount;
+
+        Changed?.Invoke(Current, _maxHealth);
     }
 
     private void Die()
@@ -64,10 +77,10 @@ public class Health : MonoBehaviour
     {
         if (IsDead || amount <= 0f) return;
 
-        Current = Mathf.Min(_max, Current + amount);
+        Current = Mathf.Min(_maxHealth, Current + amount);
 
         // Changed
         if (Changed != null)
-            Changed.Invoke(Current, _max);
+            Changed.Invoke(Current, _maxHealth);
     }
 }

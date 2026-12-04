@@ -28,13 +28,10 @@ public class Inventory : MonoBehaviour
         _gameManager.Log($"+{amount} {item}");
     }
 
-    public bool Remove(Item item, int amount)
+    public bool TryRemove(Item item, int amount)
     {
-        if (item == null) return false;
-
-        _items.TryGetValue(item, out int current);
-
-        if (amount > current) return false;
+        if (item == null || !_items.TryGetValue(item, out int current) || amount > current) 
+            return false;
 
         _items[item] = current - amount;
         Changed?.Invoke();
@@ -42,5 +39,20 @@ public class Inventory : MonoBehaviour
         Debug.Log($"-{amount} {item}");
         _gameManager.Log($"-{amount} {item}");
         return true;
+    }
+
+    public bool CanAfford(Cost[] recipe)
+    {
+        foreach (Cost cost in recipe)
+        {
+            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount)
+                return false;
+        }
+        return true;
+    }
+
+    public bool CanAfford(Item item, int cost) {
+
+        return _items.TryGetValue(item, out var amount) && amount >= cost;
     }
 }
