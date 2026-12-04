@@ -10,18 +10,29 @@ public class GameManager : MonoBehaviour
     public bool GameActive = true;
     public bool GamePaused = false;
     public GameObject player = null;
-    public PlayerController PlayerController; 
+    public PlayerController PlayerController;
     public PlayerInputActions PlayerInputActions;
-    public GameObject CargoShip; 
+    public GameObject CargoShip;
     public CargoShipMovement CargoShipMovement;
+    [SerializeField] private Health cargoShipHealth;
+    [SerializeField] private float regenDuration = 1.5f;
 
     public bool CheatsEnabled { get; private set; } = false;
-    
+
     public event Action<bool> ToggleCheatsEvent;
     public event Action PauseGameEvent;
     public event Action ResumeGameEvent;
     public event Action<LogEntry> LogEvent;
     public event Action CargoShipDeathEvent;
+
+    // number of the most recently started wave
+    public int CurrentWave { get; private set; }
+    public int EnemiesAlive { get; private set; } // num enemies currently alive
+    public event Action WaveStatusChanged;
+    public event Action<int> WaveClearedEvent;
+    private Coroutine _regenRoutine;
+
+
 
     public void ToggleCheats()
     {
@@ -46,12 +57,12 @@ public class GameManager : MonoBehaviour
     {
         PauseGameEvent?.Invoke();
     }
-    
+
     private void ResumeGame()
     {
         ResumeGameEvent?.Invoke();
     }
-    
+
     public void Log(string message, float duration = 5f)
     {
         var logEntry = new LogEntry(message, duration);
@@ -61,5 +72,67 @@ public class GameManager : MonoBehaviour
     public void OnCargoShipDeath()
     {
         CargoShipDeathEvent?.Invoke();
+    }
+
+
+    // Wave tracking for wavespawner
+    public int BeginWave()
+    {
+        CurrentWave++;
+        WaveStatusChanged?.Invoke();
+        return CurrentWave;
+    }
+
+    public void OnEnemySpawned()
+    {
+        EnemiesAlive++;
+        WaveStatusChanged?.Invoke();
+    }
+
+    public void OnEnemyDied()
+    {
+        EnemiesAlive = Mathf.Max(0, EnemiesAlive - 1);
+        WaveStatusChanged?.Invoke();
+    }
+
+    public void OnWaveCleared(int wave)
+    {
+        WaveClearedEvent?.Invoke(wave);
+        HealCargoShip();
+    }
+
+    // Cargo ship regen
+    private Health GetCargoShipHealth()
+    {
+        // CargoShipMovement registers itself as GameManager.CargoShip on Awake
+        if (cargoShipHealth == null && CargoShip != null)
+            cargoShipHealth = CargoShip.GetComponent<Health>();
+        return cargoShipHealth;
+    }
+
+    private void HealCargoShip()
+    {
+        var health = GetCargoShipHealth();
+        if (health == null || health.IsDead) return;
+
+        // Waves can finish close together: never run two regens at once
+        if (_regenRoutine != null) StopCoroutine(_regenRoutine);
+
+        if (regenDuration <= 0f)
+            health.Heal(health.Max - health.Current);
+        else
+            _regenRoutine = StartCoroutine(RegenRoutine(health));
+    }
+
+    private IEnumerator RegenRoutine(Health health)
+    {
+        float healPerSecond = (health.Max - health.Current) / regenDuration;
+        while (health != null && !health.IsDead && health.Current < health.Max)
+        {
+            if (!GamePaused) health.Heal(healPerSecond * Time.deltaTime);
+            yield return null;
+        }
+
+        _regenRoutine = null;
     }
 }

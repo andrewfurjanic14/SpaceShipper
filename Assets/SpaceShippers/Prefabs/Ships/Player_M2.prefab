@@ -3761,6 +3761,7 @@ MonoBehaviour:
   _trajectoryPreview: {fileID: 185459764526433697}
   _trajectoryStyle: {fileID: 11400000, guid: e4e00c41e9879407388b2e774581cc04, type: 2}
   _energy: {fileID: 289296094842298602}
+  _projectileLayer: 0
   FireRateMultiplier: 1
 --- !u!114 &4172604840465144412
 MonoBehaviour:

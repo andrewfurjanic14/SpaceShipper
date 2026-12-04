@@ -60,6 +60,9 @@ public class WaveSpawner : MonoBehaviour
         
         Debug.Log($"Spawning wave of {count} enemies with difficulty {difficulty} at {spawnCenter} within {spawnDistance} units.");
 
+        var waveNumber = _gameManager != null ? _gameManager.BeginWave() : 0;
+        var waveRemaining = 0;
+
         for (var i = 0; i < count; i++)
         {
             var pos = spawnCenter + Random.onUnitSphere * spawnDistance;
@@ -74,10 +77,27 @@ public class WaveSpawner : MonoBehaviour
 
             // Count the enemy as gone the first time it dies
             AliveCount++;
+            waveRemaining++;
+            if (_gameManager != null) _gameManager.OnEnemySpawned();
+
             Action onDied = null;
-            onDied = () => { AliveCount--; health.Died -= onDied; };
+            onDied = () =>
+            {
+                AliveCount--;
+                health.Died -= onDied;
+
+                if (_gameManager == null) return;
+                _gameManager.OnEnemyDied();
+
+                // Last enemy of this wave: the wave is over
+                waveRemaining--;
+                if (waveRemaining <= 0) _gameManager.OnWaveCleared(waveNumber);
+            };
             health.Died += onDied;
         }
+
+        // Nothing actually spawned (e.g. empty prefab slots): the wave is over immediately
+        if (waveRemaining == 0 && _gameManager != null) _gameManager.OnWaveCleared(waveNumber);
     }
     
     private IEnumerator WaveTimer(float time, Vector2Int minMaxEnemyCount, float levelDifficulty, Vector3 spawnCenter, 
