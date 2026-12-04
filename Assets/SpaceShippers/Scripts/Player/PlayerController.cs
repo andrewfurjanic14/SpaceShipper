@@ -94,7 +94,7 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.ToggleUI.performed += OnToggleUI;
 
         _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
-        _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
+        // _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
     }
     
     private void OnToggleUI(InputAction.CallbackContext ctx)
