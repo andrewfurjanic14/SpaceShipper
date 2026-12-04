@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: CSpecialAttackUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::StatCraftable
   Item: {fileID: 11400000, guid: 51c3a2f5e70fd423b91778600efc9c16, type: 2}
-  Recipe: []
+  Recipe:
+  - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
+    Amount: 50
   StartLevel: 1
   MaxLevel: 10
   Description: 

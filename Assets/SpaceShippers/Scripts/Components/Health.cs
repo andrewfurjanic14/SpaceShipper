@@ -6,7 +6,6 @@ using UnityEngine.Serialization;
 public class Health : MonoBehaviour
 {
     [SerializeField] private float _maxHealth = 100f;
-    [SerializeField] private float _current;
     [SerializeField] private ItemTable _debrisTable;
 
     public event Action<float, float> Changed; // Current, Max
@@ -15,7 +14,7 @@ public class Health : MonoBehaviour
     public bool IsDead { get; private set; }
     public float Current { get; private set; }
     public float Max => _maxHealth;
-    public void ScaleMaxHealth(float mult) { _maxHealth *= mult; Current = _max; }
+    public void ScaleMaxHealth(float mult) { _maxHealth *= mult; Current = _maxHealth; }
     public float ScoreGivenOnDeath = 100f;
     private GameManager _gameManager;
 
@@ -33,10 +32,10 @@ public class Health : MonoBehaviour
         Current = Mathf.Max(0f, Current - amount);
 
         // Changed
-        Changed?.Invoke(_current, _maxHealth);
+        Changed?.Invoke(Current, _maxHealth);
 
         // Died
-        if (_current <= 0f)
+        if (Current <= 0f)
             Die();
     }
 
@@ -46,11 +45,11 @@ public class Health : MonoBehaviour
         _maxHealth = Mathf.Max(newMax, 0.1f);
 
         if (amount < 0)
-            _current = Mathf.Min(_current, _maxHealth);
+            Current = Mathf.Min(Current, _maxHealth);
         else if (amount > 0)
-            _current += amount;
+            Current += amount;
 
-        Changed?.Invoke(_current, _maxHealth);
+        Changed?.Invoke(Current, _maxHealth);
     }
 
     private void Die()

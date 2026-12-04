@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using SpaceShippers.Scripts.UI.Controllers;
 
 public class GameManager : MonoBehaviour
 {

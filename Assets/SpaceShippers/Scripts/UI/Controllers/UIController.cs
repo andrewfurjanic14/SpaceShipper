@@ -1,77 +1,89 @@
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class UIController : MonoBehaviour
+namespace SpaceShippers.Scripts.UI.Controllers
 {
-    [SerializeField] private Inventory _inventory;
-    [SerializeField] private InventoryUI _inventoryUI;
-    [SerializeField] private CraftingUI _craftingUI;
-    public CraftingUI CraftingUI => _craftingUI;
+    public class UIController : MonoBehaviour
+    {
+        [SerializeField] private Inventory _inventory;
+        [SerializeField] private InventoryUI _inventoryUI;
+        [SerializeField] private CraftingUI _craftingUI;
+        public CraftingUI CraftingUI => _craftingUI;
 
-    private bool _needsRefresh = true;
-    public bool InventoryIsOpen => _inventoryUI.IsOpen;
-    public bool CraftingIsOpen => _craftingUI.IsOpen;
-
-    private void Start()
-    {   
-        _inventoryUI.Initialize(_inventory);
-        _craftingUI.Initialize(_inventory);
+        private bool _needsRefresh = true;
+        public bool InventoryIsOpen => _inventoryUI.IsOpen;
+        public bool CraftingIsOpen => _craftingUI.IsOpen;
         
-        _inventoryUI.SetOpen(false);
-        _craftingUI.SetOpen(false);
-    }
+        private GameManager _gameManager;
 
-    private void OnEnable()
-    {
-        _inventory.Changed += OnInventoryChanged;
-        CraftingStationDetector.StationInRangeChanged += OnStationInRangeChanged;
-    }
-
-    private void OnDisable()
-    {
-        _inventory.Changed -= OnInventoryChanged;
-        CraftingStationDetector.StationInRangeChanged -= OnStationInRangeChanged;
-    }
-
-    private void OnInventoryChanged()
-    {
-        _needsRefresh = true;
-        
-        if (InventoryIsOpen) 
-            Refresh();
-    }
-
-    public void ToggleOpen(bool canCraft)
-    {
-        if (!canCraft)
+        private void Awake()
         {
-            _inventoryUI.SetOpen(!InventoryIsOpen);
-        }
-        else
-        {
-            _craftingUI.SetOpen(!CraftingIsOpen);
-
-            if (!InventoryIsOpen)
-                _inventoryUI.SetOpen(true);
+            _gameManager = FindAnyObjectByType<GameManager>();
         }
 
-        if (InventoryIsOpen && _needsRefresh)
-            Refresh();
-    }
+        private void Start()
+        {
+            _inventoryUI.Initialize(_inventory);
+            _craftingUI.Initialize(_inventory);
 
-    private void OnStationInRangeChanged(bool inRange)
-    {
-        if (!inRange && CraftingIsOpen)
+            _inventoryUI.SetOpen(false);
             _craftingUI.SetOpen(false);
-    }
+        }
 
-    private void Refresh()
-    {
-        _needsRefresh = false;
+        private void OnEnable()
+        {
+            _inventory.Changed += OnInventoryChanged;
+            CraftingStationDetector.StationInRangeChanged += OnStationInRangeChanged;
+        }
 
-        _inventoryUI.Refresh();
-        _craftingUI.Refresh();
+        private void OnDisable()
+        {
+            _inventory.Changed -= OnInventoryChanged;
+            CraftingStationDetector.StationInRangeChanged -= OnStationInRangeChanged;
+        }
+
+        private void OnInventoryChanged()
+        {
+            _needsRefresh = true;
+
+            if (InventoryIsOpen)
+                Refresh();
+        }
+
+        public void ToggleOpen(bool canCraft)
+        {
+            if (!canCraft)
+            {
+                _inventoryUI.SetOpen(!InventoryIsOpen);
+            }
+            else
+            {
+                _gameManager.TogglePause();
+                _craftingUI.SetOpen(!CraftingIsOpen);
+
+                if (!InventoryIsOpen)
+                    _inventoryUI.SetOpen(true);
+            }
+
+            if (InventoryIsOpen && _needsRefresh)
+                Refresh();
+        }
+
+        private void OnStationInRangeChanged(bool inRange)
+        {
+            if (!inRange && CraftingIsOpen)
+            {
+                _craftingUI.SetOpen(false);
+            }
+        }
+
+        private void Refresh()
+        {
+            _needsRefresh = false;
+
+            _inventoryUI.Refresh();
+            _craftingUI.Refresh();
+        }
     }
 }
