@@ -5169,7 +5169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _maxHealth: 5
+  _maxHealth: 100
   _debrisTable: {fileID: 0}
   ScoreGivenOnDeath: 0
 --- !u!114 &38032881420237332
