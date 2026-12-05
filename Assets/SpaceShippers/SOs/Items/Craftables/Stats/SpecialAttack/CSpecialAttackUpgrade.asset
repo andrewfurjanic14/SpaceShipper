@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatCraftable
   Item: {fileID: 11400000, guid: 51c3a2f5e70fd423b91778600efc9c16, type: 2}
   Recipe:
-  - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
-    Amount: 50
+  - Item: {fileID: 11400000, guid: dbcf477f698d348c78c254b0bc69543f, type: 2}
+    Amount: 14
+  - Item: {fileID: 11400000, guid: 4788e9400ef8446dfb6601313bb4f3db, type: 2}
+    Amount: 8
+  - Item: {fileID: 11400000, guid: ae7898740649443e1afb4ed019939aa0, type: 2}
+    Amount: 2
   StartLevel: 1
   MaxLevel: 10
   Description: 

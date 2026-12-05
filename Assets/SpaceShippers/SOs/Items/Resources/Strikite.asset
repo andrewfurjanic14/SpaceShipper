@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5836def3cb384b859faadbd97056aea, type: 3}
   m_Name: Strikite
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  Name: 
-  Icon: {fileID: 0}
+  Name: Strikite
+  Icon: {fileID: 21300000, guid: d85d960c1b8fd42bbb397fd6d93cc8c7, type: 3}
