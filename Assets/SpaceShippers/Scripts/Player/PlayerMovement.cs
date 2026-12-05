@@ -13,7 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
 
     [Header("Steering & Movement Forces")]
-    [SerializeField] public float _maxMoveSpeed;
+    [SerializeField] private float _maxSpeed;
+    public float MaxSpeed => _maxSpeed;
     [SerializeField] private float _acceleration = 1.0f;
     public float _currentSpeed { get; private set; } = 0; 
     [SerializeField] private float _steerSpeed;
@@ -76,14 +77,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void ToggleCheats(bool enables)
     { 
-        var maxMoveSpeedStore = _maxMoveSpeed;
+        var maxMoveSpeedStore = _maxSpeed;
         var accelerationStore = _acceleration;
         var steerSpeedStore = _steerSpeed;
         var brakeForceStore = _brakeForce;
         var linearDampeningStore = _linearDampening;
         var rollSpeedStore = _rollSpeed;
         var rollDampeningStore = _rollDampening;
-        _maxMoveSpeed = _maxMoveSpeedCheat;
+        _maxSpeed = _maxMoveSpeedCheat;
         _acceleration = _accelerationCheat;
         _steerSpeed = _steerSpeedCheat;
         _brakeForce = _brakeForceCheat;
@@ -134,16 +135,16 @@ public class PlayerMovement : MonoBehaviour
     public void ForwardThrust()
     {
         _currentSpeed += (_acceleration * Time.deltaTime);
-        if (_currentSpeed > _maxMoveSpeed) _currentSpeed = _maxMoveSpeed;
-        else if (_currentSpeed < -_maxMoveSpeed) _currentSpeed = -_maxMoveSpeed;
+        if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
+        else if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
     }
 
     public void ReverseThrust()
     {
         _currentSpeed -= (_acceleration * Time.deltaTime);
 
-        if (_currentSpeed < -_maxMoveSpeed) _currentSpeed = -_maxMoveSpeed;
-        else if (_currentSpeed > _maxMoveSpeed) _currentSpeed = _maxMoveSpeed;
+        if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
+        else if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
     }
 
     public void Dash()
