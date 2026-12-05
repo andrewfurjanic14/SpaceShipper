@@ -3,9 +3,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Displays a line from this object's forward direction while G is held. When G is
-/// released, a valid planet hit is converted to a parking position and sent to the
-/// configured cargo ship.
+/// Input and targeting bridge between the player/aim source and CargoShipMovement.
+///
+/// This component does not move or park the ship. It owns the hold-to-preview
+/// interaction, raycasts forward, recognizes supported planet types, and creates
+/// a surface-clear parking point. On release it calls the movement component,
+/// which begins the route and later owns all position, speed, stopping, and
+/// hyperspace behavior. The Ship Preview therefore separates aiming/UI concerns
+/// from route execution.
 /// </summary>
 public class CargoShipPlanetPreview : MonoBehaviour
 {
@@ -15,7 +20,7 @@ public class CargoShipPlanetPreview : MonoBehaviour
 
     // The ship receives the selected planet and the parking point computed from the raycast hit.
     [SerializeField] private CargoShipMovement _cargoShip;
-    // A material asset is required; Awake creates and later destroys a private runtime copy.
+    // Optional fallback material; the runtime line normally uses Sprites/Default.
     [SerializeField] private Material _lineMaterial;
     // The preview ray is limited to this distance; the line width is in world units.
     [SerializeField] private float _length = 100f;
@@ -37,24 +42,31 @@ public class CargoShipPlanetPreview : MonoBehaviour
         // Keep the hold-to-preview and release-to-launch controls discoverable in play mode.
         Debug.Log("Hold G to preview the cargo-ship route; release G while aiming at a planet to send it there.", this);
 
+        // started means G was pressed and canceled means G was released. Subscribing
+        // to both halves of the Input System action is what creates the hold behavior.
         _gameManager.PlayerInputActions.Player.SendCargoShip.started += StartPreview;
         _gameManager.PlayerInputActions.Player.SendCargoShip.canceled += SendCargoShip;
     }
     
     private void StartPreview(InputAction.CallbackContext context)
     {
+        // context is intentionally unused: no amount, pulse, or repeated state is
+        // needed; pressing the action begins a continuous preview until cancellation.
         _isPreviewing = true;
         _line.enabled = true;
     }
     
     private void SendCargoShip(InputAction.CallbackContext context)
     {
+        // Release always ends preview immediately, including when the aim is invalid.
         _isPreviewing = false;
         _line.enabled = false;
 
         if (_targetPlanet != null)
         {
-            // Offset the surface hit along its normal to keep the ship clear of the planet's collider.
+            // The preview chooses a planet-relative world parking point for this moment.
+            // CargoShipMovement immediately converts it to planet-local coordinates,
+            // allowing the parked ship to follow subsequent planet movement.
             _cargoShip.MoveToPlanet(
                 _targetPlanet,
                 _targetHit.point + _targetHit.normal * _parkingClearance);
@@ -67,6 +79,8 @@ public class CargoShipPlanetPreview : MonoBehaviour
 
     private void Awake()
     {
+        // Both preview input and GameManager access go through the shared game manager
+        // instance. Null checks prevent a missing preview configuration from raycasting.
         _gameManager = FindAnyObjectByType<GameManager>();
         
         // These references are needed before Update can display a line or issue a movement command.
@@ -77,20 +91,33 @@ public class CargoShipPlanetPreview : MonoBehaviour
             return;
         }
 
-        if (_lineMaterial == null)
-        {
-            Debug.LogError("Assign a line material to the planet preview.", this);
-            enabled = false;
-            return;
-        }
-
         // Keep the generated line under this object for hierarchy organization, but render its points in world space.
         GameObject lineObject = new GameObject("Cargo Ship Planet Preview Line");
         lineObject.transform.SetParent(transform, false);
 
-        // Use a private material instance so preview color setup does not modify the shared asset.
-        _runtimeLineMaterial = new Material(_lineMaterial);
-        // Reset shader tint properties so the LineRenderer's start/end colors control the visible preview color.
+        // LineRenderer preview colors are vertex/tint colors, not surface-lit colors.
+        // Creating the runtime material from Sprites/Default avoids the green Lit
+        // material tint and avoids an opaque/lighting/shadow response making the
+        // line appear gray. Keep _lineMaterial as an optional serialized fallback.
+        Shader lineShader = Shader.Find("Sprites/Default");
+        if (lineShader == null)
+            lineShader = Shader.Find("UI/Default");
+        if (lineShader == null)
+            lineShader = Shader.Find("Universal Render Pipeline/Unlit");
+        if (lineShader == null)
+            lineShader = Shader.Find("Unlit/Color");
+
+        if (lineShader != null)
+            _runtimeLineMaterial = new Material(lineShader);
+        else if (_lineMaterial != null)
+            _runtimeLineMaterial = new Material(_lineMaterial);
+        else
+        {
+            Debug.LogError("No suitable shader or fallback material is available for the cargo ship preview.", this);
+            enabled = false;
+            return;
+        }
+
         if (_runtimeLineMaterial.HasProperty("_BaseColor"))
             _runtimeLineMaterial.SetColor("_BaseColor", Color.white);
         if (_runtimeLineMaterial.HasProperty("_Color"))
@@ -110,6 +137,14 @@ public class CargoShipPlanetPreview : MonoBehaviour
 
     private void OnDestroy()
     {
+        // Input System callbacks hold references to this component, so remove them
+        // before Unity destroys the preview object to prevent stale callbacks.
+        if (_gameManager != null && _gameManager.PlayerInputActions != null)
+        {
+            _gameManager.PlayerInputActions.Player.SendCargoShip.started -= StartPreview;
+            _gameManager.PlayerInputActions.Player.SendCargoShip.canceled -= SendCargoShip;
+        }
+
         // Materials created at runtime are not automatically destroyed with their source asset.
         if (_runtimeLineMaterial != null)
             Destroy(_runtimeLineMaterial);
@@ -117,8 +152,9 @@ public class CargoShipPlanetPreview : MonoBehaviour
 
     private void Update()
     {
-
-        // Recast once on release so the selection and parking point use the final aim direction.
+        // Preview state is evaluated only during Update, while route state and movement
+        // are intentionally owned by CargoShipMovement.FixedUpdate. The raycast here
+        // uses current transform.forward and therefore tracks the final aim each frame.
         if (!_isPreviewing)
             return;
 
