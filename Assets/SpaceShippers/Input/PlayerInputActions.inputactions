@@ -185,6 +185,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "UIAccept",
+                    "type": "Button",
+                    "id": "62dcc36b-1b4a-40d0-994c-e21cc5904d3e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -911,6 +921,17 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "UINavRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b78b5db2-941e-490f-a26d-f04e2152ea07",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UIAccept",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

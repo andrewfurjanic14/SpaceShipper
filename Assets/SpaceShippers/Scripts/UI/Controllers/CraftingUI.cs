@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 [RequireComponent(typeof(CraftingInventory))]
 public class CraftingUI : MonoBehaviour
@@ -91,6 +92,11 @@ public class CraftingUI : MonoBehaviour
         }
     }
 
+    public void PressAccept()
+    {
+        EventSystem.current.SetSelectedGameObject(_acceptButton.gameObject); // Visual click effect
+        _acceptButton.onClick.Invoke(); 
+    } 
     public void NextSlot() => SelectSlot((_selectedCraftableSlotIndex + 1) % _categories[_selectedTabIndex].Craftables.Length);
     public void PreviousSlot() => SelectSlot((_selectedCraftableSlotIndex - 1 + _categories[_selectedTabIndex].Craftables.Length) % _categories[_selectedTabIndex].Craftables.Length);
     public void NextTab() => SelectTabToggle((_selectedTabIndex + 1) % _categories.Length);

@@ -271,6 +271,16 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""UIAccept"",
+                    ""type"": ""Button"",
+                    ""id"": ""62dcc36b-1b4a-40d0-994c-e21cc5904d3e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -999,6 +1009,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""UINavRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b78b5db2-941e-490f-a26d-f04e2152ea07"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UIAccept"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1338,6 +1359,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_UINavDown = m_Player.FindAction("UINavDown", throwIfNotFound: true);
         m_Player_UINavLeft = m_Player.FindAction("UINavLeft", throwIfNotFound: true);
         m_Player_UINavRight = m_Player.FindAction("UINavRight", throwIfNotFound: true);
+        m_Player_UIAccept = m_Player.FindAction("UIAccept", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
@@ -1448,6 +1470,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_UINavDown;
     private readonly InputAction m_Player_UINavLeft;
     private readonly InputAction m_Player_UINavRight;
+    private readonly InputAction m_Player_UIAccept;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1532,6 +1555,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @UINavRight => m_Wrapper.m_Player_UINavRight;
         /// <summary>
+        /// Provides access to the underlying input action "Player/UIAccept".
+        /// </summary>
+        public InputAction @UIAccept => m_Wrapper.m_Player_UIAccept;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1611,6 +1638,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @UINavRight.started += instance.OnUINavRight;
             @UINavRight.performed += instance.OnUINavRight;
             @UINavRight.canceled += instance.OnUINavRight;
+            @UIAccept.started += instance.OnUIAccept;
+            @UIAccept.performed += instance.OnUIAccept;
+            @UIAccept.canceled += instance.OnUIAccept;
         }
 
         /// <summary>
@@ -1676,6 +1706,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @UINavRight.started -= instance.OnUINavRight;
             @UINavRight.performed -= instance.OnUINavRight;
             @UINavRight.canceled -= instance.OnUINavRight;
+            @UIAccept.started -= instance.OnUIAccept;
+            @UIAccept.performed -= instance.OnUIAccept;
+            @UIAccept.canceled -= instance.OnUIAccept;
         }
 
         /// <summary>
@@ -2091,6 +2124,13 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnUINavRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UIAccept" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUIAccept(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

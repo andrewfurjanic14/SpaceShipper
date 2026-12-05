@@ -90,6 +90,7 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.UINavDown.performed += OnUINavDown;
         _inputSystem.Player.UINavLeft.performed += OnUINavLeft;
         _inputSystem.Player.UINavRight.performed += OnUINavRight;
+        _inputSystem.Player.UIAccept.performed += OnUIAccept;
 
         // External
         _playerMovement.DashStateChanged += OnDashStateChanged;
@@ -284,5 +285,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!_UIController.CraftingIsOpen) return;
         _UIController.CraftingUI.NextSlot();
+    }
+    private void OnUIAccept(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PressAccept();
     }
 }
