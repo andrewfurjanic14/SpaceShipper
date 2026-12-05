@@ -245,16 +245,57 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             ],
             ""bindings"": [
                 {
-                    ""name"": """",
-                    ""id"": ""978bfe49-cc26-4a3d-ab7b-7d7a29327403"",
-                    ""path"": ""<Gamepad>/rightStick"",
-                    ""interactions"": """",
+                    ""name"": ""UINavUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""9d91db84-aaca-456b-a806-42ee4c17a93e"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""Steer"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 },
+                {
+                    ""name"": ""UINavDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""b6082b46-89ea-4504-a89e-5c5a4d2df6a7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""UINavLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""65d247e4-5dae-49bb-b5f9-e23a05eab800"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""UINavRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""bb7fdaf8-1b78-48a2-b383-a877254d8cf0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""UIAccept"",
+                    ""type"": ""Button"",
+                    ""id"": ""62dcc36b-1b4a-40d0-994c-e21cc5904d3e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
                 {
                     ""name"": ""WASD"",
                     ""id"": ""00ca640b-d935-4593-8157-c05846ea39b3"",
@@ -278,31 +319,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""up"",
-                    ""id"": ""8180e8bd-4097-4f4e-ab88-4523101a6ce9"",
-                    ""path"": ""<Keyboard>/upArrow"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Steer"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
                     ""name"": ""down"",
                     ""id"": ""320bffee-a40b-4347-ac70-c210eb8bc73a"",
                     ""path"": ""<Keyboard>/s"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Steer"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""down"",
-                    ""id"": ""1c5327b5-f71c-4f60-99c7-4e737386f1d1"",
-                    ""path"": ""<Keyboard>/downArrow"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -322,31 +341,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""left"",
-                    ""id"": ""2e46982e-44cc-431b-9f0b-c11910bf467a"",
-                    ""path"": ""<Keyboard>/leftArrow"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Steer"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
                     ""name"": ""right"",
                     ""id"": ""fcfe95b8-67b9-4526-84b5-5d0bc98d6400"",
                     ""path"": ""<Keyboard>/d"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Steer"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""right"",
-                    ""id"": ""77bff152-3580-4b21-b6de-dcd0c7e41164"",
-                    ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -372,6 +369,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Joystick;XR;Gamepad"",
+                    ""action"": ""Steer"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1563cd12-591a-4230-b33b-050183dd9592"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Steer"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -945,6 +953,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""QuitGame"",
+                    ""id"": ""9391d5d6-e653-4479-84d9-a6b9aa965a14"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UINavUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -956,6 +970,89 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""QuitGame"",
+                    ""id"": ""71e2578e-b1f0-4e46-a41a-34010e6610cf"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""UINavUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0086118a-911b-4c87-8ae7-4c927f1c3067"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UINavDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5e91fd07-9bbf-4a0f-8baf-f37e7bdf4e77"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""UINavDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""017e714e-b156-4db7-8c5a-5c368acdf3b0"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UINavLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e043c45-3c1e-4779-a2d0-628e8e0c9700"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""UINavLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""407d2794-1b3f-483b-8697-e94b985c53a0"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UINavRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0624f91c-bedd-40f3-a1bc-2e149d07f715"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""UINavRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b78b5db2-941e-490f-a26d-f04e2152ea07"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UIAccept"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1294,6 +1391,11 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_SendCargoShip = m_Player.FindAction("SendCargoShip", throwIfNotFound: true);
         m_Player_HyperspeedAccept = m_Player.FindAction("HyperspeedAccept", throwIfNotFound: true);
         m_Player_QuitGame = m_Player.FindAction("QuitGame", throwIfNotFound: true);
+        m_Player_UINavUp = m_Player.FindAction("UINavUp", throwIfNotFound: true);
+        m_Player_UINavDown = m_Player.FindAction("UINavDown", throwIfNotFound: true);
+        m_Player_UINavLeft = m_Player.FindAction("UINavLeft", throwIfNotFound: true);
+        m_Player_UINavRight = m_Player.FindAction("UINavRight", throwIfNotFound: true);
+        m_Player_UIAccept = m_Player.FindAction("UIAccept", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
@@ -1401,6 +1503,11 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_SendCargoShip;
     private readonly InputAction m_Player_HyperspeedAccept;
     private readonly InputAction m_Player_QuitGame;
+    private readonly InputAction m_Player_UINavUp;
+    private readonly InputAction m_Player_UINavDown;
+    private readonly InputAction m_Player_UINavLeft;
+    private readonly InputAction m_Player_UINavRight;
+    private readonly InputAction m_Player_UIAccept;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1472,6 +1579,25 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/QuitGame".
         /// </summary>
         public InputAction @QuitGame => m_Wrapper.m_Player_QuitGame;
+        /// Provides access to the underlying input action "Player/UINavUp".
+        /// </summary>
+        public InputAction @UINavUp => m_Wrapper.m_Player_UINavUp;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/UINavDown".
+        /// </summary>
+        public InputAction @UINavDown => m_Wrapper.m_Player_UINavDown;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/UINavLeft".
+        /// </summary>
+        public InputAction @UINavLeft => m_Wrapper.m_Player_UINavLeft;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/UINavRight".
+        /// </summary>
+        public InputAction @UINavRight => m_Wrapper.m_Player_UINavRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/UIAccept".
+        /// </summary>
+        public InputAction @UIAccept => m_Wrapper.m_Player_UIAccept;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1543,6 +1669,21 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuitGame.started += instance.OnQuitGame;
             @QuitGame.performed += instance.OnQuitGame;
             @QuitGame.canceled += instance.OnQuitGame;
+            @UINavUp.started += instance.OnUINavUp;
+            @UINavUp.performed += instance.OnUINavUp;
+            @UINavUp.canceled += instance.OnUINavUp;
+            @UINavDown.started += instance.OnUINavDown;
+            @UINavDown.performed += instance.OnUINavDown;
+            @UINavDown.canceled += instance.OnUINavDown;
+            @UINavLeft.started += instance.OnUINavLeft;
+            @UINavLeft.performed += instance.OnUINavLeft;
+            @UINavLeft.canceled += instance.OnUINavLeft;
+            @UINavRight.started += instance.OnUINavRight;
+            @UINavRight.performed += instance.OnUINavRight;
+            @UINavRight.canceled += instance.OnUINavRight;
+            @UIAccept.started += instance.OnUIAccept;
+            @UIAccept.performed += instance.OnUIAccept;
+            @UIAccept.canceled += instance.OnUIAccept;
         }
 
         /// <summary>
@@ -1599,6 +1740,21 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuitGame.started -= instance.OnQuitGame;
             @QuitGame.performed -= instance.OnQuitGame;
             @QuitGame.canceled -= instance.OnQuitGame;
+            @UINavUp.started -= instance.OnUINavUp;
+            @UINavUp.performed -= instance.OnUINavUp;
+            @UINavUp.canceled -= instance.OnUINavUp;
+            @UINavDown.started -= instance.OnUINavDown;
+            @UINavDown.performed -= instance.OnUINavDown;
+            @UINavDown.canceled -= instance.OnUINavDown;
+            @UINavLeft.started -= instance.OnUINavLeft;
+            @UINavLeft.performed -= instance.OnUINavLeft;
+            @UINavLeft.canceled -= instance.OnUINavLeft;
+            @UINavRight.started -= instance.OnUINavRight;
+            @UINavRight.performed -= instance.OnUINavRight;
+            @UINavRight.canceled -= instance.OnUINavRight;
+            @UIAccept.started -= instance.OnUIAccept;
+            @UIAccept.performed -= instance.OnUIAccept;
+            @UIAccept.canceled -= instance.OnUIAccept;
         }
 
         /// <summary>
@@ -1988,11 +2144,41 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         void OnHyperspeedAccept(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "QuitGame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "UINavUp" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnQuitGame(InputAction.CallbackContext context);
+        void OnUINavUp(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UINavDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUINavDown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UINavLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUINavLeft(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UINavRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUINavRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UIAccept" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUIAccept(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

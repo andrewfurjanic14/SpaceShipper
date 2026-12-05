@@ -34,8 +34,6 @@ namespace SpaceShippers.Scripts.Player
             return true;
         }
 
-        public void Gain(float amount) => SetCurrent(Current - amount);
-
         public void SetCurrent(float current)
         {
             Current = Mathf.Clamp(current, 0f, _max);
