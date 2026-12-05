@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 [RequireComponent(typeof(CraftingInventory))]
 public class CraftingUI : MonoBehaviour
@@ -17,8 +18,8 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] private RequirementSlotUI _requirementSlotPrefab;
     [SerializeField] private Button _acceptButton;
 
-    private int _selectedTab;
-    private CraftableSlotUI _selectedCraftableSlot;
+    private int _selectedTabIndex;
+    private int _selectedCraftableSlotIndex = -1;
 
     private Inventory _srcInventory;
     private CraftingInventory _dstInventory;
@@ -31,8 +32,9 @@ public class CraftingUI : MonoBehaviour
 
     public void Initialize(Inventory inventory)
     {
+        Debug.Log("CraftingUI Initialized");
         _srcInventory = inventory;
-        ShowDetails(CraftableSlots[0]);
+        SelectSlot(0);
     } 
 
     private void Awake()
@@ -51,14 +53,18 @@ public class CraftingUI : MonoBehaviour
             });
 
             // Set up craftables
-            foreach (var craftable in _categories[i].Craftables)
+            for (int j = 0; j < _categories[i].Craftables.Length; j++)
             {
+                var craftable = _categories[i].Craftables[j];
+                int jsave = j;
+
                 _dstInventory.Add(craftable);
 
                 var slot = Instantiate(_craftableSlotPrefab, _categories[i].Page.transform);
                 CraftableSlots.Add(slot);
                 slot.Set(craftable);
-                slot.Selected += ShowDetails;
+                slot.Selected += () => SelectSlot(jsave);
+                Debug.Log($"{jsave} subscribed");
             }
         }
     }
@@ -86,33 +92,44 @@ public class CraftingUI : MonoBehaviour
         }
     }
 
-    public void NextTab() => SelectTabToggle((_selectedTab + 1) % _categories.Length);
-    public void PreviousTab() => SelectTabToggle((_selectedTab - 1 + _categories.Length) % _categories.Length);
+    public void PressAccept()
+    {
+        EventSystem.current.SetSelectedGameObject(_acceptButton.gameObject); // Visual click effect
+        _acceptButton.onClick.Invoke(); 
+    } 
+    public void NextSlot() => SelectSlot((_selectedCraftableSlotIndex + 1) % _categories[_selectedTabIndex].Craftables.Length);
+    public void PreviousSlot() => SelectSlot((_selectedCraftableSlotIndex - 1 + _categories[_selectedTabIndex].Craftables.Length) % _categories[_selectedTabIndex].Craftables.Length);
+    public void NextTab() => SelectTabToggle((_selectedTabIndex + 1) % _categories.Length);
+    public void PreviousTab() => SelectTabToggle((_selectedTabIndex - 1 + _categories.Length) % _categories.Length);
 
     // Turns the toggle on triggering onValueChanged, which calls SetTab
     private void SelectTabToggle(int index) => _categories[index].Tab.isOn = true;
 
     private void SetTab(int tab)
     {
-        if (tab == _selectedTab) return;
+        if (tab == _selectedTabIndex) return;
 
-        _categories[_selectedTab].Page.SetActive(false);
+        _categories[_selectedTabIndex].Page.SetActive(false);
         _categories[tab].Page.SetActive(true);
-        _selectedTab = tab;
+        _selectedTabIndex = tab;
     }
 
-    private void ShowDetails(CraftableSlotUI craftableSlot)
+    private void SelectSlot(int index)
     {
-        if (craftableSlot == _selectedCraftableSlot) return;
+        Debug.Log($"Tried: Select {index}, with previous {_selectedCraftableSlotIndex}");
+        if (_selectedCraftableSlotIndex == index) return;
+        Debug.Log($"Succeed: Select {index}");
+
+        CraftableSlotUI newCraftableSlot = CraftableSlots[index];
 
         // Visual toggle indicator (color shift)
-        if (_selectedCraftableSlot != null)
-            _selectedCraftableSlot.TogglePressedColor(false);
-        craftableSlot.TogglePressedColor(true);
+        if (_selectedCraftableSlotIndex != -1) // Defaults -1 on Start
+            CraftableSlots[_selectedCraftableSlotIndex].TogglePressedColor(false);
+        newCraftableSlot.TogglePressedColor(true);
 
         // Swap details text
-        _title.text = craftableSlot.Craftable.Item.Name;
-        _description.text = craftableSlot.Craftable.Description;
+        _title.text = newCraftableSlot.Craftable.Item.Name;
+        _description.text = newCraftableSlot.Craftable.Description;
 
         // Replace requirements
         RequirementSlots.Clear();
@@ -120,27 +137,29 @@ public class CraftingUI : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        foreach (Cost cost in craftableSlot.Craftable.Recipe)
+        foreach (Cost cost in newCraftableSlot.Craftable.Recipe)
         {
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
             req.Set(cost.Item, cost.Amount);
             RequirementSlots.Add(req);
         }
 
-        _selectedCraftableSlot = craftableSlot;
+        _selectedCraftableSlotIndex = index;
         Refresh();
     }
 
     private void OnAcceptPressed()
     {
-        if (_selectedCraftableSlot == null || !_selectedCraftableSlot.IsAffordable) return;
+        var craftableSlot = CraftableSlots[_selectedCraftableSlotIndex];
 
-        var craftable = _selectedCraftableSlot.Craftable;
-        if (_dstInventory.TryCraft(_selectedCraftableSlot.Craftable, _srcInventory))
+        if (!craftableSlot.IsAffordable) return;
+
+        var craftable = craftableSlot.Craftable;
+        if (_dstInventory.TryCraft(craftable, _srcInventory))
         {
             int level = _dstInventory.Levels[craftable];
-            _selectedCraftableSlot.SetLevel(level);
-            Crafted?.Invoke(_selectedCraftableSlot.Craftable, level);
+            craftableSlot.SetLevel(level);
+            Crafted?.Invoke(craftable, level);
         }
     }
 }
