@@ -31,7 +31,7 @@ namespace SpaceShippers.Scripts.UI
 
         private void SetSpeed()
         {
-            var maxSpeed = _movement._maxMoveSpeed;
+            var maxSpeed = _movement.MaxSpeed;
             var currentSpeed = _movement._currentSpeed;
             var isDashing = _movement.IsDashing;
             
