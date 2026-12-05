@@ -362,11 +362,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7352037256802799010, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
   m_PrefabInstance: {fileID: 1668341589}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &491665200 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 640255801751615881, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-  m_PrefabInstance: {fileID: 1668341589}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &831198630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -743,33 +738,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223952862}
   m_CullTransparentMesh: 1
---- !u!1 &1332910945 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2825878847179766766, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-  m_PrefabInstance: {fileID: 1668341589}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1332910948
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1332910945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aacc2c324c7c4b2aa3a0797b4265344c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MultiEnemyTargetingHUD
-  mainCamera: {fileID: 12104735}
-  targetingBoxPrefab: {fileID: 343322612711814225, guid: 398551c1dce5d4742a6afa9ddf441183, type: 3}
-  uiCanvasTransform: {fileID: 491665200}
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 8192
-  centerZoneRatio: 0.3
-  maxCheckDistance: 1000
-  FullHealthColor: {r: 0, g: 0.31307483, b: 1, a: 0.23529412}
-  NearDeathColor: {r: 0, g: 0.90637374, b: 1, a: 0.23529412}
 --- !u!1 &1343139525
 GameObject:
   m_ObjectHideFlags: 0
@@ -1038,22 +1006,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 170981262858104856, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 170981262858104856, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 170981262858104856, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 170981262858104856, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2148937710880284481, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: _gameManager
       value: 
@@ -1070,38 +1022,6 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 12104735}
-    - target: {fileID: 5429664164229441412, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: centerZoneRatio
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5429664164229441412, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: NearDeathColor.a
-      value: 0.23529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 5429664164229441412, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: maxCheckDistance
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 5429664164229441412, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: FullHealthColor.a
-      value: 0.23529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 6049109847495503527, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6049109847495503527, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6049109847495503527, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6049109847495503527, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6158913158010914383, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1125,10 +1045,6 @@ PrefabInstance:
     - target: {fileID: 7194561327266243033, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7251592136955902663, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: _maxHealth
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7314602444589515209, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: m_Name
@@ -1174,29 +1090,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8761449770148609162, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8761449770148609162, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8761449770148609162, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8761449770148609162, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 8121361045542784726, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 12104735}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2825878847179766766, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1332910948}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
 --- !u!1 &1775693997
 GameObject:
