@@ -103,9 +103,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _maxHealth: 100
-  _debrisTable: {fileID: 0}
-  ScoreGivenOnDeath: 100
+  _maxHealth: 150
+  _debrisTable: {fileID: 11400000, guid: 3b29963bdd18ba444a0cd2643e0432a9, type: 2}
+  ScoreGivenOnDeath: 85
 --- !u!114 &7306778323856039525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,14 +119,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _spreadDegrees: 2
   _muzzles: []
   _ship: {fileID: 2740504981682884107}
   _useShipForward: 1
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
   _energy: {fileID: 0}
-  FireRateMultiplier: 1
+  _projectileLayer: 0
+  FireRateMultiplier: 5
 --- !u!114 &7452804937551648415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,21 +140,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3febb19614de137478c765e9ae8a502e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  _maxMoveSpeed: 8
-  _acceleration: 5
-  _brakeForce: 7
+  _maxMoveSpeed: 9
+  _acceleration: 9
+  _brakeForce: 18
   _linearDampening: 1
-  turnSpeed: 5
-  stopDistance: 3
-  _healthGivenOnDeath: 10
-  _energyGivenOnDeath: 5
+  turnSpeed: 3
+  stopDistance: 25
+  _healthGivenOnDeath: 12
+  _energyGivenOnDeath: 15
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 2150
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -173,10 +174,10 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 192
-  _debrisTable: {fileID: 0}
-  _debrisHealth: 50
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
+  _debrisHealth: 75
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
-  _acceptedAgressionLevel: 0.5
+  _acceptedAgressionLevel: 0.1
   _acceptedFireAngle: 10
 --- !u!114 &-4695647211388109724
 MonoBehaviour:
@@ -192,12 +193,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rammer
   _rammable:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 128
   _minImpactSpeed: 0
-  _damagePerSpeed: 0
-  _maxDamage: 0
-  _dashMultiplier: 0
-  _hitCooldown: 0
+  _damagePerSpeed: 1.5
+  _maxDamage: 50
+  _dashMultiplier: 1.5
+  _hitCooldown: 0.25
 --- !u!114 &272872690472764211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +223,7 @@ GameObject:
   - component: {fileID: 6939613677913775672}
   - component: {fileID: 8560130143737296895}
   - component: {fileID: 3702063070634903861}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -313,7 +314,7 @@ GameObject:
   - component: {fileID: 226138750970201479}
   - component: {fileID: 766464258330103091}
   - component: {fileID: 164404492504007536}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}

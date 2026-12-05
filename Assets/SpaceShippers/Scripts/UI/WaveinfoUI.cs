@@ -1,3 +1,4 @@
+using SpaceShippers.Scripts;
 using TMPro;
 using UnityEngine;
 [RequireComponent(typeof(TMP_Text))]
@@ -28,14 +29,10 @@ public class WaveHUD : MonoBehaviour
 
     private void Refresh()
     {
-        int wave = _gameManager.CurrentWave;
+        int total = _gameManager.TotalEnemiesSpawned;
         int left = _gameManager.EnemiesAlive;
 
-        if (wave == 0)
-            _text.text = "No wave yet";
-        else if (left == 0)
-            _text.text = $"Wave {wave} cleared";
-        else
-            _text.text = $"Wave {wave}\nEnemies left: {left}";
+        float percent = total > 0 ? (float)left / total : 0f;
+        _text.text = $"Enemies: {left}/{total} ({percent:P})";
     }
 }

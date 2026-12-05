@@ -1,4 +1,5 @@
 using System;
+using SpaceShippers.Scripts;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -53,6 +54,8 @@ public class PlayerMovement : MonoBehaviour
     // Runtime Status
     public bool IsDashing { get; private set; }
 
+    private bool _localPause = false; 
+
     // Events
     public event Action<bool> DashStateChanged;
 
@@ -102,38 +105,43 @@ public class PlayerMovement : MonoBehaviour
         _gameManager.Log($"Cheats {(enables ? "Enabled" : "Disabled")}");
     }
 
-    private void Pause()
+    public void Pause()
     {
         _savedAngularVelocity = _rb.angularVelocity;
         _savedSpeed = _rb.linearVelocity;
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
+        _localPause = true; 
     }
 
-    private void Resume()
+    public void Resume()
     {
+        _localPause = false;
         _rb.linearVelocity = _savedSpeed;
         _rb.angularVelocity = _savedAngularVelocity;
     }
 
     public void Update()
     {
-        if (_gameManager.GamePaused) return;
+        if (_gameManager.GamePaused || _localPause) return;
         _rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
     public void Steer(Vector2 input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(-input.y, input.x, 0) * _steerSpeed);
     }
     
     public void Roll(float input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(0, 0, -input) * _rollSpeed);
     }
 
     public void ForwardThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed += (_acceleration * Time.deltaTime);
         if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
         else if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
@@ -141,6 +149,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void ReverseThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed -= (_acceleration * Time.deltaTime);
 
         if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
@@ -149,6 +158,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (IsDashing) return;
         if (!_energy.TrySpend(_dashCost))
         {
@@ -174,6 +184,7 @@ public class PlayerMovement : MonoBehaviour
     
     public void Brake()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (_currentSpeed > 0)
         {
             _currentSpeed -= (_brakeForce * Time.deltaTime);
