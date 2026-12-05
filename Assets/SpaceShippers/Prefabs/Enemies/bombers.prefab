@@ -239,7 +239,7 @@ MonoBehaviour:
   _armedVisual: {fileID: 3129727276197805085}
   _explosionPrefab: {fileID: 3982103988846433433, guid: f9adb7b0a7c316b4e9bb3d1156092904, type: 3}
   _explosionLifetime: 5
-  _explosionSound: {fileID: 0}
+  _explosionSound: {fileID: 8300000, guid: 5de1c710fb86101459c048952a28a86e, type: 3}
 --- !u!1 &2060273976998858291
 GameObject:
   m_ObjectHideFlags: 0
