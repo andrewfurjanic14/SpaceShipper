@@ -1,4 +1,5 @@
 using System;
+using SpaceShippers.Scripts;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -70,7 +71,8 @@ public class Health : MonoBehaviour
     public void Revive(float HP)
     {
         IsDead = false;
-        Current = HP; 
+        Current = HP;
+        Changed?.Invoke(HP, _maxHealth);
     }
     
     public void Heal(float amount)

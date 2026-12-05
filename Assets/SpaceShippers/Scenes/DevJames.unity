@@ -410,6 +410,12 @@ MonoBehaviour:
   ActivationRange: 250
   WaveTime: 5
   NumberOfWaves: 5
+  sequentialWaves: 1
+  firstWaveEnemies: 2
+  extraEnemiesPerWave: 1
+  growthPerWave: 0.2
+  maxEnemiesPerWave: 60
+  timeBetweenWaves: 10
 --- !u!4 &255886464
 Transform:
   m_ObjectHideFlags: 0
@@ -876,6 +882,7 @@ MonoBehaviour:
     m_Bits: 128
   _followRangeTrigger: {fileID: 715161350}
   _syncTriggerRadiusToFollowDistance: 1
+  _healthPerSecond: 1
 --- !u!54 &715161349
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1823,6 +1830,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4385160926150391184, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5429664164229441412, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: mainCamera
       value: 
@@ -1911,6 +1922,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8641058415615314284, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8761449770148609162, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1928,7 +1943,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6748952988186673569, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 640255801751615881, guid: d65f155338c2a5749811ac7eeff85be1, type: 3}
       insertIndex: 3
@@ -2191,6 +2207,8 @@ MonoBehaviour:
   PlayerController: {fileID: 0}
   CargoShip: {fileID: 0}
   CargoShipMovement: {fileID: 0}
+  cargoShipHealth: {fileID: 0}
+  regenDuration: 1.5
 --- !u!4 &1908316656
 Transform:
   m_ObjectHideFlags: 0

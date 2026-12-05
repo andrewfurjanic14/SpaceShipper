@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceShippers.Scripts;
 using SpaceShippers.Scripts.PCG;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
@@ -72,6 +73,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnPause()
     {
+        if (rb == null) return;
         _savedSpeed = rb.linearVelocity;
         _savedAngularVelocity = rb.angularVelocity;
         rb.linearVelocity = Vector3.zero;
@@ -80,6 +82,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnResume()
     {
+        if (rb == null) return;
         rb.linearVelocity = _savedSpeed;
         rb.angularVelocity = _savedAngularVelocity;
     }

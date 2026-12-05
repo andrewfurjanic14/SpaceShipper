@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 5810699852180638970}
   - component: {fileID: -4695647211388109724}
   - component: {fileID: 272872690472764211}
-  - component: {fileID: -3900970125936252898}
   m_Layer: 8
   m_Name: bombers
   m_TagString: Untagged
@@ -40,7 +39,6 @@ Transform:
   m_Children:
   - {fileID: 6939613677913775672}
   - {fileID: 8593312130191498301}
-  - {fileID: 634600548951870140}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &8211613882228033075
@@ -105,9 +103,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _maxHealth: 100
-  _debrisTable: {fileID: 0}
-  ScoreGivenOnDeath: 100
+  _maxHealth: 150
+  _debrisTable: {fileID: 11400000, guid: 3b29963bdd18ba444a0cd2643e0432a9, type: 2}
+  ScoreGivenOnDeath: 85
 --- !u!114 &7306778323856039525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,7 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _spreadDegrees: 2
   _muzzles: []
   _ship: {fileID: 2740504981682884107}
   _useShipForward: 1
@@ -129,7 +127,7 @@ MonoBehaviour:
   _trajectoryStyle: {fileID: 0}
   _energy: {fileID: 0}
   _projectileLayer: 0
-  FireRateMultiplier: 1
+  FireRateMultiplier: 5
 --- !u!114 &7452804937551648415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,21 +140,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3febb19614de137478c765e9ae8a502e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  _maxMoveSpeed: 8
-  _acceleration: 5
-  _brakeForce: 7
+  _maxMoveSpeed: 9
+  _acceleration: 9
+  _brakeForce: 18
   _linearDampening: 1
-  turnSpeed: 5
-  stopDistance: 3
-  _healthGivenOnDeath: 10
-  _energyGivenOnDeath: 5
+  turnSpeed: 3
+  stopDistance: 25
+  _healthGivenOnDeath: 12
+  _energyGivenOnDeath: 15
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
   waypointReachedThreshold: 1.5
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 2150
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -176,10 +174,10 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 192
-  _debrisTable: {fileID: 0}
-  _debrisHealth: 50
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
+  _debrisHealth: 75
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
-  _acceptedAgressionLevel: 0.5
+  _acceptedAgressionLevel: 0.1
   _acceptedFireAngle: 10
 --- !u!114 &-4695647211388109724
 MonoBehaviour:
@@ -195,12 +193,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rammer
   _rammable:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 128
   _minImpactSpeed: 0
-  _damagePerSpeed: 0
-  _maxDamage: 0
-  _dashMultiplier: 0
-  _hitCooldown: 0
+  _damagePerSpeed: 1.5
+  _maxDamage: 50
+  _dashMultiplier: 1.5
+  _hitCooldown: 0.25
 --- !u!114 &272872690472764211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,32 +212,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
   targetType: 0
---- !u!114 &-3900970125936252898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303287083051736063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a385127ea41df04a844e929ba66d2d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.Bomber
-  _triggerDistance: 30
-  _fuseTime: 2
-  _blastRadius: 25
-  _damage: 40
-  _edgeDamage: 0.25
-  _knockback: 0
-  _damageMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _giveScoreOnDetonation: 0
-  _armedVisual: {fileID: 3129727276197805085}
-  _explosionPrefab: {fileID: 3982103988846433433, guid: f9adb7b0a7c316b4e9bb3d1156092904, type: 3}
-  _explosionLifetime: 5
-  _explosionSound: {fileID: 8300000, guid: 5de1c710fb86101459c048952a28a86e, type: 3}
 --- !u!1 &2060273976998858291
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,7 +223,7 @@ GameObject:
   - component: {fileID: 6939613677913775672}
   - component: {fileID: 8560130143737296895}
   - component: {fileID: 3702063070634903861}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,133 +302,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &3129727276197805085
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 634600548951870140}
-  - component: {fileID: 1550390610721009842}
-  - component: {fileID: 5772252516723816023}
-  m_Layer: 8
-  m_Name: lightfuse
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &634600548951870140
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3129727276197805085}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 5}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2740504981682884107}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &1550390610721009842
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3129727276197805085}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 0.9652157, g: 1, b: 0, a: 1}
-  m_Intensity: 50
-  m_Range: 30
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!114 &5772252516723816023
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3129727276197805085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_CustomShadowLayers: 0
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 0
-  m_RenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_ShadowRenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_Version: 4
-  m_LightLayerMask: 1
-  m_ShadowLayerMask: 1
-  m_RenderingLayers: 1
-  m_ShadowRenderingLayers: 1
 --- !u!1 &7922189557426547769
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,7 +314,7 @@ GameObject:
   - component: {fileID: 226138750970201479}
   - component: {fileID: 766464258330103091}
   - component: {fileID: 164404492504007536}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
