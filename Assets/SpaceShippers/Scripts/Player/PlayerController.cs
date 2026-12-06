@@ -22,10 +22,11 @@ public class PlayerController : MonoBehaviour
     private Miner _miner;
     private Health _health;
     private Energy _energy;
+    private UIController _UIController;
+    private CraftingStationDetector _craftingStationDetector; 
     private PlayerStats _playerStats;
     private StatHandler _statHandler;
-    private UIController _UIController;
-    private CraftingStationDetector _craftingStationDetector;
+    private WeaponHandler _weaponHandler;
     [SerializeField] private GameObject _model;
     [SerializeField] private ParticleSystem _deathEffect;
     private SaveBehaviour _saveBehaviour;
@@ -72,8 +73,11 @@ public class PlayerController : MonoBehaviour
         _shooter = GetComponent<Shooter>();
         _miner = GetComponent<Miner>();
         _health = GetComponent<Health>();
+
+        _weaponHandler = GetComponent<WeaponHandler>();
         _statHandler = GetComponent<StatHandler>();
         _playerStats = new();
+        _statHandler.Initialize(_playerStats);
         _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
         _gameManager.playerStats = _playerStats;
         _health.Died += OnDie;
@@ -148,6 +152,20 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Mine.started   += OnMine;
         
+        _inputSystem.Player.ToggleUI.performed += OnToggleUI;
+        _inputSystem.Player.UINavUp.performed += OnUINavUp;
+        _inputSystem.Player.UINavDown.performed += OnUINavDown;
+        _inputSystem.Player.UINavLeft.performed += OnUINavLeft;
+        _inputSystem.Player.UINavRight.performed += OnUINavRight;
+        _inputSystem.Player.UIAccept.performed += OnUIAccept;
+        _inputSystem.Player.UIEquip.performed += OnUIEquip;
+
+        // External
+        _playerMovement.DashStateChanged += OnDashStateChanged;
+        _gameManager.PauseGameEvent += OnPause;
+        _gameManager.ResumeGameEvent += OnResume;
+        _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
+        _UIController.CraftingUI.WeaponEquiped += _weaponHandler.OnWeaponEquipped;
         _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
         _inputSystem.Player.Pause.performed += TogglePause;
 
@@ -229,6 +247,13 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.ToggleCheats.performed -= ToggleCheats;
         _inputSystem.Player.Pause.performed -= TogglePause;
 
+        _inputSystem.Player.ToggleUI.performed -= OnToggleUI;
+        _inputSystem.Player.UINavUp.performed -= OnUINavUp;
+        _inputSystem.Player.UINavDown.performed -= OnUINavDown;
+        _inputSystem.Player.UINavLeft.performed -= OnUINavLeft;
+        _inputSystem.Player.UINavRight.performed -= OnUINavRight;
+        _inputSystem.Player.UIAccept.performed -= OnUIAccept;
+        _inputSystem.Player.UIEquip.performed -= OnUIEquip;
         _inputSystem.Player.QuitGame.performed -= QuitGame;
         
         _inputSystem.Player.Save.performed -= Save;
@@ -366,6 +391,52 @@ public class PlayerController : MonoBehaviour
     private void OnResume()
     {
         _gameManager.Log("Game Resumed", 3f);
+    }
+    
+    private void OnToggleUI(InputAction.CallbackContext ctx)
+    {
+        _UIController.ToggleOpen(_craftingStationDetector.StationInRange);
+    }
+    
+    private void OnToggleCheats(InputAction.CallbackContext ctx)
+    {
+        _gameManager.ToggleCheats();
+    }
+    
+    private void OnTogglePause(InputAction.CallbackContext ctx)
+    {
+        _gameManager.TogglePause();
+    }
+
+    private void OnUINavLeft(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PreviousTab();
+    }
+    private void OnUINavRight(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.NextTab();
+    }
+    private void OnUINavUp(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PreviousSlot();
+    }
+    private void OnUINavDown(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.NextSlot();
+    }
+    private void OnUIAccept(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PressAccept();
+    }
+    private void OnUIEquip(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PressEquip();
     }
         
 }
