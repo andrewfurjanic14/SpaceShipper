@@ -41,6 +41,19 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _rollSpeedCheat = 1.0f; 
     [SerializeField] private float _rollDampeningCheat;
 
+    [Header("Audio")]
+    [SerializeField] private SoundPlayer boostSoundPlayer;
+    [SerializeField] private SoundPlayer engineSoundPlayer;
+
+    [SerializeField] private float minEnginePitch = 0.7f;
+    [SerializeField] private float maxEnginePitch = 1.5f;
+    [SerializeField] private float minEngineVolume = 0.05f;
+    [SerializeField] private float maxEngineVolume = 0.4f;
+    [SerializeField] private float engineSmoothSpeed = 3f;
+
+    private float currentEnginePitch = 0.7f;
+    private float currentEngineVolume = 0.05f;
+
     private Vector3 _savedSpeed = Vector3.zero; 
     private Vector3 _savedAngularVelocity = Vector3.zero;
 
@@ -71,6 +84,17 @@ public class PlayerMovement : MonoBehaviour
         if (_gameManager != null)
         {
             _gameManager.ToggleCheatsEvent += ToggleCheats;
+        }
+
+        // Engine Audio
+        currentEnginePitch = minEnginePitch;
+        currentEngineVolume = minEngineVolume;
+
+        if (engineSoundPlayer != null)
+        {
+            engineSoundPlayer.StartLoop();
+            engineSoundPlayer.SetPitch(currentEnginePitch);
+            engineSoundPlayer.SetVolume(currentEngineVolume);
         }
     }
 
@@ -162,6 +186,11 @@ public class PlayerMovement : MonoBehaviour
         DashStateChanged?.Invoke(IsDashing);
 
         Invoke(nameof(EndDash), _dashDuration);
+
+        if (boostSoundPlayer != null)
+        {
+            boostSoundPlayer.PlaySound();
+        }
     }
 
     public void EndDash()
