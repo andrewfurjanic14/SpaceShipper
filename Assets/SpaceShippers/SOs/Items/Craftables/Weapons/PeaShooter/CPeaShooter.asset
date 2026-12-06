@@ -23,6 +23,6 @@ MonoBehaviour:
   Description: Slow firing and low damage, but at least it's consistent.
   Weapon: {fileID: 11400000, guid: 7c645e13dd3c0462b9c5bc23481b273f, type: 2}
   WeaponUpgrades:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 17116d24ee4d84ea286fddabc002e7a9, type: 2}
+  - {fileID: 11400000, guid: e8885e53bf72a4b8a9c9b04a5edaa30f, type: 2}
+  - {fileID: 11400000, guid: 20873b977732f45d8a1e452774e4132b, type: 2}
