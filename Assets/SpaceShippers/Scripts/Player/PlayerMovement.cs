@@ -1,4 +1,5 @@
 using System;
+using SpaceShippers.Scripts;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,7 +14,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
 
     [Header("Steering & Movement Forces")]
-    [SerializeField] public float _maxMoveSpeed;
+    [SerializeField] private float _maxSpeed;
+    public float MaxSpeed => _maxSpeed;
     [SerializeField] private float _acceleration = 1.0f;
     public float _currentSpeed { get; private set; } = 0; 
     [SerializeField] private float _steerSpeed;
@@ -65,6 +67,8 @@ public class PlayerMovement : MonoBehaviour
     // Runtime Status
     public bool IsDashing { get; private set; }
 
+    private bool _localPause = false; 
+
     // Events
     public event Action<bool> DashStateChanged;
 
@@ -100,14 +104,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void ToggleCheats(bool enables)
     { 
-        var maxMoveSpeedStore = _maxMoveSpeed;
+        var maxMoveSpeedStore = _maxSpeed;
         var accelerationStore = _acceleration;
         var steerSpeedStore = _steerSpeed;
         var brakeForceStore = _brakeForce;
         var linearDampeningStore = _linearDampening;
         var rollSpeedStore = _rollSpeed;
         var rollDampeningStore = _rollDampening;
-        _maxMoveSpeed = _maxMoveSpeedCheat;
+        _maxSpeed = _maxMoveSpeedCheat;
         _acceleration = _accelerationCheat;
         _steerSpeed = _steerSpeedCheat;
         _brakeForce = _brakeForceCheat;
@@ -125,53 +129,60 @@ public class PlayerMovement : MonoBehaviour
         _gameManager.Log($"Cheats {(enables ? "Enabled" : "Disabled")}");
     }
 
-    private void Pause()
+    public void Pause()
     {
         _savedAngularVelocity = _rb.angularVelocity;
         _savedSpeed = _rb.linearVelocity;
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
+        _localPause = true; 
     }
 
-    private void Resume()
+    public void Resume()
     {
+        _localPause = false;
         _rb.linearVelocity = _savedSpeed;
         _rb.angularVelocity = _savedAngularVelocity;
     }
 
     public void Update()
     {
-        if (_gameManager.GamePaused) return;
+        if (_gameManager.GamePaused || _localPause) return;
         _rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
     public void Steer(Vector2 input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(-input.y, input.x, 0) * _steerSpeed);
     }
     
     public void Roll(float input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(0, 0, -input) * _rollSpeed);
     }
 
     public void ForwardThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed += (_acceleration * Time.deltaTime);
-        if (_currentSpeed > _maxMoveSpeed) _currentSpeed = _maxMoveSpeed;
-        else if (_currentSpeed < -_maxMoveSpeed) _currentSpeed = -_maxMoveSpeed;
+        if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
+        else if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
     }
 
     public void ReverseThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed -= (_acceleration * Time.deltaTime);
 
-        if (_currentSpeed < -_maxMoveSpeed) _currentSpeed = -_maxMoveSpeed;
-        else if (_currentSpeed > _maxMoveSpeed) _currentSpeed = _maxMoveSpeed;
+        if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
+        else if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
     }
 
     public void Dash()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (IsDashing) return;
         if (!_energy.TrySpend(_dashCost))
         {
@@ -202,6 +213,7 @@ public class PlayerMovement : MonoBehaviour
     
     public void Brake()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (_currentSpeed > 0)
         {
             _currentSpeed -= (_brakeForce * Time.deltaTime);

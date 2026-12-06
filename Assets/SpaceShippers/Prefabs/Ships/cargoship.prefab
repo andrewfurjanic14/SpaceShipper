@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -4968469428518627762}
   - component: {fileID: 1672682396065392121}
   - component: {fileID: 3320858517129084282}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: cargoship
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,9 +134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _maxHealth: 100
+  _maxHealth: 5000
   _debrisTable: {fileID: 0}
-  ScoreGivenOnDeath: 100
+  ScoreGivenOnDeath: 0
 --- !u!54 &-4968469428518627762
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -195,8 +195,9 @@ MonoBehaviour:
   _playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  _followRangeTrigger: {fileID: 0}
+  _followRangeTrigger: {fileID: 3320858517129084282}
   _syncTriggerRadiusToFollowDistance: 1
+  _healthPerSecond: 2
 --- !u!135 &3320858517129084282
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -230,7 +231,7 @@ GameObject:
   - component: {fileID: 6454671318313708523}
   - component: {fileID: 5456391723474575303}
   - component: {fileID: 4938610174586469952}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Capsule (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -344,7 +345,7 @@ GameObject:
   - component: {fileID: 2695377434895819073}
   - component: {fileID: 6637957629637313024}
   - component: {fileID: 7955063334279979216}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -458,7 +459,7 @@ GameObject:
   - component: {fileID: 995894249059901268}
   - component: {fileID: 2300917536938529631}
   - component: {fileID: 214693363609909774}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -570,7 +571,7 @@ GameObject:
   - component: {fileID: 2084370669485583582}
   - component: {fileID: 6224725230153385919}
   - component: {fileID: 1318528646606052570}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Capsule (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

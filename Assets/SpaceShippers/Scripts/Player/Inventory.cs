@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceShippers.Scripts;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour

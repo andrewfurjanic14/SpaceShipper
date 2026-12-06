@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Linq;
+using SpaceShippers.Scripts;
 using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,7 +25,9 @@ public class PlayerController : MonoBehaviour
     private PlayerStats _playerStats;
     private StatHandler _statHandler;
     private UIController _UIController;
-    private CraftingStationDetector _craftingStationDetector; 
+    private CraftingStationDetector _craftingStationDetector;
+    [SerializeField] private GameObject _model;
+    [SerializeField] private ParticleSystem _deathEffect;
     #endregion
 
     #region States
@@ -69,6 +74,65 @@ public class PlayerController : MonoBehaviour
         _statHandler = GetComponent<StatHandler>();
         _playerStats = new();
         _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
+        _gameManager.playerStats = _playerStats;
+        _health.Died += OnDie;
+    }
+
+    private void OnDie()
+    {
+        if (_model != null)
+            _model.SetActive(false);
+
+        _playerMovement.Pause();
+        
+        if (_gameManager.CargoShipAlive)
+        {
+            _gameManager.Log("You died! Respawning...", 3f);
+            _gameManager.PlayerDied();
+            if (_deathEffect != null)
+            {
+                ParticleSystem vfx = Instantiate(_deathEffect, gameObject.transform.position, Quaternion.identity);
+                vfx.transform.localScale = gameObject.transform.localScale;
+                vfx.Play();
+                Destroy(vfx.gameObject, vfx.main.duration + vfx.main.startLifetime.constantMax + 0.5f);
+            }
+            StartCoroutine(ReviveCoroutine());
+        }
+        else
+        {
+            _gameManager.Log("You died! Game Over!", 3f);
+            if (_model != null)
+                _model.SetActive(false);
+        }
+    }
+
+    private IEnumerator ReviveCoroutine()
+    {
+        yield return new WaitForSeconds(3f);
+        if (_gameManager.CargoShipAlive)
+        {
+            _gameManager.Log("Respawning...", 3f);
+
+            CurrentScore -= 100f;
+            CurrentScore = Mathf.Max(CurrentScore, 0f);
+            _health.Revive(_health.Max * 0.8f);
+            gameObject.transform.position = _gameManager.CargoShip.transform.position + Vector3.up * Random.Range(20f, 100f);
+            
+            _playerMovement.Resume();
+            if (_model != null)
+                _model.SetActive(true);
+        }
+        else
+        {
+            _gameManager.Log("Game Over! You cannot respawn.", 3f);
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        if (_model != null)
+            _model.SetActive(false);
     }
 
     private void OnEnable()
@@ -84,6 +148,8 @@ public class PlayerController : MonoBehaviour
         
         _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
         _inputSystem.Player.Pause.performed += TogglePause;
+
+        _inputSystem.Player.QuitGame.performed += QuitGame;
 
         // if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         // {
@@ -104,11 +170,25 @@ public class PlayerController : MonoBehaviour
     
     private void ToggleCheats(InputAction.CallbackContext ctx)
     {
-        _gameManager.ToggleCheats();
+        if (_gameManager != null && !_gameManager.GamePaused)
+            _gameManager.ToggleCheats();
+    }
+    
+    private void QuitGame(InputAction.CallbackContext ctx)
+    {
+        if (_gameManager != null && _gameManager.GamePaused)
+        {
+            #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+            #else
+            Application.Quit();
+            #endif
+        }
     }
     
     private void TogglePause(InputAction.CallbackContext ctx)
     {
+        _gameManager.PauseUI.Toggle(); 
         _gameManager.TogglePause();
     }
     
@@ -126,6 +206,8 @@ public class PlayerController : MonoBehaviour
         
         _inputSystem.Player.ToggleCheats.performed -= ToggleCheats;
         _inputSystem.Player.Pause.performed -= TogglePause;
+
+        _inputSystem.Player.QuitGame.performed -= QuitGame;
 
         if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {

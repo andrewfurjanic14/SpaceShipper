@@ -106,9 +106,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fdbd85f1d1ea2e46a6b494b37ac80b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageableEntity
-  _maxHealth: 100
-  _debrisTable: {fileID: 0}
-  ScoreGivenOnDeath: 100
+  _maxHealth: 75
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
+  ScoreGivenOnDeath: 55
 --- !u!114 &7306778323856039525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _weapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
-  _spreadDegrees: 10
+  _spreadDegrees: 1
   _muzzles:
   - {fileID: 7016525961673117687}
   - {fileID: 7033226633712966447}
@@ -132,7 +132,7 @@ MonoBehaviour:
   _trajectoryStyle: {fileID: 0}
   _energy: {fileID: 0}
   _projectileLayer: 0
-  FireRateMultiplier: 1
+  FireRateMultiplier: 2
   soundPlayer: {fileID: 1442347233265072843}
 --- !u!114 &7452804937551648415
 MonoBehaviour:
@@ -146,21 +146,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3febb19614de137478c765e9ae8a502e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  _maxMoveSpeed: 8
-  _acceleration: 5
-  _brakeForce: 7
+  _maxMoveSpeed: 12
+  _acceleration: 18
+  _brakeForce: 24
   _linearDampening: 1
   turnSpeed: 5
   stopDistance: 3
-  _healthGivenOnDeath: 10
-  _energyGivenOnDeath: 5
+  _healthGivenOnDeath: 7
+  _energyGivenOnDeath: 8
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleCheckDistance: 15
-  waypointReachedThreshold: 1.5
+  waypointReachedThreshold: 2
   baseRePathThreshold: 3
-  altitude: 5
+  altitude: 2000
   orbitAxis: {x: 0, y: 1, z: 0}
   orbitalMask:
     serializedVersion: 2
@@ -180,10 +180,10 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 192
-  _debrisTable: {fileID: 0}
+  _debrisTable: {fileID: 11400000, guid: d2d1fe6e3f51f1942be037e27059d152, type: 2}
   _debrisHealth: 50
   _behavior: {fileID: 11400000, guid: 21dde0b7c7f7af04e9b11b46777ca022, type: 2}
-  _acceptedAgressionLevel: 0.5
+  _acceptedAgressionLevel: 0.2
   _acceptedFireAngle: 10
 --- !u!114 &-4695647211388109724
 MonoBehaviour:
@@ -201,9 +201,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 384
   _minImpactSpeed: 0
-  _damagePerSpeed: 0
-  _maxDamage: 0
-  _dashMultiplier: 0
+  _damagePerSpeed: 1
+  _maxDamage: 5
+  _dashMultiplier: 2
   _hitCooldown: 0
 --- !u!114 &272872690472764211
 MonoBehaviour:
@@ -229,7 +229,7 @@ GameObject:
   - component: {fileID: 6939613677913775672}
   - component: {fileID: 8560130143737296895}
   - component: {fileID: 3702063070634903861}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -465,7 +465,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7033226633712966447}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -499,7 +499,7 @@ GameObject:
   - component: {fileID: 5535189312145533182}
   - component: {fileID: 5183452898279055338}
   - component: {fileID: 7815205977095429061}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -613,7 +613,7 @@ GameObject:
   - component: {fileID: 6509079654243627368}
   - component: {fileID: 5404180629136742219}
   - component: {fileID: 3475702234936568090}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -725,7 +725,7 @@ GameObject:
   - component: {fileID: 201350739548009405}
   - component: {fileID: 6523120103040680616}
   - component: {fileID: 6943234507866787282}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Cylinder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -836,7 +836,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7016525961673117687}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -870,7 +870,7 @@ GameObject:
   - component: {fileID: 226138750970201479}
   - component: {fileID: 766464258330103091}
   - component: {fileID: 164404492504007536}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}

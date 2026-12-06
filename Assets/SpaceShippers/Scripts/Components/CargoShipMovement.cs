@@ -1,29 +1,48 @@
 using System;
+using SpaceShippers.Scripts;
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Moves a cargo ship with a kinematic Rigidbody using acceleration and rotation
-/// limits, parks at a standoff distance from a planet while tracking its motion,
-/// trails the player when idle, and decelerates the player into hyperspace.
+/// Core cargo-ship controller.
+///
+/// This script owns all movement state and Rigidbody updates. It does not decide
+/// which planet or parking point to use; another component (currently
+/// CargoShipPlanetPreview) decides a destination and passes it here through
+/// MoveToPlanet(...). While parked, this script converts and stores the parking
+/// position in the planet's local coordinate space so a moving planet carries the
+/// ship along with it. While not traveling or parked, it trails the player.
+///
+/// Hyperspace is a second, controlled player-movement mode initiated only after
+/// the ship is parked at a planet and within a short acceptance window.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Health))]
 public class CargoShipMovement : MonoBehaviour
 {
+    // Inspector-tunable route and turning behavior.
     [Header("Movement & Arrival")]
+    // Maximum linear speed reached by StepTowardTargetWithAcceleration.
     [SerializeField, Min(0f)] private float _moveSpeed = 5f;
+    // Limits how strongly linear speed can change per acceleration step.
     [SerializeField, Min(0.01f)] private float _maxAcceleration = 10f;
+    // How quickly _currentAcceleration moves toward an accelerating or braking value.
     [SerializeField, Min(0.01f)] private float _accelerationDelta = 10f;
+    // Default radius above a detected terrestrial surface where the ship parks.
     [SerializeField, Min(0f), Tooltip("Distance away from the target/planet surface where the ship parks.")]
     private float _arrivalDistance = 1500f;
+    // Both an arrival tolerance and a small minimum movement amount for route and following checks.
     [SerializeField, Min(0f), Tooltip("Deadband radius around the parking point before snapping/completing arrival.")]
     private float _parkSnapRadius = 1f;
+    // Maximum angular speed in degrees per second.
     [SerializeField, Min(0f), Tooltip("Max turn rate in degrees per second.")]
     private float _maxRotationSpeed = 90f;
+    // Angular acceleration/deceleration used to reach _maxRotationSpeed.
     [SerializeField, Min(0f), Tooltip("Angular acceleration in degrees per second squared.")]
     private float _rotationAcceleration = 180f;
 
+    // Inspector-tunable behavior used when the ship is idle.
     [Header("Player Following")]
     [SerializeField, Min(0f), Tooltip("Distance to maintain behind the player while not parked at a planet.")]
     private float _followDistance = 5f;
@@ -52,35 +71,49 @@ public class CargoShipMovement : MonoBehaviour
     [SerializeField, Tooltip("Automatically sets the trigger SphereCollider's radius to _followDistance.")]
     private bool _syncTriggerRadiusToFollowDistance = true;
 
+    // Trigger and fallback-follow state. A trigger on the player side can temporarily
+    // stop the ship before the ship falls back to its default trailing behavior.
     private bool _playerInFollowRange;
     private bool _isClosingToFollowRange;
 
+    // Current motion values are reset at route boundaries and updated in FixedUpdate.
     private float _currentSpeed;
     private float _currentAcceleration;
     private float _currentRotationSpeed;
+    // Separate speed state for the player, not the cargo ship, during hyperspace.
     private float _currentHyperspaceSpeed;
 
+    // Rigidbody is cached because all motion uses MovePosition/MoveRotation instead of
+    // AddForce, keeping route and parking behavior deterministic and kinematic.
     private Rigidbody _rigidbody;
+    // Player references are found once in Awake and used for following/hyperspace.
     private Transform _player;
     private Rigidbody _playerRigidbody;
     private PlayerMovement _playerMovement;
     private PlayerController _playerController;
     private GameManager _gameManager;
     private Health _health;
+    private PlayerStats _playerStats;
+    // Passive Health recovery only while the ship is not executing a travel route.
     [SerializeField] private float _healthPerSecond = 1f;
 
+    // Hyperspace preserves the player's original component/physics state so it can
+    // restore the state exactly when the player reaches the cargo ship.
     private bool _isHyperspaceTraveling;
     private bool _playerWasKinematic;
     private bool _playerMovementWasEnabled;
     private bool _playerControllerWasEnabled;
 
-    // Stored in the planet's local space so a moving planet carries the parking point cleanly.
+    // A planet-relative route stores the planet and a local-space position. This
+    // differs from fixed routes, which store only _destinationPosition in world space.
+    // Storing planet-local coordinates makes motion of an orbiting/rotating planet
+    // update the destination without rebuilding the route every physics frame.
     private Transform _parkingPoint;
     private Vector3 _parkingLocalPosition;
     private Vector3 _destinationPosition;
     private bool _followsParkingPoint;
 
-    // Periodic route diagnostics.
+    // Periodic diagnostics only; these fields do not participate in movement decisions.
     private float _nextProgressLogTime;
     private Vector3 _lastProgressLogPosition;
     private int _fixedUpdatesSinceProgressLog;
@@ -108,12 +141,17 @@ public class CargoShipMovement : MonoBehaviour
 
     private void Awake()
     {
+        // Register with GameManager once so UI/regen/death systems can locate the ship
+        // and so CargoShipPlanetPreview and this component share the same GameManager data.
         _gameManager = FindAnyObjectByType<GameManager>();
         _gameManager.CargoShip = gameObject;
         _gameManager.CargoShipMovement = this;
         _gameManager.CargoShipDeathEvent += OnDeathLog;
+        // RequireComponent guarantees Health exists, but cache it once for route healing and death.
         _health = GetComponent<Health>();
         _health.Died += OnDeath;
+        // Movement is implemented as kinematic Rigidbody interpolation so external forces
+        // cannot introduce an unplanned route deviation.
         _rigidbody = GetComponent<Rigidbody>();
 
         _rigidbody.useGravity = false;
@@ -134,6 +172,8 @@ public class CargoShipMovement : MonoBehaviour
         
         if (_terrestrialLayer.value == 0)
         {
+            // The serialized mask is optional. Falling back to the named Terrestrial
+            // layer keeps the helper methods usable after prefab/scene setup.
             int terrestrialIndex = LayerMask.NameToLayer("Terrestrial");
             if (terrestrialIndex >= 0)
                 _terrestrialLayer = 1 << terrestrialIndex;
@@ -153,14 +193,30 @@ public class CargoShipMovement : MonoBehaviour
 
     private void Start()
     {
+        // Hyperspace is handled here rather than in the preview: the preview only
+        // creates a route, while this script validates whether a parked route is eligible.
         if (_gameManager != null && _gameManager.PlayerInputActions != null)
         {
             _gameManager.PlayerInputActions.Player.HyperspeedAccept.performed += OnHyperspeedAccepted;
+        }
+
+        _playerStats = _gameManager.playerStats;
+        _playerStats.OnCargoMaxShipHealthChanged += OnMaxHealthChanged;
+    }
+    
+    private void OnMaxHealthChanged(float newMaxHealth)
+    {
+        if (_health != null)
+        {
+            _health.AdjustMaxHealth(newMaxHealth);
         }
     }
 
     private void OnHyperspeedAccepted(InputAction.CallbackContext context)
     {
+        // CanEnterHyperspace combines the parked state, planet-relative park, target
+        // existence, and prompt timeout. It prevents repeated hyperspace starts or
+        // use of the prompt while a route is active.
         if (CanEnterHyperspace && !_isHyperspaceTraveling)
             BeginHyperspaceTravel();
     }
@@ -170,11 +226,14 @@ public class CargoShipMovement : MonoBehaviour
         if (_gameManager == null || _gameManager.GamePaused)
             return;
 
+        // Traveling routes do not passively heal. Healing resumes when following the
+        // player or when parked, so combat damage is not regenerated during a route.
         if (!IsTraveling || _isClosingToFollowRange)
         {
             _health.Heal(_healthPerSecond * Time.deltaTime);
         }
         
+        // Progress diagnostics are throttled to one real-time log per second.
         if (!IsTraveling || Time.unscaledTime < _nextProgressLogTime)
             return;
 
@@ -211,6 +270,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        // Route collision feedback is informational; physics is kinematic and no
+        // collision response is added to the ship's programmed route.
         if (IsTraveling && _gameManager != null)
         {
             _gameManager.Log($"Cargo ship collided with '{collision.collider.name}' while traveling.", 7.5f);
@@ -220,6 +281,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        // OnDisable can happen during scene teardown or explicit shutdown. If this was
+        // a physics-controlled hyperspace session, restore the player before disabling.
         if (Application.isPlaying && IsTraveling)
             Debug.LogWarning("Cargo ship movement was disabled while its route was active.", this);
 
@@ -240,6 +303,8 @@ public class CargoShipMovement : MonoBehaviour
         hitPlanet = null;
         standoffWorldPosition = Vector3.zero;
 
+        // A zero-length ray has no meaningful surface direction and is rejected
+        // instead of being normalized to an invalid Unity vector.
         if (rayDirection.sqrMagnitude < 0.0001f)
             return false;
 
@@ -249,6 +314,8 @@ public class CargoShipMovement : MonoBehaviour
         if (!Physics.Raycast(rayOrigin, dir, out RaycastHit hit, _terrestrialRaycastMaxDistance, mask, QueryTriggerInteraction.Ignore))
             return false;
 
+        // The root transform represents the planet object, even if the hit was on
+        // a child collider. This also supports assembled terrestrial planet hierarchies.
         hitPlanet = hit.collider.transform.root;
 
         // Outward direction from the planet center if available, otherwise hit.normal.
@@ -270,6 +337,8 @@ public class CargoShipMovement : MonoBehaviour
     /// </summary>
     private Vector3 ResolveSafeTerrestrialParkingPoint(Transform planet, Vector3 candidateWorldPos)
     {
+        // Planet-relative routes need a collision-safe point even if the preview's
+        // supplied candidate or local geometry would place the ship too near the surface.
         if (planet == null)
             return candidateWorldPos;
 
@@ -383,6 +452,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Hyperspace temporarily takes control of the player. It runs first so the
+        // cargo ship remains stationary/parked while that player-specific state is active.
         if (_isHyperspaceTraveling)
             MovePlayerThroughHyperspace();
 
@@ -399,17 +470,23 @@ public class CargoShipMovement : MonoBehaviour
         {
             if (IsParked && _followsParkingPoint)
             {
-                // Keep the parked ship smoothly aligned with its moving planet parking spot.
+                // TransformPoint applies both planet motion and rotation to the saved
+                // local parking point. MovePosition is used instead of parenting because
+                // parenting would change Rigidbody hierarchy semantics and this component
+                // already owns the ship's physics state.
                 Vector3 parkedTarget = _parkingPoint.TransformPoint(_parkingLocalPosition);
                 _rigidbody.MovePosition(parkedTarget);
             }
             else
             {
+                // No route and no planet-relative park: maintain/trail the player.
                 FollowPlayer();
             }
             return;
         }
 
+        // Planet-relative destinations are recomputed every FixedUpdate because the
+        // planet transform can move or rotate while the route is in progress.
         Vector3 destination = GetCurrentDestination();
         float distanceToDestination = Vector3.Distance(_rigidbody.position, destination);
 
@@ -440,6 +517,7 @@ public class CargoShipMovement : MonoBehaviour
         if (_followRangeTrigger == null)
             return;
 
+        // This is a proximity/zone detector, not a solid collider.
         _followRangeTrigger.isTrigger = true;
         if (_syncTriggerRadiusToFollowDistance)
             _followRangeTrigger.radius = Mathf.Max(0f, _followDistance);
@@ -461,6 +539,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void HandlePlayerEnteredFollowRange(Collider other)
     {
+        // Entering the trigger cancels a prior close-to-player route and explicitly
+        // clears planet parking state. The next FixedUpdate will follow the player.
         if (!IsPlayerObject(other))
             return;
 
@@ -474,6 +554,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void HandlePlayerExitedFollowRange(Collider other)
     {
+        // Leaving only starts closing behavior while idle. An active route should retain
+        // control until it reaches its destination, rather than being overridden here.
         if (!IsPlayerObject(other))
             return;
 
@@ -488,6 +570,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void FollowPlayer()
     {
+        // Player-follow is the fallback state when no active route or parked destination
+        // exists. The ship backs up, stops, or accelerates based on its distance/zone
+        // state rather than moving in a straight kinematic line every frame.
         if (_player == null || IsParked)
             return;
 
@@ -542,6 +627,12 @@ public class CargoShipMovement : MonoBehaviour
         _rigidbody.MovePosition(nextPosition);
     }
 
+    /// <summary>
+    /// Applies one physics-step of linear acceleration, braking, and angular turning.
+    /// It returns only a proposed position; callers decide whether to commit it with
+    /// Rigidbody.MovePosition. Sharply misaligned targets blend toward the ship's
+    /// forward direction to avoid a single frame choosing an unnatural sideways move.
+    /// </summary>
     private Vector3 StepTowardTargetWithAcceleration(
         Vector3 targetPosition,
         float maxSpeed,
@@ -606,6 +697,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void BeginHyperspaceTravel()
     {
+        // This mode overrides normal player control rather than asking the normal
+        // movement system to accelerate. The original enabled/kinematic flags are
+        // retained so EndHyperspaceTravel can restore the caller's setup.
         if (_playerRigidbody == null || _playerMovement == null || _playerController == null)
         {
             Debug.LogError("Hyperspace requires a player Rigidbody, PlayerMovement, and PlayerController.", this);
@@ -653,6 +747,8 @@ public class CargoShipMovement : MonoBehaviour
         float arrivalTolerance = Mathf.Max(1f, desiredStandoff * 0.02f);
 
         // Arrived at or inside the requested standoff distance from the cargo ship.
+        // Place the player exactly at that boundary, on whichever side of the ship
+        // the player approached from, then restore normal player control.
         if (distanceToShip <= desiredStandoff + arrivalTolerance)
         {
             Vector3 settleDir = distanceToShip > 0.0001f
@@ -669,6 +765,8 @@ public class CargoShipMovement : MonoBehaviour
         float decel = Mathf.Max(_hyperspaceDeceleration, 0.01f);
         float stoppingDistance = (_currentHyperspaceSpeed * _currentHyperspaceSpeed) / (2f * decel);
 
+        // Brake only when the remaining approach distance matches the computed
+        // stopping distance. Otherwise the speed is raised back toward hyperspaceSpeed.
         if (distanceToStopBoundary <= stoppingDistance)
         {
             _currentHyperspaceSpeed = Mathf.MoveTowards(
@@ -736,6 +834,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void CompleteTravel(Vector3 finalPosition)
     {
+        // CompleteTravel is the only method that should transition a route to parked.
+        // Resetting kinematic speeds prevents residual acceleration from leaking into
+        // player-follow or hyperspace behavior.
         _rigidbody.MovePosition(finalPosition);
         IsTraveling = false;
         _isClosingToFollowRange = false; 
@@ -755,6 +856,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void BeginTravel()
     {
+        // Reset public and internal route state first, then initialize diagnostics and
+        // notify the rest of the game. The route's destination is read on every frame
+        // rather than copied once, because planet-relative routes remain live.
         IsTraveling = true;
         IsParked = false;
         _isClosingToFollowRange = false; 
@@ -779,6 +883,9 @@ public class CargoShipMovement : MonoBehaviour
 
     private void StopTravel()
     {
+        // Used when a configured planet is destroyed or movement is otherwise invalid.
+        // Clearing both route modes is intentional: no stale planet or fixed target may
+        // be reused after this state transition.
         _parkingPoint = null;
         _parkingLocalPosition = Vector3.zero;
         _isClosingToFollowRange = false; 
@@ -790,6 +897,8 @@ public class CargoShipMovement : MonoBehaviour
 
     private void ResetMotionKinematics()
     {
+        // "Kinematic" here means local state for the scripted Rigidbody; it does not
+        // mean resetting Rigidbody.isKinematic, which remains true for this ship.
         _currentSpeed = 0f;
         _currentAcceleration = 0f;
         _currentRotationSpeed = 0f;
