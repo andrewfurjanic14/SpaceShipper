@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5810699852180638970}
   - component: {fileID: -4695647211388109724}
   - component: {fileID: 272872690472764211}
+  - component: {fileID: 6692042459022914115}
   m_Layer: 8
   m_Name: bombers
   m_TagString: Untagged
@@ -212,6 +213,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniMapTarget
   targetType: 0
+--- !u!114 &6692042459022914115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303287083051736063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a357538aa5459b94cb70488116590e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.Bomber
+  _triggerDistance: 30
+  _fuseTime: 2
+  _blastRadius: 25
+  _damage: 40
+  _edgeDamage: 0.25
+  _knockback: 0
+  _damageMask:
+    serializedVersion: 2
+    m_Bits: 2176
+  _giveScoreOnDetonation: 0
+  _armedVisual: {fileID: 5918053314830376712, guid: 75ea856a631c0404d880b0a8248c0ab7, type: 3}
+  _explosionPrefab: {fileID: 3473219599696755748, guid: b939441f8b8c2804ea1dc431d92f8d28, type: 3}
+  _explosionLifetime: 5
+  _explosionSound: {fileID: 8300000, guid: 6f9bdc92ed2653244b5097a30fb9cbe2, type: 3}
 --- !u!1 &2060273976998858291
 GameObject:
   m_ObjectHideFlags: 0
