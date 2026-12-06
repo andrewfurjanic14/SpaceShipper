@@ -22,6 +22,9 @@ public class Miner : MonoBehaviour, IAimSource
     [SerializeField] private float _interval = 0.2f;
     [SerializeField] private LayerMask _mask = ~0;
 
+    [Header("Audio")]
+    [SerializeField] private SoundPlayer soundPlayer;
+
     // Runtime
     public bool IsMining { get; private set; }
     private float _nextTick;
@@ -70,6 +73,12 @@ public class Miner : MonoBehaviour, IAimSource
         IsMining = true;
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, true);
+
+        // Audio
+        if (soundPlayer != null)
+        {
+            soundPlayer.StartLoop();
+        }
     }
 
     public void StopMining()
@@ -77,6 +86,12 @@ public class Miner : MonoBehaviour, IAimSource
         IsMining = false;
         if (_trajectoryPreview != null)
             _trajectoryPreview.SetVisible(this, false);
+
+        // Audio
+        if (soundPlayer != null)
+        {
+            soundPlayer.StopLoop();
+        }
     }
 
     private void Mine()
