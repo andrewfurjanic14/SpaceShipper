@@ -1,3 +1,4 @@
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 
 public class StatHandler : MonoBehaviour
@@ -27,6 +28,11 @@ public class StatHandler : MonoBehaviour
                 break;
             case StatCraftable.Kind.SpecialAttack: 
                 _stats.IncrementSpecialAttackLevel(); 
+                break;
+            case StatCraftable.Kind.CargoShipHealth:
+                _stats.IncrementHealthLevel();
+                break; 
+            default: 
                 break;
         }
     }

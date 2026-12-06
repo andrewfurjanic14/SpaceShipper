@@ -11,9 +11,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/SpaceShippers/Scenes/enemies.unity
     guid: 01f328a76ff557d41b5860aeae069493
-  - enabled: 1
+  - enabled: 0
     path: Assets/SpaceShippers/Scenes/DevJames.unity
-    guid: d88ffa1994a85a149b024b8d9c66a10a
+    guid: b28362a7dcd438b48aa12fe06db6e485
+  - enabled: 1
+    path: Assets/SpaceShippers/Scenes/Pretty.unity
+    guid: 4500850a5ee4347bcbc91d6bdd7d360f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

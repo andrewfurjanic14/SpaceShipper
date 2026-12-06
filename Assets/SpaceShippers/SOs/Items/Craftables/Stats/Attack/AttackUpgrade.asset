@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: AttackUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::Item
   Name: ATK
-  Icon: {fileID: 21300000, guid: c18c82871870c4a7fb3a36054753d3e7, type: 3}
+  Icon: {fileID: 21300000, guid: 6c76656e452ac4996a953be4517773e3, type: 3}

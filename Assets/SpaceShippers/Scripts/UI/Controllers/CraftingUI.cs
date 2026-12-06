@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 [RequireComponent(typeof(CraftingInventory))]
 public class CraftingUI : MonoBehaviour
@@ -19,8 +18,8 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] private Button _acceptButton;
     [SerializeField] private Button _equipButton;
 
-    private int _selectedTabIndex;
-    private int _selectedCraftableSlotIndex = -1;
+    private int _selectedTab;
+    private CraftableSlotUI _selectedCraftableSlot;
 
     private Inventory _srcInventory;
     private CraftingInventory _dstInventory;
@@ -34,7 +33,6 @@ public class CraftingUI : MonoBehaviour
 
     public void Initialize(Inventory inventory)
     {
-        Debug.Log("CraftingUI Initialized");
         _srcInventory = inventory;
         DisplayDetails(0);
     } 
@@ -59,7 +57,7 @@ public class CraftingUI : MonoBehaviour
                 _categories[i].Page.SetActive(false);
 
             // Set up craftables
-            for (int j = 0; j < _categories[i].Craftables.Length; j++)
+            foreach (var craftable in _categories[i].Craftables)
             {
                 var craftable = _categories[i].Craftables[j];
 
@@ -139,7 +137,7 @@ public class CraftingUI : MonoBehaviour
         // Swap visibility
         if (tab == _selectedTabIndex) return;
 
-        _categories[_selectedTabIndex].Page.SetActive(false);
+        _categories[_selectedTab].Page.SetActive(false);
         _categories[tab].Page.SetActive(true);
         _selectedTabIndex = tab;
 
@@ -154,9 +152,9 @@ public class CraftingUI : MonoBehaviour
         CraftableSlotUI newCraftableSlot = CraftableSlots[slotIndex];
 
         // Visual toggle indicator (color shift)
-        if (_selectedCraftableSlotIndex != -1) // Defaults -1 on Start
-            CraftableSlots[_selectedCraftableSlotIndex].TogglePressedColor(false);
-        newCraftableSlot.TogglePressedColor(true);
+        if (_selectedCraftableSlot != null)
+            _selectedCraftableSlot.TogglePressedColor(false);
+        craftableSlot.TogglePressedColor(true);
 
         // Swap details text
         // Special case: Weapon details change per level
@@ -189,7 +187,7 @@ public class CraftingUI : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        foreach (Cost cost in newCraftableSlot.Craftable.Recipe)
+        foreach (Cost cost in craftableSlot.Craftable.Recipe)
         {
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
             req.Set(cost.Item, cost.Amount);
@@ -210,8 +208,8 @@ public class CraftingUI : MonoBehaviour
         if (_dstInventory.TryCraft(craftable, _srcInventory)) // Blocks at max level cap
         {
             int level = _dstInventory.Levels[craftable];
-            craftableSlot.SetLevel(level);
-            Crafted?.Invoke(craftable, level);
+            _selectedCraftableSlot.SetLevel(level);
+            Crafted?.Invoke(_selectedCraftableSlot.Craftable, level);
         }
 
         DisplayDetails(_selectedCraftableSlotIndex); // Some 

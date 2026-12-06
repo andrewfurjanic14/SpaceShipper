@@ -1,4 +1,5 @@
 using System;
+using SpaceShippers.Scripts;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -42,6 +43,19 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _rollSpeedCheat = 1.0f; 
     [SerializeField] private float _rollDampeningCheat;
 
+    [Header("Audio")]
+    [SerializeField] private SoundPlayer boostSoundPlayer;
+    [SerializeField] private SoundPlayer engineSoundPlayer;
+
+    [SerializeField] private float minEnginePitch = 0.7f;
+    [SerializeField] private float maxEnginePitch = 1.5f;
+    [SerializeField] private float minEngineVolume = 0.05f;
+    [SerializeField] private float maxEngineVolume = 0.4f;
+    [SerializeField] private float engineSmoothSpeed = 3f;
+
+    private float currentEnginePitch = 0.7f;
+    private float currentEngineVolume = 0.05f;
+
     private Vector3 _savedSpeed = Vector3.zero; 
     private Vector3 _savedAngularVelocity = Vector3.zero;
 
@@ -52,6 +66,8 @@ public class PlayerMovement : MonoBehaviour
 
     // Runtime Status
     public bool IsDashing { get; private set; }
+
+    private bool _localPause = false; 
 
     // Events
     public event Action<bool> DashStateChanged;
@@ -72,6 +88,17 @@ public class PlayerMovement : MonoBehaviour
         if (_gameManager != null)
         {
             _gameManager.ToggleCheatsEvent += ToggleCheats;
+        }
+
+        // Engine Audio
+        currentEnginePitch = minEnginePitch;
+        currentEngineVolume = minEngineVolume;
+
+        if (engineSoundPlayer != null)
+        {
+            engineSoundPlayer.StartLoop();
+            engineSoundPlayer.SetPitch(currentEnginePitch);
+            engineSoundPlayer.SetVolume(currentEngineVolume);
         }
     }
 
@@ -102,38 +129,43 @@ public class PlayerMovement : MonoBehaviour
         _gameManager.Log($"Cheats {(enables ? "Enabled" : "Disabled")}");
     }
 
-    private void Pause()
+    public void Pause()
     {
         _savedAngularVelocity = _rb.angularVelocity;
         _savedSpeed = _rb.linearVelocity;
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
+        _localPause = true; 
     }
 
-    private void Resume()
+    public void Resume()
     {
+        _localPause = false;
         _rb.linearVelocity = _savedSpeed;
         _rb.angularVelocity = _savedAngularVelocity;
     }
 
     public void Update()
     {
-        if (_gameManager.GamePaused) return;
+        if (_gameManager.GamePaused || _localPause) return;
         _rb.AddForce(transform.forward * _currentSpeed, ForceMode.Force);
     }
 
     public void Steer(Vector2 input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(-input.y, input.x, 0) * _steerSpeed);
     }
     
     public void Roll(float input)
     {
+        if (_gameManager.GamePaused || _localPause) return;
         transform.Rotate(new Vector3(0, 0, -input) * _rollSpeed);
     }
 
     public void ForwardThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed += (_acceleration * Time.deltaTime);
         if (_currentSpeed > _maxSpeed) _currentSpeed = _maxSpeed;
         else if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
@@ -141,6 +173,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void ReverseThrust()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         _currentSpeed -= (_acceleration * Time.deltaTime);
 
         if (_currentSpeed < -_maxSpeed) _currentSpeed = -_maxSpeed;
@@ -149,6 +182,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (IsDashing) return;
         if (!_energy.TrySpend(_dashCost))
         {
@@ -163,6 +197,11 @@ public class PlayerMovement : MonoBehaviour
         DashStateChanged?.Invoke(IsDashing);
 
         Invoke(nameof(EndDash), _dashDuration);
+
+        if (boostSoundPlayer != null)
+        {
+            boostSoundPlayer.PlaySound();
+        }
     }
 
     public void EndDash()
@@ -174,6 +213,7 @@ public class PlayerMovement : MonoBehaviour
     
     public void Brake()
     {
+        if (_gameManager.GamePaused || _localPause) return;
         if (_currentSpeed > 0)
         {
             _currentSpeed -= (_brakeForce * Time.deltaTime);

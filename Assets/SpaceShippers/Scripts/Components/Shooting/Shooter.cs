@@ -26,6 +26,9 @@ public class Shooter : MonoBehaviour, IAimSource
     // Set once
     private int _projectileLayer;
     private bool _usesEnergy = true;
+    // Audio
+    [Header("Audio")]
+    [SerializeField] private SoundPlayer soundPlayer;
 
     // IAimSource Accessors
     public Transform Ship => _ship;
@@ -101,6 +104,12 @@ public class Shooter : MonoBehaviour, IAimSource
 
             Projectile p = Instantiate(_currWeapon.ProjectilePrefab, muzzle.position, rotation);
             p.Initialize(_projectileLayer, _currWeapon.Base);
+        }
+
+        // Audio
+        if (soundPlayer != null)
+        {
+            soundPlayer.PlaySound();
         }
     }
 

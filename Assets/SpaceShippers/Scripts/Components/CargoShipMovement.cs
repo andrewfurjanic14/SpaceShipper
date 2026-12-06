@@ -1,4 +1,6 @@
 using System;
+using SpaceShippers.Scripts;
+using SpaceShippers.Scripts.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -91,6 +93,7 @@ public class CargoShipMovement : MonoBehaviour
     private PlayerController _playerController;
     private GameManager _gameManager;
     private Health _health;
+    private PlayerStats _playerStats;
     // Passive Health recovery only while the ship is not executing a travel route.
     [SerializeField] private float _healthPerSecond = 1f;
 
@@ -195,6 +198,17 @@ public class CargoShipMovement : MonoBehaviour
         if (_gameManager != null && _gameManager.PlayerInputActions != null)
         {
             _gameManager.PlayerInputActions.Player.HyperspeedAccept.performed += OnHyperspeedAccepted;
+        }
+
+        _playerStats = _gameManager.playerStats;
+        _playerStats.OnCargoMaxShipHealthChanged += OnMaxHealthChanged;
+    }
+    
+    private void OnMaxHealthChanged(float newMaxHealth)
+    {
+        if (_health != null)
+        {
+            _health.AdjustMaxHealth(newMaxHealth);
         }
     }
 
