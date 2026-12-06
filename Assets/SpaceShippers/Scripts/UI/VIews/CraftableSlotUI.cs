@@ -11,11 +11,11 @@ public class CraftableSlotUI : AffordabilityDisplay
     [SerializeField] private TMP_Text _level;
 
     public Craftable Craftable { get; private set; }
-    public event Action<CraftableSlotUI> Selected;
+    public event Action Selected;
 
     private void Awake()
     {
-        GetComponent<Button>().onClick.AddListener(() => Selected?.Invoke(this));
+        GetComponent<Button>().onClick.AddListener(() => Selected?.Invoke());
     }
 
     public void Set(Craftable craftable)

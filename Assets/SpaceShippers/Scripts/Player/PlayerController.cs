@@ -152,17 +152,17 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Mine.started   += OnMine;
         
         _inputSystem.Player.ToggleUI.performed += OnToggleUI;
-        // _inputSystem.Player.UINavUp.performed += OnUINavUp;
-        // _inputSystem.Player.UINavDown.performed += OnUINavDown;
-        // _inputSystem.Player.UINavLeft.performed += OnUINavLeft;
-        // _inputSystem.Player.UINavRight.performed += OnUINavRight;
-        // _inputSystem.Player.UIAccept.performed += OnUIAccept;
-        // _inputSystem.Player.UIEquip.performed += OnUIEquip;
+        _inputSystem.Player.UINavUp.performed += OnUINavUp;
+        _inputSystem.Player.UINavDown.performed += OnUINavDown;
+        _inputSystem.Player.UINavLeft.performed += OnUINavLeft;
+        _inputSystem.Player.UINavRight.performed += OnUINavRight;
+        _inputSystem.Player.UIAccept.performed += OnUIAccept;
+        _inputSystem.Player.UIEquip.performed += OnUIEquip;
 
         // External
         _playerMovement.DashStateChanged += OnDashStateChanged;
         _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
-        // _UIController.CraftingUI.WeaponEquiped += _weaponHandler.OnWeaponEquipped;
+        _UIController.CraftingUI.WeaponEquiped += _weaponHandler.OnWeaponEquipped;
         _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
         _inputSystem.Player.Pause.performed += TogglePause;
 
@@ -240,12 +240,12 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Pause.performed -= TogglePause;
 
         _inputSystem.Player.ToggleUI.performed -= OnToggleUI;
-        // _inputSystem.Player.UINavUp.performed -= OnUINavUp;
-        // _inputSystem.Player.UINavDown.performed -= OnUINavDown;
-        // _inputSystem.Player.UINavLeft.performed -= OnUINavLeft;
-        // _inputSystem.Player.UINavRight.performed -= OnUINavRight;
-        // _inputSystem.Player.UIAccept.performed -= OnUIAccept;
-        // _inputSystem.Player.UIEquip.performed -= OnUIEquip;
+        _inputSystem.Player.UINavUp.performed -= OnUINavUp;
+        _inputSystem.Player.UINavDown.performed -= OnUINavDown;
+        _inputSystem.Player.UINavLeft.performed -= OnUINavLeft;
+        _inputSystem.Player.UINavRight.performed -= OnUINavRight;
+        _inputSystem.Player.UIAccept.performed -= OnUIAccept;
+        _inputSystem.Player.UIEquip.performed -= OnUIEquip;
         _inputSystem.Player.QuitGame.performed -= QuitGame;
         
         _inputSystem.Player.Save.performed -= Save;

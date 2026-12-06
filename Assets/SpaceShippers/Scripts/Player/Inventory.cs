@@ -53,7 +53,7 @@ public class Inventory : MonoBehaviour
     {
         foreach (Cost cost in craftable.Recipe)
         {
-            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount + (int)(cost.additionalCostPerLevel * _craftingInventory.GetLevel(craftable)))
+            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount + (int)(cost.AdditionalCostPerLevel * _craftingInventory.GetLevel(craftable)))
                 return false;
         }
         return true;

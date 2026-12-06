@@ -38,7 +38,7 @@ public class CraftingInventory : MonoBehaviour
 
         foreach (Cost cost in craftable.Recipe)
         {
-            src.TryRemove(cost.Item, cost.Amount + (int)(lvl * cost.additionalCostPerLevel));
+            src.TryRemove(cost.Item, cost.Amount + (int)(lvl * cost.AdditionalCostPerLevel));
         }
 
         Levels[craftable] = GetLevel(craftable) + 1;

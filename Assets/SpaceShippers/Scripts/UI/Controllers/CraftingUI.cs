@@ -19,8 +19,8 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] private Button _acceptButton;
     [SerializeField] private Button _equipButton;
 
-    private int _selectedTab;
-    private CraftableSlotUI _selectedCraftableSlot;
+    private int _selectedTabIndex;
+    private int _selectedCraftableSlotIndex = -1;
 
     private Inventory _srcInventory;
     private CraftingInventory _dstInventory;
@@ -31,12 +31,10 @@ public class CraftingUI : MonoBehaviour
 
     public event Action<Craftable, int> Crafted;
     public event Action <Weapon> WeaponEquiped; 
-    
-    private int _selectedTabIndex = 0;
-    private int _selectedCraftableSlotIndex = 0;
 
     public void Initialize(Inventory inventory)
     {
+        Debug.Log("CraftingUI Initialized");
         _srcInventory = inventory;
         DisplayDetails(0);
     } 
@@ -45,7 +43,7 @@ public class CraftingUI : MonoBehaviour
     {
         _dstInventory = GetComponent<CraftingInventory>();
         _acceptButton.onClick.AddListener(OnAcceptPressed);
-        // _equipButton.onClick.AddListener(OnEquipPressed);
+        _equipButton.onClick.AddListener(OnEquipPressed);
 
         for (int i = 0; i < _categories.Length; i++)
         {
@@ -61,8 +59,10 @@ public class CraftingUI : MonoBehaviour
                 _categories[i].Page.SetActive(false);
 
             // Set up craftables
-            foreach (var craftable in _categories[i].Craftables)
+            for (int j = 0; j < _categories[i].Craftables.Length; j++)
             {
+                var craftable = _categories[i].Craftables[j];
+
                 _dstInventory.Add(craftable);
 
                 var slot = Instantiate(_craftableSlotPrefab, _categories[i].Page.transform);
@@ -70,7 +70,7 @@ public class CraftingUI : MonoBehaviour
                 CraftableSlots.Add(slot);
                 
                 slot.Set(craftable);
-                slot.Selected += (CraftableSlotUI s) => DisplayDetails(slotIndex);
+                slot.Selected += () => DisplayDetails(slotIndex);
             }
         }
     }
@@ -100,12 +100,10 @@ public class CraftingUI : MonoBehaviour
 
     public void PressAccept()
     {
-        EventSystem.current.SetSelectedGameObject(_acceptButton.gameObject); // Visual click effect
         _acceptButton.onClick.Invoke(); 
     } 
     public void PressEquip()
     {
-        EventSystem.current.SetSelectedGameObject(_equipButton.gameObject); // Visual click effect
         _equipButton.onClick.Invoke(); 
     } 
     public void NextSlot()
@@ -139,7 +137,7 @@ public class CraftingUI : MonoBehaviour
         // Swap visibility
         if (tab == _selectedTabIndex) return;
 
-        _categories[_selectedTab].Page.SetActive(false);
+        _categories[_selectedTabIndex].Page.SetActive(false);
         _categories[tab].Page.SetActive(true);
         _selectedTabIndex = tab;
 
@@ -151,22 +149,18 @@ public class CraftingUI : MonoBehaviour
 
     private void DisplayDetails(int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex >= CraftableSlots.Count) return;
-        _selectedCraftableSlot = CraftableSlots[slotIndex];
-        
         CraftableSlotUI newCraftableSlot = CraftableSlots[slotIndex];
+        int level = _dstInventory.GetLevel(newCraftableSlot.Craftable);
 
         // Visual toggle indicator (color shift)
-        if (_selectedCraftableSlot != null)
-            _selectedCraftableSlot.TogglePressedColor(false);
+        if (_selectedCraftableSlotIndex != -1) // Defaults -1 on Start
+            CraftableSlots[_selectedCraftableSlotIndex].TogglePressedColor(false);
         newCraftableSlot.TogglePressedColor(true);
 
         // Swap details text
         // Special case: Weapon details change per level
         if (newCraftableSlot.Craftable is WeaponCraftable w)
         {
-            int level = _dstInventory.Levels[w];
-
             if (level >= 1 && level < w.MaxLevel)
             {
                 var upgrade = w.WeaponUpgrades[level - 1];
@@ -194,11 +188,8 @@ public class CraftingUI : MonoBehaviour
         }
         foreach (Cost cost in newCraftableSlot.Craftable.Recipe)
         {
-            var value = cost.Amount +
-                (int)(cost.additionalCostPerLevel * (_dstInventory.GetLevel(newCraftableSlot.Craftable)));
-            if (value <= 0) continue;
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
-            req.Set(cost.Item, value);
+            req.Set(cost.Item, cost.Amount + (int)(level * cost.AdditionalCostPerLevel));
             RequirementSlots.Add(req);
         }
 
@@ -215,12 +206,12 @@ public class CraftingUI : MonoBehaviour
         var craftable = craftableSlot.Craftable;
         if (_dstInventory.TryCraft(craftable, _srcInventory)) // Blocks at max level cap
         {
-            int level = _dstInventory.Levels[craftable];
-            _selectedCraftableSlot.SetLevel(level);
-            Crafted?.Invoke(_selectedCraftableSlot.Craftable, level);
+            int level = _dstInventory.GetLevel(craftable);
+            craftableSlot.SetLevel(level);
+            Crafted?.Invoke(craftable, level);
         }
 
-        DisplayDetails(_selectedCraftableSlotIndex); // Some 
+        DisplayDetails(_selectedCraftableSlotIndex); 
     }
 
     private void OnEquipPressed()
@@ -228,7 +219,7 @@ public class CraftingUI : MonoBehaviour
         var craftable = CraftableSlots[_selectedCraftableSlotIndex].Craftable;
 
         // Blocks uncrafted blueprints & non-equippables
-        if (_dstInventory.Levels[craftable] == 0 
+        if (_dstInventory.GetLevel(craftable) == 0 
             || craftable is not WeaponCraftable wc) return; 
         
         WeaponEquiped?.Invoke(wc.Weapon);
@@ -244,5 +235,4 @@ public class CraftingUI : MonoBehaviour
         return start;
     }
 }
-
 
