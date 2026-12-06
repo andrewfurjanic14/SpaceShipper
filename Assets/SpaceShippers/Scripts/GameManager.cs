@@ -42,6 +42,8 @@ namespace SpaceShippers.Scripts
         public event Action WaveStatusChanged;
         public event Action<int> WaveClearedEvent;
         private Coroutine _regenRoutine;
+        private Coroutine _playerRegenRoutine;
+
 
         public bool CargoShipAlive { get; private set; } = true;
 
@@ -114,6 +116,8 @@ namespace SpaceShippers.Scripts
         public int BeginWave()
         {
             CurrentWave++;
+            // New wave: restart the total, keeping any enemies still alive from before
+            TotalEnemiesSpawned = EnemiesAlive;
             WaveStatusChanged?.Invoke();
             return CurrentWave;
         }
@@ -143,9 +147,10 @@ namespace SpaceShippers.Scripts
         {
             WaveClearedEvent?.Invoke(wave);
             HealCargoShip();
+            HealPlayer();
         }
 
-        // Cargo ship regen
+        // Healing for player and cargoship
         private Health GetCargoShipHealth()
         {
             // CargoShipMovement registers itself as GameManager.CargoShip on Awake
@@ -168,6 +173,26 @@ namespace SpaceShippers.Scripts
                 _regenRoutine = StartCoroutine(RegenRoutine(health));
         }
 
+        private void HealPlayer()
+        {
+            // The player registers itself as GameManager.player on Awake
+            var health = player != null ? player.GetComponent<Health>() : null;
+            StartRegen(health, ref _playerRegenRoutine);
+        }
+
+        private void StartRegen(Health health, ref Coroutine routine)
+        {
+            if (health == null || health.IsDead) return;
+
+            // never run two regens on the same target.. prob can delete
+            if (routine != null) StopCoroutine(routine);
+
+            if (regenDuration <= 0f)
+                health.Heal(health.Max - health.Current);
+            else
+                routine = StartCoroutine(RegenRoutine(health));
+        }
+
         private IEnumerator RegenRoutine(Health health)
         {
             float healPerSecond = (health.Max - health.Current) / regenDuration;
@@ -177,7 +202,6 @@ namespace SpaceShippers.Scripts
                 yield return null;
             }
 
-            _regenRoutine = null;
         }
     }
 }
