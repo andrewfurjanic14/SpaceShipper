@@ -19,10 +19,11 @@ public class PlayerController : MonoBehaviour
     private Miner _miner;
     private Health _health;
     private Energy _energy;
-    private PlayerStats _playerStats;
-    private StatHandler _statHandler;
     private UIController _UIController;
     private CraftingStationDetector _craftingStationDetector; 
+    private PlayerStats _playerStats;
+    private StatHandler _statHandler;
+    private WeaponHandler _weaponHandler;
     #endregion
 
     #region States
@@ -65,9 +66,11 @@ public class PlayerController : MonoBehaviour
         _shooter = GetComponent<Shooter>();
         _miner = GetComponent<Miner>();
         _health = GetComponent<Health>();
+
+        _weaponHandler = GetComponent<WeaponHandler>();
         _statHandler = GetComponent<StatHandler>();
         _playerStats = new();
-        _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
+        _statHandler.Initialize(_playerStats);
     }
 
     private void OnEnable()
@@ -91,12 +94,14 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.UINavLeft.performed += OnUINavLeft;
         _inputSystem.Player.UINavRight.performed += OnUINavRight;
         _inputSystem.Player.UIAccept.performed += OnUIAccept;
+        _inputSystem.Player.UIEquip.performed += OnUIEquip;
 
         // External
         _playerMovement.DashStateChanged += OnDashStateChanged;
         _gameManager.PauseGameEvent += OnPause;
         _gameManager.ResumeGameEvent += OnResume;
         _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
+        _UIController.CraftingUI.WeaponEquiped += _weaponHandler.OnWeaponEquipped;
 
         _inputSystem.Player.Enable();
     }
@@ -121,6 +126,8 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.UINavDown.performed -= OnUINavDown;
         _inputSystem.Player.UINavLeft.performed -= OnUINavLeft;
         _inputSystem.Player.UINavRight.performed -= OnUINavRight;
+        _inputSystem.Player.UIAccept.performed -= OnUIAccept;
+        _inputSystem.Player.UIEquip.performed -= OnUIEquip;
 
         // External
         _playerMovement.DashStateChanged -= OnDashStateChanged;
@@ -290,5 +297,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!_UIController.CraftingIsOpen) return;
         _UIController.CraftingUI.PressAccept();
+    }
+    private void OnUIEquip(InputAction.CallbackContext ctx)
+    {
+        if (!_UIController.CraftingIsOpen) return;
+        _UIController.CraftingUI.PressEquip();
     }
 }

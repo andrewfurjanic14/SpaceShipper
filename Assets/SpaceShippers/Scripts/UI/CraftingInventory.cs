@@ -38,6 +38,11 @@ public class CraftingInventory : MonoBehaviour
 
     public void Add(Craftable craftable)
     {
+        if (craftable == null)
+        {
+            Debug.LogError("Tried to add a null Craftable.", this);
+            return;
+        }
         Levels[craftable] = craftable.StartLevel;
     }
 }

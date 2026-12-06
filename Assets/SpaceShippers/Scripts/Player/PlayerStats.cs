@@ -13,7 +13,7 @@ public class PlayerStats
     public event Action<float> OnAttackChanged;
 
     public int SpecialAttackLevel { get; private set; } = 1;
-    public float SpecialAttack => 1f + AttackLevel * 0.1f;
+    public float SpecialAttack => 1f + SpecialAttackLevel * 0.1f;
     public event Action<float> OnSpecialAttackChanged;
 
     public void IncrementHealthLevel()

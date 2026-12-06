@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 
 public class Shooter : MonoBehaviour, IAimSource
 {
-    [SerializeField] public Weapon _weapon;
+    [SerializeField] public Weapon _defaultWeapon;
     [SerializeField] private float _spreadDegrees = 0f;
+    public float FireRateMultiplier = 1f;
 
     [Header("Ship Configs")]
     [SerializeField] private Transform[] _muzzles; 
@@ -19,10 +20,12 @@ public class Shooter : MonoBehaviour, IAimSource
 
     // Runtime
     public bool IsFiring { get; private set; }
-    [SerializeField] private int _projectileLayer;
+    private WeaponInstance _currWeapon;
     private float _nextFireTime;
-    public float FireRateMultiplier = 1f;
 
+    // Set once
+    private int _projectileLayer;
+    private bool _usesEnergy = true;
 
     // IAimSource Accessors
     public Transform Ship => _ship;
@@ -41,11 +44,15 @@ public class Shooter : MonoBehaviour, IAimSource
         if (_trajectoryPreview == null)
             _trajectoryPreview = GetComponent<TrajectoryPreview>();
 
+        if (_energy == null)
+            _usesEnergy = TryGetComponent(out _energy);
+
         if (_trajectoryPreview != null)
             _trajectoryPreview.Register(this, _trajectoryStyle);
 
+        if (_currWeapon == null)
+            EquipWeapon(new WeaponInstance(_defaultWeapon));
         _projectileLayer = GetProjectileLayer();
-        _energy = GetComponent<Energy>();
     }
 
     private void OnDestroy()
@@ -76,17 +83,15 @@ public class Shooter : MonoBehaviour, IAimSource
     // Random tilt for one bullet: a random point in a circle, used as yaw (x) and pitch (y)
     private Quaternion GetAimOffset()
     {
-        Vector2 r = Random.insideUnitCircle * (_spreadDegrees + _weapon.SpreadDegrees);
+        Vector2 r = Random.insideUnitCircle * (_spreadDegrees + _currWeapon.SpreadDegrees);
         return Quaternion.Euler(r.y, r.x, 0f);
     }
 
     public void TryFire()
     {
-        if (_weapon == null || _weapon.ProjectilePrefab == null) return;
-        if (_energy == null && _weapon.UseEngery) return;
-        if (Time.time < _nextFireTime || (_weapon.UseEngery && !_energy.TrySpend(_weapon.EnergyCost))) return;
+        if (Time.time < _nextFireTime || (_usesEnergy && !_energy.TrySpend(_currWeapon.EnergyCost))) return;
             
-        _nextFireTime = Time.time + 1f / (_weapon.FireRate* FireRateMultiplier);
+        _nextFireTime = Time.time + 1f / (_currWeapon.FireRate * FireRateMultiplier);
 
         foreach (var muzzle in _muzzles)
         {
@@ -94,9 +99,14 @@ public class Shooter : MonoBehaviour, IAimSource
 
             Quaternion rotation = GetAimRotation(muzzle) * GetAimOffset();
 
-            Projectile p = Instantiate(_weapon.ProjectilePrefab, muzzle.position, rotation);
-            p.Initialize(_projectileLayer, _weapon);
+            Projectile p = Instantiate(_currWeapon.ProjectilePrefab, muzzle.position, rotation);
+            p.Initialize(_projectileLayer, _currWeapon.Base);
         }
+    }
+
+    public void EquipWeapon(WeaponInstance weapon)
+    {
+        _currWeapon = weapon;
     }
 
     private int GetProjectileLayer()

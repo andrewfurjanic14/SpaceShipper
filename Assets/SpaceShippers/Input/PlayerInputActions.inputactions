@@ -195,6 +195,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "UIEquip",
+                    "type": "Button",
+                    "id": "82ff9593-d9b3-4379-8665-4cdc327a0880",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -943,6 +953,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "UIAccept",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dd895338-bf17-474f-b4ae-9e467bfcc26c",
+                    "path": "<Keyboard>/backslash",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UIEquip",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

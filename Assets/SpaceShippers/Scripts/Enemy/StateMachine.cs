@@ -103,7 +103,7 @@ namespace SpaceShippers.Scripts.Enemy
         {
             if (weapon == null) return; 
             
-            shooter._weapon = weapon;
+            shooter._defaultWeapon = weapon;
 
             if (Vector3.Angle(transform.forward, targetPosition - transform.position) < _acceptedFireAngle &&
                 responseLevel >= _acceptedAgressionLevel) shooter.TryFire();
