@@ -13,9 +13,9 @@ namespace SpaceShippers.Scripts.Player
         public float Attack => 1f + AttackLevel * 0.1f;
         public event Action<float> OnAttackChanged;
 
-        public int SpecialAttackLevel { get; private set; } = 1;
-        public float SpecialAttack => 1f + AttackLevel * 0.1f;
-        public event Action<float> OnSpecialAttackChanged;
+    public int SpecialAttackLevel { get; private set; } = 1;
+    public float SpecialAttack => 1f + SpecialAttackLevel * 0.1f;
+    public event Action<float> OnSpecialAttackChanged;
     
         public int CargoShipHealthLevel { get; private set; } = 1;
         public float CargoShipHealth => 5000f + CargoShipHealthLevel * 500f;

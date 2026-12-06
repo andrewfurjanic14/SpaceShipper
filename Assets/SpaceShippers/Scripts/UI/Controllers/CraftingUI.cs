@@ -16,6 +16,7 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] private Transform _requirementsContainer;
     [SerializeField] private RequirementSlotUI _requirementSlotPrefab;
     [SerializeField] private Button _acceptButton;
+    [SerializeField] private Button _equipButton;
 
     private int _selectedTab;
     private CraftableSlotUI _selectedCraftableSlot;
@@ -28,17 +29,19 @@ public class CraftingUI : MonoBehaviour
     public bool IsOpen { get; private set; }
 
     public event Action<Craftable, int> Crafted;
+    public event Action <Weapon> WeaponEquiped; 
 
     public void Initialize(Inventory inventory)
     {
         _srcInventory = inventory;
-        ShowDetails(CraftableSlots[0]);
+        DisplayDetails(0);
     } 
 
     private void Awake()
     {
         _dstInventory = GetComponent<CraftingInventory>();
         _acceptButton.onClick.AddListener(OnAcceptPressed);
+        _equipButton.onClick.AddListener(OnEquipPressed);
 
         for (int i = 0; i < _categories.Length; i++)
         {
@@ -50,15 +53,22 @@ public class CraftingUI : MonoBehaviour
                     SetTab(index);
             });
 
+            if (i != 0) // Starts with first Tab open
+                _categories[i].Page.SetActive(false);
+
             // Set up craftables
             foreach (var craftable in _categories[i].Craftables)
             {
+                var craftable = _categories[i].Craftables[j];
+
                 _dstInventory.Add(craftable);
 
                 var slot = Instantiate(_craftableSlotPrefab, _categories[i].Page.transform);
+                int slotIndex = CraftableSlots.Count;
                 CraftableSlots.Add(slot);
+                
                 slot.Set(craftable);
-                slot.Selected += ShowDetails;
+                slot.Selected += () => DisplayDetails(slotIndex);
             }
         }
     }
@@ -86,24 +96,60 @@ public class CraftingUI : MonoBehaviour
         }
     }
 
-    public void NextTab() => SelectTabToggle((_selectedTab + 1) % _categories.Length);
-    public void PreviousTab() => SelectTabToggle((_selectedTab - 1 + _categories.Length) % _categories.Length);
+    public void PressAccept()
+    {
+        EventSystem.current.SetSelectedGameObject(_acceptButton.gameObject); // Visual click effect
+        _acceptButton.onClick.Invoke(); 
+    } 
+    public void PressEquip()
+    {
+        EventSystem.current.SetSelectedGameObject(_equipButton.gameObject); // Visual click effect
+        _equipButton.onClick.Invoke(); 
+    } 
+    public void NextSlot()
+    {
+        int start = GetTabStartIndex(_selectedTabIndex);
+        int count = _categories[_selectedTabIndex].Craftables.Length;
+
+        if (count == 0) return;
+
+        int localIndex = _selectedCraftableSlotIndex - start;
+        DisplayDetails(start + (localIndex + 1) % count);
+    }
+    public void PreviousSlot()
+    {
+        int start = GetTabStartIndex(_selectedTabIndex);
+        int count = _categories[_selectedTabIndex].Craftables.Length;
+
+        if (count == 0) return;
+
+        int localIndex = _selectedCraftableSlotIndex - start;
+        DisplayDetails(start + (localIndex - 1 + count) % count);
+    }
+    public void NextTab() => SelectTabToggle((_selectedTabIndex + 1) % _categories.Length);
+    public void PreviousTab() => SelectTabToggle((_selectedTabIndex - 1 + _categories.Length) % _categories.Length);
 
     // Turns the toggle on triggering onValueChanged, which calls SetTab
     private void SelectTabToggle(int index) => _categories[index].Tab.isOn = true;
 
     private void SetTab(int tab)
     {
-        if (tab == _selectedTab) return;
+        // Swap visibility
+        if (tab == _selectedTabIndex) return;
 
         _categories[_selectedTab].Page.SetActive(false);
         _categories[tab].Page.SetActive(true);
-        _selectedTab = tab;
+        _selectedTabIndex = tab;
+
+        // Select the first slot of the new tab
+        int firstSlotIndex = GetTabStartIndex(tab);
+        if (_categories[tab].Craftables.Length > 0)
+            DisplayDetails(firstSlotIndex);
     }
 
-    private void ShowDetails(CraftableSlotUI craftableSlot)
+    private void DisplayDetails(int slotIndex)
     {
-        if (craftableSlot == _selectedCraftableSlot) return;
+        CraftableSlotUI newCraftableSlot = CraftableSlots[slotIndex];
 
         // Visual toggle indicator (color shift)
         if (_selectedCraftableSlot != null)
@@ -111,8 +157,29 @@ public class CraftingUI : MonoBehaviour
         craftableSlot.TogglePressedColor(true);
 
         // Swap details text
-        _title.text = craftableSlot.Craftable.Item.Name;
-        _description.text = craftableSlot.Craftable.Description;
+        // Special case: Weapon details change per level
+        if (newCraftableSlot.Craftable is WeaponCraftable w)
+        {
+            int level = _dstInventory.Levels[w];
+
+            if (level >= 1 && level < w.MaxLevel)
+            {
+                var upgrade = w.WeaponUpgrades[level - 1];
+
+                _title.text = upgrade.Name;
+                _description.text = upgrade.Description;
+            }
+            else
+            {
+                _title.text = w.Item.Name;
+                _description.text = w.Description;
+            }
+        }
+        else
+        {
+            _title.text = newCraftableSlot.Craftable.Item.Name;
+            _description.text = newCraftableSlot.Craftable.Description;
+        }
 
         // Replace requirements
         RequirementSlots.Clear();
@@ -127,21 +194,46 @@ public class CraftingUI : MonoBehaviour
             RequirementSlots.Add(req);
         }
 
-        _selectedCraftableSlot = craftableSlot;
+        _selectedCraftableSlotIndex = slotIndex;
         Refresh();
     }
 
     private void OnAcceptPressed()
     {
-        if (_selectedCraftableSlot == null || !_selectedCraftableSlot.IsAffordable) return;
+        var craftableSlot = CraftableSlots[_selectedCraftableSlotIndex];
 
-        var craftable = _selectedCraftableSlot.Craftable;
-        if (_dstInventory.TryCraft(_selectedCraftableSlot.Craftable, _srcInventory))
+        if (!craftableSlot.IsAffordable) return; // Blocks unaffordable
+
+        var craftable = craftableSlot.Craftable;
+        if (_dstInventory.TryCraft(craftable, _srcInventory)) // Blocks at max level cap
         {
             int level = _dstInventory.Levels[craftable];
             _selectedCraftableSlot.SetLevel(level);
             Crafted?.Invoke(_selectedCraftableSlot.Craftable, level);
         }
+
+        DisplayDetails(_selectedCraftableSlotIndex); // Some 
+    }
+
+    private void OnEquipPressed()
+    {
+        var craftable = CraftableSlots[_selectedCraftableSlotIndex].Craftable;
+
+        // Blocks uncrafted blueprints & non-equippables
+        if (_dstInventory.Levels[craftable] == 0 
+            || craftable is not WeaponCraftable wc) return; 
+        
+        WeaponEquiped?.Invoke(wc.Weapon);
+    }
+
+    private int GetTabStartIndex(int tab)
+    {
+        int start = 0;
+
+        for (int i = 0; i < tab; i++)
+            start += _categories[i].Craftables.Length;
+
+        return start;
     }
 }
 

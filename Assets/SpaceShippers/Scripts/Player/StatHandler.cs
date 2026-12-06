@@ -3,13 +3,12 @@ using UnityEngine;
 
 public class StatHandler : MonoBehaviour
 {
+    [SerializeField] private CraftingUI _craftingUI;
     private PlayerStats _stats;
-    private CraftingUI _craftingUI;
 
-    public void Initialize(PlayerStats stats, CraftingUI craftingUI)
+    public void Initialize(PlayerStats stats)
     {
         _stats = stats;
-        _craftingUI = craftingUI;
     }
 
     private void OnEnable() => _craftingUI.Crafted += OnCrafted;
