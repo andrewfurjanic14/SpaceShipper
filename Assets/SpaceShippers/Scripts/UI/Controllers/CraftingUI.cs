@@ -78,7 +78,7 @@ public class CraftingUI : MonoBehaviour
     {
         foreach (var craftSlot in CraftableSlots)
         {
-            craftSlot.SetAffordable(_srcInventory.CanAfford(craftSlot.Craftable.Recipe));
+            craftSlot.SetAffordable(_srcInventory.CanAfford(craftSlot.Craftable));
         }
         foreach (var reqSlot in RequirementSlots)
         {
@@ -103,7 +103,7 @@ public class CraftingUI : MonoBehaviour
 
     private void ShowDetails(CraftableSlotUI craftableSlot)
     {
-        if (craftableSlot == _selectedCraftableSlot) return;
+        // if (craftableSlot == _selectedCraftableSlot) return;
 
         // Visual toggle indicator (color shift)
         if (_selectedCraftableSlot != null)
@@ -122,8 +122,11 @@ public class CraftingUI : MonoBehaviour
         }
         foreach (Cost cost in craftableSlot.Craftable.Recipe)
         {
+            var value = cost.Amount +
+                (int)(cost.additionalCostPerLevel * (_dstInventory.GetLevel(craftableSlot.Craftable)));
+            if (value <= 0) continue;
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
-            req.Set(cost.Item, cost.Amount);
+            req.Set(cost.Item, value);
             RequirementSlots.Add(req);
         }
 
@@ -142,6 +145,8 @@ public class CraftingUI : MonoBehaviour
             _selectedCraftableSlot.SetLevel(level);
             Crafted?.Invoke(_selectedCraftableSlot.Craftable, level);
         }
+        
+        ShowDetails(_selectedCraftableSlot);
     }
 }
 

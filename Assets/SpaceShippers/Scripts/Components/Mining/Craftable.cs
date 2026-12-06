@@ -26,4 +26,5 @@ public struct Cost
 {
     public Item Item;
     public int Amount;
+    public uint additionalCostPerLevel;
 }

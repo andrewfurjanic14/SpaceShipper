@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Rs_ShipLvl2
   m_EditorClassIdentifier: Assembly-CSharp::ItemTable
   _entries:
-  - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
+  - Item: {fileID: 11400000, guid: c15f33974a2e99a44818190f6519effb, type: 2}
     Weight: 15
-    Amount: 15
-  - Item: {fileID: 11400000, guid: df7ae081462f11e49b7526661b72316a, type: 2}
+    Amount: 2
+  - Item: {fileID: 11400000, guid: 00f02df009f90574db07376937020935, type: 2}
     Weight: 10
-    Amount: 15
+    Amount: 3
+  - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
+    Weight: 12
+    Amount: 10

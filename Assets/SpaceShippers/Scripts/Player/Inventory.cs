@@ -10,11 +10,18 @@ public class Inventory : MonoBehaviour
     public event Action Changed;
     
     private GameManager _gameManager;
+    private CraftingInventory _craftingInventory;
     
     private void Awake()
     {
         _items.Clear();
         _gameManager = FindAnyObjectByType<GameManager>();
+        _gameManager.Inventory = this;
+    }
+
+    private void Start()
+    {
+        _craftingInventory = _gameManager.CraftingInventory;
     }
 
     public void Add(Item item, int amount)
@@ -34,7 +41,7 @@ public class Inventory : MonoBehaviour
         if (item == null || !_items.TryGetValue(item, out int current) || amount > current) 
             return false;
 
-        _items[item] = current - amount;
+        _items[item] = current - Mathf.Max(0, amount);
         Changed?.Invoke();
         
         Debug.Log($"-{amount} {item}");
@@ -42,11 +49,11 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
-    public bool CanAfford(Cost[] recipe)
+    public bool CanAfford(Craftable craftable)
     {
-        foreach (Cost cost in recipe)
+        foreach (Cost cost in craftable.Recipe)
         {
-            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount)
+            if (!_items.TryGetValue(cost.Item, out int amount) || amount < cost.Amount + (int)(cost.additionalCostPerLevel * _craftingInventory.GetLevel(craftable)))
                 return false;
         }
         return true;

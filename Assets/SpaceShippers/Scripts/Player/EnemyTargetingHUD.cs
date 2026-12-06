@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +30,13 @@ namespace SpaceShippers.Scripts.Player
         // Pool or active list of spawned UI boxes
         private List<TargetBox> activeBoxes = new List<TargetBox>();
         private Queue<TargetBox> boxPool = new Queue<TargetBox>();
+        
+        private GameManager _gameManager;
+
+        private void Awake()
+        {
+            _gameManager = FindAnyObjectByType<GameManager>();
+        }
 
         void Start()
         {
@@ -38,18 +46,28 @@ namespace SpaceShippers.Scripts.Player
 
         void Update()
         {
+            if (_gameManager != null && _gameManager.GamePaused)
+            {
+                ClearScreen();
+                return;
+            }
             UpdateTargetingBoxes();
         }
-
-        void UpdateTargetingBoxes()
+        
+        private void ClearScreen()
         {
-            // 1. Return all active boxes to the pool
             foreach (var box in activeBoxes)
             {
                 box.rectTransform.gameObject.SetActive(false);
                 boxPool.Enqueue(box);
             }
             activeBoxes.Clear();
+        }
+
+        void UpdateTargetingBoxes()
+        {
+            // 1. Return all active boxes to the pool
+            ClearScreen();
 
             // 2. Find all enemies in range
             Collider[] colliders = Physics.OverlapSphere(mainCamera.transform.position, maxCheckDistance, enemyLayer);

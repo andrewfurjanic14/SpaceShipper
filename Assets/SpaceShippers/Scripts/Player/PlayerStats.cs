@@ -18,7 +18,7 @@ namespace SpaceShippers.Scripts.Player
         public event Action<float> OnSpecialAttackChanged;
     
         public int CargoShipHealthLevel { get; private set; } = 1;
-        public float CargoShipHealth => 5000f + CargoShipHealthLevel * 500f;
+        public float CargoShipHealth => 500f + CargoShipHealthLevel * 25f;
         public event Action<float> OnCargoMaxShipHealthChanged;
 
         public void IncrementHealthLevel()

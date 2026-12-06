@@ -16,7 +16,17 @@ MonoBehaviour:
   Recipe:
   - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
     Amount: 12
+    additionalCostPerLevel: 6
+  - Item: {fileID: 11400000, guid: 2261334a63162be48ab251ced2e955f9, type: 2}
+    Amount: -12
+    additionalCostPerLevel: 6
+  - Item: {fileID: 11400000, guid: 4528b92ef191e704ba20f7facef6dda7, type: 2}
+    Amount: 10
+    additionalCostPerLevel: 5
+  - Item: {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
+    Amount: 10
+    additionalCostPerLevel: 12
   StartLevel: 1
-  MaxLevel: 10
-  Description: 
+  MaxLevel: 15
+  Description: Increases the max health of your ship
   Stat: 0

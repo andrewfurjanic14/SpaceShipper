@@ -82,12 +82,13 @@ public class PlayerMovement : MonoBehaviour
         _rb.angularDamping = _rollDampening;
 
         // Set defaults
-        _defaultColor = _shipRenderer.material.color;
+        // _defaultColor = _shipRenderer.material.color;
         
         _gameManager = FindAnyObjectByType<GameManager>();
         if (_gameManager != null)
         {
             _gameManager.ToggleCheatsEvent += ToggleCheats;
+            _gameManager.PlayerMovement = this;
         }
 
         // Engine Audio
@@ -184,15 +185,18 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_gameManager.GamePaused || _localPause) return;
         if (IsDashing) return;
-        if (!_energy.TrySpend(_dashCost))
-        {
-            _shipRenderer.material.color = _dashFailColor;
-            Invoke(nameof(SetDefaultColor), 0.1f);
-            return;
-        }
+        
+        // Not used with new model
+        
+        // if (!_energy.TrySpend(_dashCost))
+        // {
+        //     _shipRenderer.material.color = _dashFailColor;
+        //     Invoke(nameof(SetDefaultColor), 0.1f);
+        //     return;
+        // }
 
         _rb.AddForce(transform.forward * _dashForce, ForceMode.Impulse);
-        _shipRenderer.material.color = _dashColor;
+        // _shipRenderer.material.color = _dashColor;
         IsDashing = true;
         DashStateChanged?.Invoke(IsDashing);
 

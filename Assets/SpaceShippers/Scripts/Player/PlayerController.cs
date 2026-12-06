@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     private CraftingStationDetector _craftingStationDetector;
     [SerializeField] private GameObject _model;
     [SerializeField] private ParticleSystem _deathEffect;
+    private SaveBehaviour _saveBehaviour;
     #endregion
 
     #region States
@@ -76,6 +77,7 @@ public class PlayerController : MonoBehaviour
         _statHandler.Initialize(_playerStats, _UIController.CraftingUI);
         _gameManager.playerStats = _playerStats;
         _health.Died += OnDie;
+        _saveBehaviour = GetComponent<SaveBehaviour>();
     }
 
     private void OnDie()
@@ -158,11 +160,14 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Enable();
         _inputSystem.Player.ToggleUI.performed += OnToggleUI;
+        
+        _inputSystem.Player.Save.performed += Save;
+        _inputSystem.Player.Load.performed += Load;
 
         _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
         // _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
     }
-    
+
     private void OnToggleUI(InputAction.CallbackContext ctx)
     {
         _UIController.ToggleOpen(_craftingStationDetector.StationInRange);
@@ -190,6 +195,23 @@ public class PlayerController : MonoBehaviour
     {
         _gameManager.PauseUI.Toggle(); 
         _gameManager.TogglePause();
+        _gameManager.inPauseMenu = !_gameManager.inPauseMenu;
+    }
+
+    private void Save(InputAction.CallbackContext ctx)
+    {
+        if (_gameManager.inPauseMenu)
+        {
+            _saveBehaviour.Save();
+        }
+    }
+    
+    private void Load(InputAction.CallbackContext ctx)
+    {
+        if (_gameManager.inPauseMenu)
+        {
+            _saveBehaviour.Load();
+        }
     }
     
     private void OnDisable()
@@ -208,6 +230,9 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Pause.performed -= TogglePause;
 
         _inputSystem.Player.QuitGame.performed -= QuitGame;
+        
+        _inputSystem.Player.Save.performed -= Save;
+        _inputSystem.Player.Load.performed -= Load;
 
         if (_inventoryCanvas != null && _inventoryCanvas.TryGetComponent<InventoryUI>(out var inventoryUI))
         {

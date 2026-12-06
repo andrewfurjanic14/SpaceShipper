@@ -4,22 +4,25 @@ using UnityEngine;
 
 namespace SpaceShippers.Scripts
 {
+    
     [DisallowMultipleComponent]
     public class SaveTagger : MonoBehaviour
     {
-        [SerializeField] private List<object> statesToSave = new();
+        [SerializeField] private List<MonoBehaviour> statesToSave = new();
 
         [SerializeField] public ulong tagId;
 
         private void Awake()
         {
-            statesToSave.Add(transform);
-            // statesToSave.Add(rigidbody);
         }
 
         public string Serialize()
         {
             var stateData = new List<string>();
+            stateData.Add(JsonUtility.ToJson(gameObject.transform.position));
+            stateData.Add(JsonUtility.ToJson(gameObject.transform.rotation));
+            stateData.Add(JsonUtility.ToJson(gameObject.transform.localScale));
+            
             for (var i = 0; i < statesToSave.Count; i++)
             {
                 var state = statesToSave[i];
@@ -33,7 +36,13 @@ namespace SpaceShippers.Scripts
         public void Deserialize(string serializedData)
         {
             var stateData = serializedData.Split(';');
-            for (var i = 0; i < statesToSave.Count; i++)
+            if (stateData.Length < 3) return;
+
+            JsonUtility.FromJsonOverwrite(stateData[0], gameObject.transform.position);
+            JsonUtility.FromJsonOverwrite(stateData[1], gameObject.transform.rotation);
+            JsonUtility.FromJsonOverwrite(stateData[2], gameObject.transform.localScale);
+
+            for (var i = 3; i < statesToSave.Count + 3; i++)
             {
                 var state = statesToSave[i];
                 if (state == null || i >= stateData.Length) continue;

@@ -16,7 +16,14 @@ MonoBehaviour:
   Recipe:
   - Item: {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
     Amount: 14
+    additionalCostPerLevel: 5
+  - Item: {fileID: 11400000, guid: c15f33974a2e99a44818190f6519effb, type: 2}
+    Amount: 3
+    additionalCostPerLevel: 2
+  - Item: {fileID: 11400000, guid: 00f02df009f90574db07376937020935, type: 2}
+    Amount: 6
+    additionalCostPerLevel: 3
   StartLevel: 1
-  MaxLevel: 10
-  Description: 
+  MaxLevel: 500
+  Description: Upgrade the attack of your primary weapon
   Stat: 1

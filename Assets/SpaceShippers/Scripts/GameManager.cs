@@ -13,6 +13,7 @@ namespace SpaceShippers.Scripts
         public bool GamePaused = false;
         public GameObject player = null;
         public PlayerController PlayerController;
+        public PlayerMovement PlayerMovement;
         public PlayerInputActions PlayerInputActions;
         public GameObject CargoShip;
         public CargoShipMovement CargoShipMovement;
@@ -20,6 +21,9 @@ namespace SpaceShippers.Scripts
         [SerializeField] private float regenDuration = 1.5f;
         public PlayerStats playerStats;
         public PauseUI PauseUI;
+        public CraftingInventory CraftingInventory;
+        public Inventory Inventory;
+        public bool inPauseMenu = false;
 
         public bool CheatsEnabled { get; private set; } = false;
 
@@ -29,6 +33,7 @@ namespace SpaceShippers.Scripts
         public event Action<LogEntry> LogEvent;
         public event Action CargoShipDeathEvent;
         public event Action PlayerDiedEvent;
+        public event Action OnGameManagerLoadEvent;
 
         // number of the most recently started wave
         public int CurrentWave { get; private set; }
@@ -38,9 +43,25 @@ namespace SpaceShippers.Scripts
         public event Action<int> WaveClearedEvent;
         private Coroutine _regenRoutine;
 
-        public bool CargoShipAlive { get; private set; } = true; 
+        public bool CargoShipAlive { get; private set; } = true;
 
+        public string SerializeGameState()
+        {
+            return $"Wave: {CurrentWave}, Enemies Alive: {EnemiesAlive}, Total Enemies Spawned: {TotalEnemiesSpawned}";
+        }
 
+        public void DeserializeGameState(string state)
+        {
+            var parts = state.Split(',');
+            if (parts.Length >= 3)
+            {
+                CurrentWave = int.Parse(parts[0].Split(':')[1].Trim());
+                EnemiesAlive = int.Parse(parts[1].Split(':')[1].Trim());
+                TotalEnemiesSpawned = int.Parse(parts[2].Split(':')[1].Trim());
+            }
+            
+            OnGameManagerLoadEvent?.Invoke();
+        }
 
         public void ToggleCheats()
         {
@@ -101,6 +122,14 @@ namespace SpaceShippers.Scripts
         {
             EnemiesAlive++;
             TotalEnemiesSpawned++;
+            WaveStatusChanged?.Invoke();
+        }
+        
+        public void ResetEnemyCount()
+        {
+            TotalEnemiesSpawned -= EnemiesAlive;
+            TotalEnemiesSpawned = Mathf.Max(0, TotalEnemiesSpawned);
+            EnemiesAlive = 0;
             WaveStatusChanged?.Invoke();
         }
 
