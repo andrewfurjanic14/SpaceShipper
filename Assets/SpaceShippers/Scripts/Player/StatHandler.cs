@@ -30,7 +30,7 @@ public class StatHandler : MonoBehaviour
                 _stats.IncrementSpecialAttackLevel(); 
                 break;
             case StatCraftable.Kind.CargoShipHealth:
-                _stats.IncrementHealthLevel();
+                _stats.IncrementCargoShipHealthLevel();
                 break; 
             default: 
                 break;

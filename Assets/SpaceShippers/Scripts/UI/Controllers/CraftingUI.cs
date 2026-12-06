@@ -88,7 +88,7 @@ public class CraftingUI : MonoBehaviour
     {
         foreach (var craftSlot in CraftableSlots)
         {
-            craftSlot.SetAffordable(_srcInventory.CanAfford(craftSlot.Craftable.Recipe));
+            craftSlot.SetAffordable(_srcInventory.CanAfford(craftSlot.Craftable));
         }
         foreach (var reqSlot in RequirementSlots)
         {
@@ -189,8 +189,11 @@ public class CraftingUI : MonoBehaviour
         }
         foreach (Cost cost in craftableSlot.Craftable.Recipe)
         {
+            var value = cost.Amount +
+                (int)(cost.additionalCostPerLevel * (_dstInventory.GetLevel(craftableSlot.Craftable)));
+            if (value <= 0) continue;
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
-            req.Set(cost.Item, cost.Amount);
+            req.Set(cost.Item, value);
             RequirementSlots.Add(req);
         }
 

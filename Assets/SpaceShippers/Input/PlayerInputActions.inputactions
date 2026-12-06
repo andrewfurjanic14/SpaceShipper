@@ -157,9 +157,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "UIEquip",
+                    "name": "Save",
                     "type": "Button",
-                    "id": "82ff9593-d9b3-4379-8665-4cdc327a0880",
+                    "id": "2fb1fa54-9e5b-4428-b35d-9942445f1fee",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Load",
+                    "type": "Button",
+                    "id": "caf6347b-9d5c-418c-b1a7-71ae4e1d687f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -885,12 +895,45 @@
                 },
                 {
                     "name": "",
-                    "id": "dd895338-bf17-474f-b4ae-9e467bfcc26c",
-                    "path": "<Keyboard>/backslash",
+                    "id": "1e69ecc6-b8c2-493a-8dc5-213fe17538a6",
+                    "path": "<Keyboard>/f2",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "UIEquip",
+                    "groups": "",
+                    "action": "Save",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "eb0b8327-c335-44ea-8313-2b3cf16bc10f",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Save",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c1615b8c-f5ed-40bd-8c55-cf7d45109552",
+                    "path": "<Keyboard>/f3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Load",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ed96f507-8bde-4ce2-9b41-97a73da28085",
+                    "path": "<Gamepad>/dpad/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Load",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

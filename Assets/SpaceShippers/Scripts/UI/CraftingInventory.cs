@@ -1,11 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShippers.Scripts;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public class CraftingInventory : MonoBehaviour
 {
     public Dictionary<Craftable, int> Levels { get; } = new();
+
+    private GameManager _gameManager;
+
+    private void Awake()
+    {
+        _gameManager = FindAnyObjectByType<GameManager>();
+        _gameManager.CraftingInventory = this; 
+    }
 
     public int GetLevel(Craftable craftable) {
         return Levels.TryGetValue(craftable, out var lvl) ? lvl : craftable.StartLevel;
@@ -24,11 +33,12 @@ public class CraftingInventory : MonoBehaviour
     /// </summary>
     public bool TryCraft(Craftable craftable, Inventory src)
     {
-        if (GetLevel(craftable) == craftable.MaxLevel) return false;
+        var lvl = GetLevel(craftable);
+        if (lvl == craftable.MaxLevel) return false;
 
         foreach (Cost cost in craftable.Recipe)
         {
-            src.TryRemove(cost.Item, cost.Amount);
+            src.TryRemove(cost.Item, cost.Amount + (int)(lvl * cost.additionalCostPerLevel));
         }
 
         Levels[craftable] = GetLevel(craftable) + 1;

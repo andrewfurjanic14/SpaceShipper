@@ -19,6 +19,6 @@ MonoBehaviour:
   - Item: {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
     Weight: 2
     Amount: 5
-  - Item: {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
+  - Item: {fileID: 11400000, guid: 4528b92ef191e704ba20f7facef6dda7, type: 2}
     Weight: 1
     Amount: 6

@@ -27,6 +27,9 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private int maxEnemiesPerWave = 60;
 
     [SerializeField] private float timeBetweenWaves = 10f;
+    [SerializeField] private int wave = 0; // number of the most recently started wave
+    
+    private List<GameObject> _activeEnemies = new List<GameObject>();
 
     private int AliveCount { get; set; }
     private int _activeChains; // wave chains (WaveTimer) currently running
@@ -58,6 +61,23 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
+    private void OnManagerLoad()
+    {
+        foreach (var enemy in _activeEnemies)
+        {
+            if (enemy == null) continue;
+            Destroy(enemy);
+            AliveCount--;
+        }
+        
+        _activeEnemies.Clear();
+        AliveCount = 0; 
+        _gameManager.ResetEnemyCount();
+        
+        SpawnWave(EnemiesForWave(_gameManager.CurrentWave), LevelDifficulty, _gameManager.player.transform.position,
+            ActivationRange, PhantomLevelEnemies.enemyPrefabs);
+    }
+
     /// Enemies in a wave: starts at firstWaveEnemies and grows a little faster each wave.</summary>
     private int EnemiesForWave(int wave)
     {
@@ -78,14 +98,12 @@ public class WaveSpawner : MonoBehaviour
         // The player is registered with the GameManager at runtime
         while (_gameManager != null && _gameManager.player == null)
             yield return null;
-
-        var wave = 0;
+        
         while (_gameManager != null && _gameManager.GameActive && _gameManager.player != null)
         {
             yield return new WaitForSeconds(timeBetweenWaves);
 
-            wave++;
-            SpawnWave(EnemiesForWave(wave), LevelDifficulty, _gameManager.player.transform.position,
+            SpawnWave(EnemiesForWave(_gameManager.CurrentWave + 1), LevelDifficulty, _gameManager.player.transform.position,
                 ActivationRange, PhantomLevelEnemies.enemyPrefabs);
 
             // The next wave only begins once this one is cleared
@@ -123,7 +141,7 @@ public class WaveSpawner : MonoBehaviour
             var pos = spawnCenter + Random.onUnitSphere * spawnDistance;
             var rot = Quaternion.LookRotation(spawnCenter - pos);
             if (enemyPrefab[i % len] == null) continue;
-            var enemy = Instantiate(enemyPrefab[i % len], pos, rot);
+            var enemy = Instantiate(enemyPrefab[i % len], pos, rot, transform);
 
             var health = enemy.GetComponent<Health>();
             health.ScaleMaxHealth(difficulty);
@@ -139,6 +157,7 @@ public class WaveSpawner : MonoBehaviour
             onDied = () =>
             {
                 AliveCount--;
+                _activeEnemies.Remove(enemy);
                 health.Died -= onDied;
 
                 if (_gameManager == null) return;
