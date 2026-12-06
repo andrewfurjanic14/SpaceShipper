@@ -276,28 +276,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""UIAccept"",
-                    ""type"": ""Button"",
-                    ""id"": ""62dcc36b-1b4a-40d0-994c-e21cc5904d3e"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""UIEquip"",
-                    ""type"": ""Button"",
-                    ""id"": ""82ff9593-d9b3-4379-8665-4cdc327a0880"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                }
-            ],
-            ""bindings"": [
-                {
                     ""name"": ""WASD"",
                     ""id"": ""00ca640b-d935-4593-8157-c05846ea39b3"",
                     ""path"": ""Dpad"",
@@ -1379,12 +1357,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_Navigate = m_Player.FindAction("Navigate", throwIfNotFound: true);
         m_Player_SendCargoShip = m_Player.FindAction("SendCargoShip", throwIfNotFound: true);
         m_Player_HyperspeedAccept = m_Player.FindAction("HyperspeedAccept", throwIfNotFound: true);
-        m_Player_UINavUp = m_Player.FindAction("UINavUp", throwIfNotFound: true);
-        m_Player_UINavDown = m_Player.FindAction("UINavDown", throwIfNotFound: true);
-        m_Player_UINavLeft = m_Player.FindAction("UINavLeft", throwIfNotFound: true);
-        m_Player_UINavRight = m_Player.FindAction("UINavRight", throwIfNotFound: true);
-        m_Player_UIAccept = m_Player.FindAction("UIAccept", throwIfNotFound: true);
-        m_Player_UIEquip = m_Player.FindAction("UIEquip", throwIfNotFound: true);
         m_Player_QuitGame = m_Player.FindAction("QuitGame", throwIfNotFound: true);
         m_Player_Save = m_Player.FindAction("Save", throwIfNotFound: true);
         m_Player_Load = m_Player.FindAction("Load", throwIfNotFound: true);
@@ -1494,12 +1466,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Navigate;
     private readonly InputAction m_Player_SendCargoShip;
     private readonly InputAction m_Player_HyperspeedAccept;
-    private readonly InputAction m_Player_UINavUp;
-    private readonly InputAction m_Player_UINavDown;
-    private readonly InputAction m_Player_UINavLeft;
-    private readonly InputAction m_Player_UINavRight;
-    private readonly InputAction m_Player_UIAccept;
-    private readonly InputAction m_Player_UIEquip;
     private readonly InputAction m_Player_QuitGame;
     private readonly InputAction m_Player_Save;
     private readonly InputAction m_Player_Load;
@@ -1650,24 +1616,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @HyperspeedAccept.started += instance.OnHyperspeedAccept;
             @HyperspeedAccept.performed += instance.OnHyperspeedAccept;
             @HyperspeedAccept.canceled += instance.OnHyperspeedAccept;
-            @UINavUp.started += instance.OnUINavUp;
-            @UINavUp.performed += instance.OnUINavUp;
-            @UINavUp.canceled += instance.OnUINavUp;
-            @UINavDown.started += instance.OnUINavDown;
-            @UINavDown.performed += instance.OnUINavDown;
-            @UINavDown.canceled += instance.OnUINavDown;
-            @UINavLeft.started += instance.OnUINavLeft;
-            @UINavLeft.performed += instance.OnUINavLeft;
-            @UINavLeft.canceled += instance.OnUINavLeft;
-            @UINavRight.started += instance.OnUINavRight;
-            @UINavRight.performed += instance.OnUINavRight;
-            @UINavRight.canceled += instance.OnUINavRight;
-            @UIAccept.started += instance.OnUIAccept;
-            @UIAccept.performed += instance.OnUIAccept;
-            @UIAccept.canceled += instance.OnUIAccept;
-            @UIEquip.started += instance.OnUIEquip;
-            @UIEquip.performed += instance.OnUIEquip;
-            @UIEquip.canceled += instance.OnUIEquip;
             @QuitGame.started += instance.OnQuitGame;
             @QuitGame.performed += instance.OnQuitGame;
             @QuitGame.canceled += instance.OnQuitGame;
@@ -1730,24 +1678,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @HyperspeedAccept.started -= instance.OnHyperspeedAccept;
             @HyperspeedAccept.performed -= instance.OnHyperspeedAccept;
             @HyperspeedAccept.canceled -= instance.OnHyperspeedAccept;
-            @UINavUp.started -= instance.OnUINavUp;
-            @UINavUp.performed -= instance.OnUINavUp;
-            @UINavUp.canceled -= instance.OnUINavUp;
-            @UINavDown.started -= instance.OnUINavDown;
-            @UINavDown.performed -= instance.OnUINavDown;
-            @UINavDown.canceled -= instance.OnUINavDown;
-            @UINavLeft.started -= instance.OnUINavLeft;
-            @UINavLeft.performed -= instance.OnUINavLeft;
-            @UINavLeft.canceled -= instance.OnUINavLeft;
-            @UINavRight.started -= instance.OnUINavRight;
-            @UINavRight.performed -= instance.OnUINavRight;
-            @UINavRight.canceled -= instance.OnUINavRight;
-            @UIAccept.started -= instance.OnUIAccept;
-            @UIAccept.performed -= instance.OnUIAccept;
-            @UIAccept.canceled -= instance.OnUIAccept;
-            @UIEquip.started -= instance.OnUIEquip;
-            @UIEquip.performed -= instance.OnUIEquip;
-            @UIEquip.canceled -= instance.OnUIEquip;
             @QuitGame.started -= instance.OnQuitGame;
             @QuitGame.performed -= instance.OnQuitGame;
             @QuitGame.canceled -= instance.OnQuitGame;
@@ -2150,14 +2080,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnUIAccept(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "UIEquip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnUIEquip(InputAction.CallbackContext context);
         void OnQuitGame(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Save" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.

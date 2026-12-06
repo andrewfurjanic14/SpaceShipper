@@ -143,6 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundPlayer
   soundClip: {fileID: 8300000, guid: 8ce1f79b8c73c4c4aa9d25e8161bd417, type: 3}
+  playOnSpawn: 0
   minPitch: 0.9
   maxPitch: 1.1
 --- !u!1 &1303287083051736063
@@ -265,7 +266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63354adc4edc4994eb35d5bf19063a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  _defaultWeapon: {fileID: 11400000, guid: 7c645e13dd3c0462b9c5bc23481b273f, type: 2}
+  _defaultWeapon: {fileID: 11400000, guid: 423030d2e89895148a8aebf6a8de3246, type: 2}
   _spreadDegrees: 10
   FireRateMultiplier: 1
   _muzzles: []
@@ -274,6 +275,7 @@ MonoBehaviour:
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
   _energy: {fileID: 0}
+  soundPlayer: {fileID: 0}
 --- !u!114 &7452804937551648415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,6 +374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Enemy.Bomber
   _triggerDistance: 30
   _fuseTime: 2
+  _armedColor: {r: 1, g: 0.92, b: 0.1, a: 1}
   _blastRadius: 25
   _damage: 40
   _edgeDamage: 0.25
@@ -380,7 +383,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2176
   _giveScoreOnDetonation: 0
-  _armedVisual: {fileID: 5918053314830376712, guid: 75ea856a631c0404d880b0a8248c0ab7, type: 3}
   _explosionPrefab: {fileID: 3473219599696755748, guid: b939441f8b8c2804ea1dc431d92f8d28, type: 3}
   _explosionLifetime: 5
   _explosionSound: {fileID: 8300000, guid: 6f9bdc92ed2653244b5097a30fb9cbe2, type: 3}

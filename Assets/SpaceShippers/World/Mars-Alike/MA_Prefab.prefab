@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceShippers.Scripts.Components.LevelManager
   LevelDifficulty: 2
   MinMaxEnemyCount: {x: 50, y: 80}
-  ActivationRange: 1500
+  ActivationRange: 1750
   WaveTime: 150
   NumberOfWaves: 3
   LevelEnemyData: {fileID: 11400000, guid: ca48e4b7e4ab2204cabd4e4b1ad58aa3, type: 2}

@@ -16,6 +16,12 @@ public class StatHandler : MonoBehaviour
 
     private void OnCrafted(Craftable craftable, int level)
     {
+        if (craftable is WeaponCraftable w)
+        {
+            
+            return; 
+        }
+        
         if (craftable is not StatCraftable s) return;
 
         switch (s.Stat)

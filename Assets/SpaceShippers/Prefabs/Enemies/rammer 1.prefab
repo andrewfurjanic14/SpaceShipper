@@ -586,7 +586,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63354adc4edc4994eb35d5bf19063a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  _defaultWeapon: {fileID: 11400000, guid: 7c645e13dd3c0462b9c5bc23481b273f, type: 2}
+  _defaultWeapon: {fileID: 11400000, guid: 5fe780e76635299489a95f32b81f3498, type: 2}
   _spreadDegrees: 10
   FireRateMultiplier: 1
   _muzzles:
@@ -596,8 +596,6 @@ MonoBehaviour:
   _trajectoryPreview: {fileID: 0}
   _trajectoryStyle: {fileID: 0}
   _energy: {fileID: 0}
-  _projectileLayer: 0
-  FireRateMultiplier: 5
   soundPlayer: {fileID: 5730997790310945084}
 --- !u!114 &-4982575402044910006
 MonoBehaviour:
@@ -938,6 +936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundPlayer
   soundClip: {fileID: 8300000, guid: 8ce1f79b8c73c4c4aa9d25e8161bd417, type: 3}
+  playOnSpawn: 0
   minPitch: 0.9
   maxPitch: 1.1
 --- !u!1 &8620441966878574780

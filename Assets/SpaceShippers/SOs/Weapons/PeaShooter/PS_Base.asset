@@ -16,7 +16,7 @@ MonoBehaviour:
   FireRate: 5
   Damage: 10
   SpreadDegrees: 0
-  ProjectileSpeed: 150
+  ProjectileSpeed: 250
   ProjectileLifetime: 4
-  UseEnergy: 0
-  EnergyCost: 0.5
+  UseEnergy: 1
+  EnergyCost: 1

@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponCraftable
   Item: {fileID: 11400000, guid: 0f0e5c12e1a934af3b5a574b112fc676, type: 2}
   Recipe:
-  - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
+  - Item: {fileID: 11400000, guid: 00f02df009f90574db07376937020935, type: 2}
     Amount: 10
-  - Item: {fileID: 11400000, guid: ae7898740649443e1afb4ed019939aa0, type: 2}
-    Amount: 2
+    additionalCostPerLevel: 5
+  - Item: {fileID: 11400000, guid: c15f33974a2e99a44818190f6519effb, type: 2}
+    Amount: 5
+    additionalCostPerLevel: 3
   StartLevel: 0
   MaxLevel: 4
   Description: Slow firing and low damage, but at least it's consistent.

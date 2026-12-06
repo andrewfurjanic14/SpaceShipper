@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
@@ -27,9 +28,32 @@ public class SoundPlayer : MonoBehaviour
     public void PlaySound()
     {
         if (soundClip == null) return;
-
+        audioSource.volume = 1f;
         audioSource.pitch = Random.Range(minPitch, maxPitch);
+        
         audioSource.PlayOneShot(soundClip);
+        StartCoroutine(FadeVolume(0f, soundClip.length));
+    }
+    
+    public IEnumerator FadeVolume(float targetVolume, float duration)
+    {
+        float startVolume = audioSource.volume;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration - 1f)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            audioSource.volume = Mathf.Lerp(startVolume, targetVolume, elapsedTime / duration);
+            yield return null;
+        }
+
+        audioSource.volume = targetVolume;
     }
 
     public void StartLoop()

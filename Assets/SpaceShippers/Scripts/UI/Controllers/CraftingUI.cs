@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 [RequireComponent(typeof(CraftingInventory))]
 public class CraftingUI : MonoBehaviour
@@ -30,6 +31,9 @@ public class CraftingUI : MonoBehaviour
 
     public event Action<Craftable, int> Crafted;
     public event Action <Weapon> WeaponEquiped; 
+    
+    private int _selectedTabIndex = 0;
+    private int _selectedCraftableSlotIndex = 0;
 
     public void Initialize(Inventory inventory)
     {
@@ -41,7 +45,7 @@ public class CraftingUI : MonoBehaviour
     {
         _dstInventory = GetComponent<CraftingInventory>();
         _acceptButton.onClick.AddListener(OnAcceptPressed);
-        _equipButton.onClick.AddListener(OnEquipPressed);
+        // _equipButton.onClick.AddListener(OnEquipPressed);
 
         for (int i = 0; i < _categories.Length; i++)
         {
@@ -59,8 +63,6 @@ public class CraftingUI : MonoBehaviour
             // Set up craftables
             foreach (var craftable in _categories[i].Craftables)
             {
-                var craftable = _categories[i].Craftables[j];
-
                 _dstInventory.Add(craftable);
 
                 var slot = Instantiate(_craftableSlotPrefab, _categories[i].Page.transform);
@@ -68,7 +70,7 @@ public class CraftingUI : MonoBehaviour
                 CraftableSlots.Add(slot);
                 
                 slot.Set(craftable);
-                slot.Selected += () => DisplayDetails(slotIndex);
+                slot.Selected += (CraftableSlotUI s) => DisplayDetails(slotIndex);
             }
         }
     }
@@ -149,12 +151,15 @@ public class CraftingUI : MonoBehaviour
 
     private void DisplayDetails(int slotIndex)
     {
+        if (slotIndex < 0 || slotIndex >= CraftableSlots.Count) return;
+        _selectedCraftableSlot = CraftableSlots[slotIndex];
+        
         CraftableSlotUI newCraftableSlot = CraftableSlots[slotIndex];
 
         // Visual toggle indicator (color shift)
         if (_selectedCraftableSlot != null)
             _selectedCraftableSlot.TogglePressedColor(false);
-        craftableSlot.TogglePressedColor(true);
+        newCraftableSlot.TogglePressedColor(true);
 
         // Swap details text
         // Special case: Weapon details change per level
@@ -187,10 +192,10 @@ public class CraftingUI : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        foreach (Cost cost in craftableSlot.Craftable.Recipe)
+        foreach (Cost cost in newCraftableSlot.Craftable.Recipe)
         {
             var value = cost.Amount +
-                (int)(cost.additionalCostPerLevel * (_dstInventory.GetLevel(craftableSlot.Craftable)));
+                (int)(cost.additionalCostPerLevel * (_dstInventory.GetLevel(newCraftableSlot.Craftable)));
             if (value <= 0) continue;
             var req = Instantiate(_requirementSlotPrefab, _requirementsContainer);
             req.Set(cost.Item, value);

@@ -47,3 +47,10 @@ MonoBehaviour:
   _inventory: {fileID: 0}
   _item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
   _amount: 5
+  _filler:
+  - {fileID: 11400000, guid: 2261334a63162be48ab251ced2e955f9, type: 2}
+  - {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
+  - {fileID: 11400000, guid: c15f33974a2e99a44818190f6519effb, type: 2}
+  - {fileID: 11400000, guid: 4528b92ef191e704ba20f7facef6dda7, type: 2}
+  - {fileID: 11400000, guid: 00f02df009f90574db07376937020935, type: 2}
+  - {fileID: 11400000, guid: 064a851611f62494a98e3700080d8efc, type: 2}
