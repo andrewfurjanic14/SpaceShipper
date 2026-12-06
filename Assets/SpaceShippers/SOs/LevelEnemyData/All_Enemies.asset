@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfc942fbd376488a8f5fb58175a42a4c, type: 3}
-  m_Name: EA_Enemies
+  m_Name: All_Enemies
   m_EditorClassIdentifier: Assembly-CSharp:SpaceShippers.Scripts.Components:LevelEnemies
   _levelName: Earth Alike
   enemyPrefabs:
@@ -18,3 +18,7 @@ MonoBehaviour:
   - {fileID: 6379354001802013255, guid: 9c6bcc15e08060e4594c3bcf1acdaa8d, type: 3}
   - {fileID: 2043694507321688628, guid: 8adeccfee58e46e4899214581aea178b, type: 3}
   - {fileID: 1303287083051736063, guid: 8b1390fd3faeb0941b55248787e86d1f, type: 3}
+  - {fileID: 1303287083051736063, guid: c17a4ec8fbd29ea408ad88daef19f580, type: 3}
+  - {fileID: 1303287083051736063, guid: 47353c37c752bde4783e3922c2801f03, type: 3}
+  - {fileID: 6379354001802013255, guid: 8969c8fc4b62c7e4389d97eb24ce7982, type: 3}
+  - {fileID: 1303287083051736063, guid: dfb082af4f500fd4fa9fc5187e1beb18, type: 3}

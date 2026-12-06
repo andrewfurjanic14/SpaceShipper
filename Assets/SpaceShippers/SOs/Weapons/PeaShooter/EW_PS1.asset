@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: EW_PS1
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   ProjectilePrefab: {fileID: 2698668791010809369, guid: f7a497e6eea2da54ba75d5d80579ac52, type: 3}
-  FireRate: 15
+  FireRate: 5
   Damage: 12
   SpreadDegrees: 1
-  ProjectileSpeed: 250
+  ProjectileSpeed: 50
   ProjectileLifetime: 8
   UseEnergy: 0
   EnergyCost: 0.1
