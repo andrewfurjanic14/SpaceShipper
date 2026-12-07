@@ -163,7 +163,7 @@ public class PlayerController : MonoBehaviour
 
         // External
         _playerMovement.DashStateChanged += OnDashStateChanged;
-        _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
+        _playerStats.OnMaxHealthChanged += _health.UpgradeMaxHealth;
         _UIController.CraftingUI.WeaponEquiped += _weaponHandler.OnWeaponEquipped;
         _inputSystem.Player.ToggleCheats.performed += ToggleCheats;
         _inputSystem.Player.Pause.performed += TogglePause;
@@ -181,7 +181,6 @@ public class PlayerController : MonoBehaviour
         _inputSystem.Player.Save.performed += Save;
         _inputSystem.Player.Load.performed += Load;
 
-        _playerStats.OnMaxHealthChanged += _health.AdjustMaxHealth;
         // _health.AdjustMaxHealth(_playerStats.MaxHealth); // Sync
     }
     
@@ -260,8 +259,8 @@ public class PlayerController : MonoBehaviour
 
         _inputSystem.Player.Enable();
 
-        _playerStats.OnMaxHealthChanged -= _health.AdjustMaxHealth;
-        
+        _playerStats.OnMaxHealthChanged -= _health.UpgradeMaxHealth;
+
         _inputSystem.Player.Disable();
 
         if (_isShooting)

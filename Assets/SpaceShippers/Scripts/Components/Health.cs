@@ -53,6 +53,12 @@ public class Health : MonoBehaviour
         Changed?.Invoke(Current, _maxHealth);
     }
 
+    public void UpgradeMaxHealth(float flat, float multiplier)
+    {
+        float newMax = (_maxHealth + flat) * multiplier;
+        AdjustMaxHealth(newMax - _maxHealth); // also raises current HP by the same amount
+    }
+
     private void Die()
     {
         IsDead = true;

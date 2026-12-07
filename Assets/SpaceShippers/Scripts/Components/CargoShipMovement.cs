@@ -203,13 +203,13 @@ public class CargoShipMovement : MonoBehaviour
         _playerStats = _gameManager.playerStats;
         _playerStats.OnCargoMaxShipHealthChanged += OnMaxHealthChanged;
     }
-    
-    private void OnMaxHealthChanged(float newMaxHealth)
+
+    private void OnMaxHealthChanged(float multiplier)
     {
-        if (_health != null)
-        {
-            _health.AdjustMaxHealth(newMaxHealth);
-        }
+        if (_health == null) return;
+
+        // Adds (multiplier - 1) x the current max, so 2x doubles it
+        _health.AdjustMaxHealth(_health.Max * (multiplier - 1f));
     }
 
     private void OnHyperspeedAccepted(InputAction.CallbackContext context)

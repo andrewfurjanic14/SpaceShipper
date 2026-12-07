@@ -6,8 +6,9 @@ namespace SpaceShippers.Scripts.Player
     public class PlayerStats
     {
         public int HealthLevel { get; private set; } = 1;
-        public float MaxHealth => 100f + HealthLevel * 20f;
-        public event Action<float> OnMaxHealthChanged;
+        public const float HealthFlatPerUpgrade = 30f;
+        public const float HealthMultiplierPerUpgrade = 1.08f;
+        public event Action<float, float> OnMaxHealthChanged; // flat, multiplier
 
         public int AttackLevel { get; private set; } = 1;
         public float Attack => 1f + AttackLevel * 0.1f;
@@ -19,12 +20,13 @@ namespace SpaceShippers.Scripts.Player
     
         public int CargoShipHealthLevel { get; private set; } = 1;
         public float CargoShipHealth => 500f + CargoShipHealthLevel * 25f;
+        public float CargoShipHealthMultiplier = 1.25f;   // each upgrade multiplies max HP by this
         public event Action<float> OnCargoMaxShipHealthChanged;
 
         public void IncrementHealthLevel()
         {
             HealthLevel++;
-            OnMaxHealthChanged?.Invoke(MaxHealth);
+            OnMaxHealthChanged?.Invoke(HealthFlatPerUpgrade, HealthMultiplierPerUpgrade);
         }
 
         public void IncrementAttackLevel()
@@ -42,7 +44,7 @@ namespace SpaceShippers.Scripts.Player
         public void IncrementCargoShipHealthLevel()
         {
             CargoShipHealthLevel++;
-            OnCargoMaxShipHealthChanged?.Invoke(CargoShipHealth);
+            OnCargoMaxShipHealthChanged?.Invoke(CargoShipHealthMultiplier);
         }
     }
 }
