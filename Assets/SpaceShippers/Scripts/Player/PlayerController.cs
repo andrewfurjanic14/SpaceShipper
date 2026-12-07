@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using SpaceShippers.Scripts;
@@ -6,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using SpaceShippers.Scripts.UI.Controllers;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(UIController))]

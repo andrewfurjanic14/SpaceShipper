@@ -188,12 +188,12 @@ public class PlayerMovement : MonoBehaviour
         
         // Not used with new model
         
-        // if (!_energy.TrySpend(_dashCost))
-        // {
-        //     _shipRenderer.material.color = _dashFailColor;
-        //     Invoke(nameof(SetDefaultColor), 0.1f);
-        //     return;
-        // }
+        if (!_energy.TrySpend(_dashCost))
+        {
+            //     _shipRenderer.material.color = _dashFailColor;
+            //     Invoke(nameof(SetDefaultColor), 0.1f);
+            return;
+        }
 
         _rb.AddForce(transform.forward * _dashForce, ForceMode.Impulse);
         // _shipRenderer.material.color = _dashColor;
