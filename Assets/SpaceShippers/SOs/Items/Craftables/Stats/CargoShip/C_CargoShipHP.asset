@@ -16,17 +16,17 @@ MonoBehaviour:
   Recipe:
   - Item: {fileID: 11400000, guid: 2261334a63162be48ab251ced2e955f9, type: 2}
     Amount: 5
-    additionalCostPerLevel: 2
+    AdditionalCostPerLevel: 0
   - Item: {fileID: 11400000, guid: 4528b92ef191e704ba20f7facef6dda7, type: 2}
     Amount: 50
-    additionalCostPerLevel: 5
+    AdditionalCostPerLevel: 0
   - Item: {fileID: 11400000, guid: c17677a67338b4106940b549756e2ef5, type: 2}
     Amount: 10
-    additionalCostPerLevel: 5
+    AdditionalCostPerLevel: 0
   - Item: {fileID: 11400000, guid: c15f33974a2e99a44818190f6519effb, type: 2}
     Amount: -62
-    additionalCostPerLevel: 12
-  StartLevel: 0
+    AdditionalCostPerLevel: 0
+  StartLevel: 1
   MaxLevel: 50
   Description: Upgrade the health of your cargo ship
   Stat: 4

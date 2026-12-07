@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PeaShooter
   m_EditorClassIdentifier: Assembly-CSharp::Item
   Name: Pea\nShooter
-  Icon: {fileID: -5124253034693465430, guid: 9c4429eb49a82bc4ba15a7d8c461eceb, type: 3}
+  Icon: {fileID: 21300000, guid: c1703e038d1e04cdc90691134930c89a, type: 3}

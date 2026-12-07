@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5836def3cb384b859faadbd97056aea, type: 3}
-  m_Name: Metal
+  m_Name: Spectril
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  Name: Metal
-  Icon: {fileID: -262108834630032882, guid: 01865a33253c9e4439b11a933330ac4e, type: 3}
+  Name: Spectril
+  Icon: {fileID: 21300000, guid: 7f4d4b980ded94b71a7e383122b89cd8, type: 3}

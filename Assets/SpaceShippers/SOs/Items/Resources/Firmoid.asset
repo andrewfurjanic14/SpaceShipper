@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5836def3cb384b859faadbd97056aea, type: 3}
-  m_Name: Crystal
+  m_Name: Firmoid
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  Name: Crystal
-  Icon: {fileID: 21300000, guid: 6c76656e452ac4996a953be4517773e3, type: 3}
+  Name: Firmoid
+  Icon: {fileID: 21300000, guid: b5847719249f341d395382b62c6faa8b, type: 3}

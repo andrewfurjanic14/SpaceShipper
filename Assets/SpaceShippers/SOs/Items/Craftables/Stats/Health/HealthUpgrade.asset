@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: HealthUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::Item
   Name: Health
-  Icon: {fileID: 21300000, guid: 6c76656e452ac4996a953be4517773e3, type: 3}
+  Icon: {fileID: 21300000, guid: 6a44143de168e4889b8b05394cf222d3, type: 3}
