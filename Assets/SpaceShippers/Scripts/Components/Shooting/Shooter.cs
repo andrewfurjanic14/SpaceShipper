@@ -103,7 +103,7 @@ public class Shooter : MonoBehaviour, IAimSource
             Quaternion rotation = GetAimRotation(muzzle) * GetAimOffset();
 
             Projectile p = Instantiate(_currWeapon.ProjectilePrefab, muzzle.position, rotation);
-            p.Initialize(_projectileLayer, _currWeapon.Base);
+            p.Initialize(_projectileLayer, _currWeapon.Damage, _currWeapon.ProjectileSpeed, _currWeapon.ProjectileLifetime);
         }
 
         // Audio
